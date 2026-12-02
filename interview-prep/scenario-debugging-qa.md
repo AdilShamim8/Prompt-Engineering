@@ -177,3 +177,25 @@ These scenarios mix debugging with judgment. The interviewer is listening for se
 - **Run the labs.** [Lab 1](../labs/lab-01-prompt-anatomy-and-baselines.md) builds the baseline habit, [Lab 2](../labs/lab-02-few-shot-and-structured-outputs.md) the example-selection discipline, [Lab 3](../labs/lab-03-evaluation-and-regression-testing.md) the regression reflex. Each maps directly onto scenarios above.
 - **Practice out loud, timed.** Two minutes per scenario. A correct answer that takes eight minutes fails the round — incident response is part of what is being tested.
 - **For each scenario, write the one-line cause.** "Lost in the middle." "Instruction-example conflict." "Prompt sprawl." "Untracked regression." Fluent naming of failure modes is what scenario mastery sounds like.
+
+## Part 6 — Two more incidents (senior-round material)
+
+### Scenario 14 — "The prompt works for the team but not for our customers"
+
+**Situation:** Internal QA passes 100%. Customers report the feature is "wrong all the time."
+
+**Strong response:** Test-set drift: the internal set was built from clean, well-formed inputs; real customers send shorthand, typos, mixed languages, attachments, and hostile inputs. The fix is measurement before fixing: pull a random sample of *production* inputs, score the current prompt against them, and classify the failure classes — the distribution will point at the top two or three. Then extend the golden set with those classes (production-sampled, privacy-reviewed), and fix the prompt against the extended set. The process fix: the golden set gets a scheduled refresh from production samples, because a set that never meets real users is a set that grades yesterday's exam.
+
+**Weak response misses:** The production-sample diagnosis — and the admission that internal 100% was measuring the wrong distribution.
+
+**Review:** [Evaluation Q&A](evaluation-qa.md) · [Scenario 5](#part-2--classic-failure-scenarios)
+
+### Scenario 15 — "We have 300 prompts and no one knows what they do"
+
+**Situation:** After a hiring wave, the codebase has prompts in configs, notebooks, chat exports, and a wiki page called "FINAL_prompts_v7".
+
+**Strong response:** An inventory-first approach: find them all (grep for instruction-shaped strings; interview the owners), classify by consequence (what breaks if this one is wrong), and only then manage: the consequential top ~10% move first into a versioned prompt library with owner, purpose, schema, and a test link each; the long tail gets inventoried and frozen, not migrated. Trying to migrate 300 prompts at once fails the same way it fails for code: no owner, no tests, no budget. The sequencing argument is the senior answer — consequence-ranked, top-first, inventory-always.
+
+**Weak response misses:** The consequence ranking and the "freeze the tail" decision — weak answers propose migrating everything and burn out at prompt forty.
+
+**Review:** [Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md) · [Fundamentals Q24](fundamentals-qa.md)
