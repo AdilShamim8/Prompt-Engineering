@@ -8,6 +8,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Attack log** — The recorded outcome of every red-team attempt against your own prompt or system: payload, type (direct/indirect), outcome, and which layer caught or missed it. The artifact Lab 4 produces; the security half of a regression set.
 
+**Blast radius** — The total damage available if an attack on the model layer succeeds: what the model can read, reach, or trigger. The design question in every agent and tool-use scenario is not "can it be attacked?" (yes) but "what is the worst the attack achieves?" — and shrinking that answer is the defense. See the [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md).
+
 **Chain-of-thought (CoT) prompting** — Instructing a model to produce intermediate reasoning steps before its final answer, typically improving performance on multi-step problems. Established by Wei et al. (2022); the zero-shot variant ("let's think step by step") by Kojima et al. (2022). See [references](../references/references.md).
 
 **Chain verification** — Reviewing each stage of a prompt chain's output before feeding it to the next stage. Catches error propagation early, where it is cheapest to fix.
