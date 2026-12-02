@@ -31,6 +31,7 @@ Question banks are added to this directory one topic at a time; the contents tab
 | [Fundamentals Q&A](fundamentals-qa.md) | Prompt anatomy, iteration and debugging, common mistakes, token and cost literacy |
 | [Patterns Q&A](patterns-qa.md) | Example-based patterns, reasoning strategies, role framing, chaining patterns |
 | [Scenario Debugging Q&A](scenario-debugging-qa.md) | Behavioral scenarios: failing prompts, regressions, production incidents |
+| [System Design Cases](system-design-cases.md) | Designing prompt architectures end to end, with follow-ups and a rubric |
 
 ## What these interviews actually test
 
