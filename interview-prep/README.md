@@ -33,6 +33,7 @@ Question banks are added to this directory one topic at a time; the contents tab
 | [Scenario Debugging Q&A](scenario-debugging-qa.md) | Behavioral scenarios: failing prompts, regressions, production incidents |
 | [System Design Cases](system-design-cases.md) | Designing prompt architectures end to end, with follow-ups and a rubric |
 | [Security Scenarios Q&A](security-scenarios-qa.md) | Threat models, injection defense, blast radius, incident response |
+| [Evaluation Q&A](evaluation-qa.md) | Test sets, rubrics, metrics, LLM-as-judge, regression discipline |
 
 ## What these interviews actually test
 
