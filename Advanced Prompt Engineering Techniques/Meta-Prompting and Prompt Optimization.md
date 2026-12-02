@@ -13,7 +13,7 @@ Using AI to design, critique, and improve prompts — treating the model as a co
 Reach for meta-prompting when:
 
 - **You are too close to the prompt.** After the fifth revision you can no longer see the ambiguity you wrote yourself — a structured outside critique quotes it back at you.
-- **You need variations worth testing.** Hand-crafting three structurally different variants is slow; generating them and letting the test set choose is the workflow (never the model's opinion — see the failure modes below).
+- **You need variations worth testing.** Hand-crafting three structurally different variants is slow; generating them and letting the test set choose is the workflow (never the model's opinion — see [Failure Modes](#failure-modes)).
 - **A failure needs diagnosis before a fix.** You have the input, the bad output, and the expected output, but not the cause — the autopsy pattern turns that triple into a ranked list of candidate causes.
 - **You maintain a prompt library.** Consistency audits across many prompts are exactly the tedious, pattern-shaped work models do well — with a human who knows the history applying the results.
 
@@ -100,9 +100,17 @@ Here are 5 prompts from our library with their purposes: [PASTES].
 
 Run periodically, applied by a human who knows the library's history — the model sees text; you see context.
 
-## The Recursion Trap
+## Failure Modes
 
-Meta-prompting can nest: prompts that critique prompts that critique prompts. Each layer adds confident-sounding analysis and subtracts grounding. Two layers is the practical ceiling — a prompt, and a critique of the prompt. If the critique of the critique seems needed, the real problem is usually that you haven't tested anything yet. Stop abstracting; go run the prompt on real inputs.
+**1. The recursion trap.** Meta-prompting can nest: prompts that critique prompts that critique prompts. Each layer adds confident-sounding analysis and subtracts grounding. Two layers is the practical ceiling — a prompt, and a critique of the prompt. If the critique of the critique seems needed, the real problem is usually that you haven't tested anything yet. Stop abstracting; go run the prompt on real inputs.
+
+**2. Flattery critique.** Asked to critique, a model optimizes for being useful-sounding — and the easiest useful-sounding critique is enthusiastic agreement with decoration. The tell is genericity: a critique that could apply to any prompt ("consider edge cases", "add more specificity") is flattery, not analysis. Require quoted evidence from *your* prompt for every claimed weakness; reject anything unquotable.
+
+**3. Self-preference in self-critique.** Pattern 2's draft → critique → revise loop uses one model for all three roles, and models favor their own output's shape. The fix is what the pattern already implies: critique against *your stated requirements* — the requirements list is the external standard that keeps the self-critique from becoming a self-endorsement.
+
+**4. Variation theater.** Generating four variations feels like progress and proves nothing — without a test set, "variations" is just four prompts with equal claims. The cardinal rule applies with interest here: a variation untested on real inputs is a hypothesis, and picking the winner by model opinion (or by which one reads best) is the exact habit evaluation exists to break.
+
+**5. Confident generic advice.** The base failure under all four above: meta-prompting without your artifacts attached (real prompt, real outputs, real failures) produces advice that is true of all prompts and useful to none. Every pattern in this guide takes your artifacts as input for that reason — the artifacts are what make the analysis specific enough to act on.
 
 ## Practice
 
