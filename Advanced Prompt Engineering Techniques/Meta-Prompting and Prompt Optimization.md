@@ -8,6 +8,17 @@ Using AI to design, critique, and improve prompts — treating the model as a co
 
 **Prerequisites** — [Beginners guide](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md) fundamentals (Stage 2); you must already write structured prompts to critique them productively. Curriculum position: [§3.12](../CURRICULUM.md#tier-e--operate-and-maintain); the discipline that keeps meta-prompting honest is [Evaluation](./Prompt%20Evaluation%20and%20Testing.md).
 
+## When You Need This
+
+Reach for meta-prompting when:
+
+- **You are too close to the prompt.** After the fifth revision you can no longer see the ambiguity you wrote yourself — a structured outside critique quotes it back at you.
+- **You need variations worth testing.** Hand-crafting three structurally different variants is slow; generating them and letting the test set choose is the workflow (never the model's opinion — see the failure modes below).
+- **A failure needs diagnosis before a fix.** You have the input, the bad output, and the expected output, but not the cause — the autopsy pattern turns that triple into a ranked list of candidate causes.
+- **You maintain a prompt library.** Consistency audits across many prompts are exactly the tedious, pattern-shaped work models do well — with a human who knows the history applying the results.
+
+Do not reach for it when the prompt has never been run on real inputs: there is nothing to critique against yet, and meta-prompting will substitute confident generic advice for the missing evidence.
+
 ## The Meta-Patterns
 
 **Pattern 1: Prompt Critique (the workhorse)**
