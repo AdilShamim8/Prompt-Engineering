@@ -23,3 +23,18 @@ Score yourself honestly: anything you hesitated on is a miss for interview purpo
 | In-context learning | Task behavior acquired from prompt content, without weight changes |
 | Grounding | Constraining answers to supplied sources — reduces, does not remove, fabrication |
 | Verification layer | The checks between model output and consequence; non-negotiable for consequential outputs |
+
+## Part 2 — Compare and contrast (two sentences each)
+
+| Pair | The contrast that matters |
+|---|---|
+| Temperature vs. top-p | Both variety dials, not correctness controls; one reshapes the distribution, the other truncates it |
+| Prompt vs. context | Authored instruction layer vs. everything the model sees |
+| Zero-shot vs. few-shot vs. fine-tuning | Try in that order; escalate only on a measured, named limit |
+| Direct vs. indirect injection | Whose message carries the payload; indirect dominates real risk |
+| JSON mode vs. prompt-level schema | Decoding-enforced vs. politely requested; both constrain format, never truth |
+| Chain vs. agent | Fixed pipeline you designed vs. a loop the model directs at run time |
+| Grounding vs. verification | Constraining answers to sources vs. checking outputs before consequence |
+| A/B testing vs. golden set | Production-time behavior on real users vs. development-time correctness on a fixed set |
+| RAG vs. long-context | Retrieve the relevant subset vs. supply everything; different jobs, same prompt-side discipline |
+| Persona vs. audience framing | A stance the model takes vs. a reader the output targets |
