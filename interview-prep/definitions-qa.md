@@ -323,3 +323,17 @@ These ten statements are all false. In each case, the interview question is "why
 **What weak answers miss:** Conceding the premise or defending prompt tricks. The strong answer reframes around the durable half of the discipline.
 
 **Review:** [CURRICULUM — what this discipline is](../CURRICULUM.md#working-definition)
+
+## Part 5 — Adjacent-systems boundaries (the questions that find specialists)
+
+### Q41. "What happens inside a vector store — and where does your job start?"
+
+**Strong answer:** The vector store indexes embeddings for similarity search: chunking, vector representation, nearest-neighbor retrieval — context-engineering infrastructure. My job starts where its output arrives: the prompt decides how retrieved text is used, cited, and respected as evidence. The boundary answer is the hire signal: knowing exactly where your layer ends keeps you from promising things your layer cannot deliver (better recall is a retrieval fix; better citation discipline is a prompt fix).
+
+**Review:** [Glossary — Embedding, Vector store](../glossary/glossary.md) · [RAG Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/RAG%20Prompting.md)
+
+### Q42. "When someone says 'the model will learn from these conversations' — what should you ask?"
+
+**Strong answer:** "Learn how?" — three meanings with wildly different costs: in-context (nothing persists past the request), conversation memory (engineering a state layer, still no weight change), or fine-tuning (weights change; a project with data needs). The ambiguity hides budget and privacy consequences: fine-tuning on customer conversations is a data-governance decision, not a prompt decision. Specialists surface the ambiguity instead of nodding.
+
+**Review:** [Glossary — In-context learning, Fine-tuning](../glossary/glossary.md)
