@@ -34,6 +34,7 @@ Question banks are added to this directory one topic at a time; the contents tab
 | [System Design Cases](system-design-cases.md) | Designing prompt architectures end to end, with follow-ups and a rubric |
 | [Security Scenarios Q&A](security-scenarios-qa.md) | Threat models, injection defense, blast radius, incident response |
 | [Evaluation Q&A](evaluation-qa.md) | Test sets, rubrics, metrics, LLM-as-judge, regression discipline |
+| [Trade-offs Q&A](trade-offs-qa.md) | Prompt vs. fine-tune, chain vs. single prompt, cost vs. quality decisions |
 
 ## What these interviews actually test
 
