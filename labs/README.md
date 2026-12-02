@@ -35,6 +35,6 @@ Every lab follows the same structure:
 
 ## Suggested sequencing
 
-Labs 1 → 2 → 3 follow the curriculum's tiers A and D, and each builds on the previous lab's artifact: Lab 2's extractor becomes Lab 3's test subject. Lab 4 (security) and Lab 5 (chains) stand on their own after Lab 3. The capstone combines all five labs into one multi-week project. If you skip ahead, each lab provides starter material so it stands alone.
+Labs 1 → 2 → 3 follow the curriculum's tiers A and D, and each builds on the previous lab's artifact: Lab 2's extractor becomes Lab 3's test subject. Lab 4 (security) and Lab 5 (chains) stand on their own after Lab 3. The two capstones combine the labs into multi-week projects — C1 for the extraction track, C2 for the creative track; pick the one that matches your work. If you skip ahead, each lab provides starter material so it stands alone.
 
-Labs 1–6 and the capstone cover the planned lab scope. New labs are welcome — see [ROADMAP.md](../ROADMAP.md) for current gaps, and follow the format above and the standards in [CONTRIBUTING.md](../CONTRIBUTING.md).
+Labs 1–6 and the two capstones cover the planned lab scope. New labs are welcome — see [ROADMAP.md](../ROADMAP.md) for current gaps, and follow the format above and the standards in [CONTRIBUTING.md](../CONTRIBUTING.md).
