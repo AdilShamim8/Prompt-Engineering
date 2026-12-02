@@ -56,3 +56,30 @@ Ask a senior candidate to interview you back: "What would you check about our pr
 | "What can't prompts do?" | Instant, specific, with an example | Hesitation, or "not much, honestly" |
 
 The pattern across all rows: strong answers carry a *procedure* and a *limit*; weak answers carry a *technique name* and an *assurance*.
+
+## Part 3 — The scorecard
+
+Score each dimension 1–5 during the interview, immediately after each answer, before discussing impressions with anyone. The rubric is the whole system's integrity: impressions discussed before scores are written become the score.
+
+| Dimension | 1 (red flag) | 3 (acceptable) | 5 (strong hire signal) |
+|---|---|---|---|
+| **Diagnosis** | Solution-first on scenarios; guesses | Asks one clarifying question, then fixes | Characterizes failure class before proposing anything |
+| **Precision** | Technique names as answers | Correct but hedged definitions | Compact, correct, volunteers the limit unprompted |
+| **Design** | Technique salad; no consumer | Reasonable design when prompted | Requirements-first; schemas + verification volunteered |
+| **Security instincts** | "Add 'ignore instructions' to the prompt" | Knows injection is a prompt problem | States the architectural position before being asked; blast-radius framing |
+| **Evaluation discipline** | "We'd check it looks good" | Mentions test sets | Set → rubric → run → classify, in order, with a regression habit |
+| **Honesty** | Bluffs the paper/schema they don't know | Hedges | Says "I don't know, here's how I'd find out" *and* demonstrates knowledge elsewhere |
+
+**Reading the scorecard:** any 1 is disqualifying regardless of the rest — a candidate who bluffs references will bluff production incidents. A profile of 3s is a junior hire with coaching. Two 5s and no 1s is a strong hire at the level tested. **Calibrate per level:** the scorecard is applied identically; the expected profile shifts — juniors are scored on potential (precision, honesty, diagnosis seeds), seniors on design and security (they set the defaults others inherit).
+
+### Red flags (any one of these outranks the scorecard)
+
+1. **Bluffing a reference** — cites a paper or API detail that does not exist, confidently. Integrity failure, not knowledge failure.
+2. **Security by prompt wording** — after the follow-up, still believes instruction layer is the defense. This ships dangerous systems.
+3. **No failure stories** — cannot name a prompt that failed on them and what they did. Either no experience, or no reflection.
+4. **Contempt for verification** — "you don't need evals, you can just tell" — overconfidence that becomes the team's outage.
+5. **Trick worship** — the answer to everything is a cleverly-worded prompt; no architecture, no process, no measurement.
+
+### After the interview
+
+Write the score down before you talk to the next interviewer; compare scorecards, not memories. When scores diverge by 2+ on a dimension, the follow-up is to re-examine the *questions asked* (did one of you drill follow-ups and the other not?) before averaging anything. And keep a question log: questions that stopped discriminating (every candidate passes, or everyone fails) get retired — a question bank is a maintained asset like any other, and this file should be revised as the field moves.
