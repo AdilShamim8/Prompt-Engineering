@@ -106,6 +106,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Stop sequence** — A string at which decoding halts. Used to trim format artifacts and to end a stage's output cleanly inside a prompt chain.
 
+**Structured output** — Output designed for machine consumption (JSON, XML, fixed tables), defined by a schema and validated after generation. Format validity is not truth validity: a parseable response can still be wrong. See the [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md).
+
 **System prompt** — The instruction layer that sets persistent behavior across a conversation (role, rules, format), separate from user turns. Strength varies by provider; never a security boundary.
 
 **Temperature** — A sampling control: lower values make output more focused and repetitive, higher values more diverse. Affects variety more than correctness; consistency is better achieved through format constraints and examples.
