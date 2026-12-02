@@ -24,6 +24,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Embedding** — A dense numeric vector representing a piece of text such that semantic similarity approximates vector closeness. The interface between retrieval and prompting: retrieval systems match embeddings, but what a prompt does with retrieved text is prompt engineering. Embedding systems themselves are [context engineering](https://github.com/AdilShamim8/Context-Engineering).
 
+**Escape hatch** — An instruction that gives the model a legitimate way out ("if the sources do not state it, say so") instead of forcing an answer. Cheap hallucination insurance; still paired with verification for consequential outputs. See the [Hallucination Reduction guide](../Advanced%20Prompt%20Engineering%20Techniques/Hallucination%20Reduction%20and%20Source%20Verification.md).
+
 **Few-shot prompting** — Including worked input→output examples in the prompt to define the task, format, and edge-case behavior. Example selection and diversity matter more than example count. See the [Few-Shot Mastery guide](../Advanced%20Prompt%20Engineering%20Techniques/Few-Shot%20Mastery%20and%20Example%20Selection.md).
 
 **Fine-tuning** — Additional training that changes model weights to internalize behavior. Compared with prompting: heavier investment, needs training data, but can encode styles and skills that prompts cannot express. Out of this repository's scope.
