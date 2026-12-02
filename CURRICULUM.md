@@ -164,6 +164,7 @@ An optional annex, not a sequential stage: it converts the rest of the curriculu
 | [Quick Revision Cheatsheet](./interview-prep/quick-revision-cheatsheet.md) | The day-before compressed review | All of the above |
 | [Study Plan](./interview-prep/study-plan.md) | Four-week and one-week preparation schedules with self-diagnosis | Annex |
 | [Glossary Quiz](./interview-prep/glossary-quiz.md) | Self-test on the repository's ground-truth terminology | Annex |
+| [Rapid-Fire Drills](./interview-prep/rapid-fire-drills.md) | 30-second answer drills: definitions, scenarios, traps | Annex |
 | [Portfolio and Take-Home](./interview-prep/portfolio-and-takehome.md) | Take-home method, lab artifacts as portfolio | Stage 5 |
 
 **Outcomes:** you can deliver the definitional answers in under 30 seconds each, work a scenario with diagnosis-first structure under time pressure, and — on the interviewer's side — run a bias-resistant selection process with a fixed rubric.
