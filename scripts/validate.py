@@ -9,7 +9,7 @@ Checks:
                 to an existing file (URL-decoded, anchors stripped)
   2. H1       - every content file in a subdirectory starts with an H1
   3. INDEX    - every content file is listed in its directory's README
-                (advanced guides, labs, templates)
+                (every subdirectory that has a README.md)
   4. COVERAGE - every advanced guide is referenced by CURRICULUM.md
 
 Usage:  python scripts/validate.py [--root PATH]
@@ -76,16 +76,15 @@ def check_h1(root: Path, report: list):
 
 
 def check_index(root: Path, report: list):
-    """Content files must be linked from their directory README (and CURRICULUM)."""
-    pairs = [
-        (root / "Advanced Prompt Engineering Techniques",
-         root / "Advanced Prompt Engineering Techniques" / "README.md"),
-        (root / "labs", root / "labs" / "README.md"),
-        (root / "templates", root / "templates" / "README.md"),
-    ]
-    for directory, index in pairs:
+    """Content files must be linked from their directory's README.
+
+    Applies to every subdirectory that contains a README.md (directories
+    without an index file, such as glossary/ or docs/, are skipped)."""
+    for directory in sorted(d for d in root.iterdir() if d.is_dir()):
+        if directory.name.startswith("."):
+            continue
+        index = directory / "README.md"
         if not index.exists():
-            report.append(f"MISSING INDEX {index.relative_to(root)}")
             continue
         index_text = index.read_text(encoding="utf-8", errors="replace")
         for md in sorted(directory.glob("*.md")):
