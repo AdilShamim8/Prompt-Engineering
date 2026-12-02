@@ -19,7 +19,7 @@ The grading bar mirrors the repository's own stance: techniques are explained wi
 1. **Weeks out:** work through the question banks file by file. If you cannot produce the strong answer before reading it, re-read the linked guide and try again the next day.
 2. **Days out:** run the mock interviews (added later in this directory) once you have the question banks — out loud, timed, recorded if possible.
 3. **The day before:** the quick revision cheatsheet (added later in this directory) is designed to be the last thing you read.
-4. **As an interviewer:** the interviewer kit (added later in this directory) tells you what to ask and what good answers sound like.
+4. **As an interviewer:** the [interviewer kit](interviewer-kit.md) tells you what to ask and what good answers sound like.
 
 Question banks are added to this directory one topic at a time; the contents table below lists each file as it lands.
 
