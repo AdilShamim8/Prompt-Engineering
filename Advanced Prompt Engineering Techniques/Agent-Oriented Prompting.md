@@ -6,7 +6,7 @@ Patterns for systems where a model plans, acts via tools, observes results, and 
 
 **Learning objectives** — after this guide you can: write an agent prompt with verifiable completion criteria, stop conditions, and failure honesty; apply the three multi-agent patterns and refuse multi-agent when it is not needed; and design the confirmation gates and code-level guardrails that bound autonomy.
 
-**Prerequisites** — [Prompt Chaining](./Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md) and [Tool Use and Function Calling](./Tool%20Use%20and%20Function%20Calling.md). Curriculum position: [§3.7](../CURRICULUM.md#tier-c--extend-beyond-plain-textin-text-out). Read [Injection Defense](./Prompt%20Injection%20Defense.md) before running any agent over untrusted content.
+**Prerequisites** — [Prompt Chaining](./Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md) and [Tool Use and Function Calling](./Tool%20Use%20and%20Function%20Calling.md). Curriculum position: [§3.7](../CURRICULUM.md#tier-c--extend-beyond-plain-text-in-text-out). Read [Injection Defense](./Prompt%20Injection%20Defense.md) before running any agent over untrusted content.
 
 ## What Makes a Prompt "Agentic"
 
