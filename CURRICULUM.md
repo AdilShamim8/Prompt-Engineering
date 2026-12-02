@@ -8,6 +8,7 @@ This document is the authoritative map of the learning curriculum. It defines wh
 - **Two tracks through the same material**: the *foundations track* (Stages 1–2) is for everyone; the *practitioner track* (Stages 3–5) is for people building or seriously optimizing AI-assisted workflows. Domain collections (Stage 4) can be entered after Stage 1 in any order — they are parallel, not sequential.
 - **Provider neutrality**: all modules teach techniques that work across major chat models (ChatGPT, Claude, Gemini, and others). Where behavior differs across providers, the guides say so and direct you to current official documentation. Nothing here depends on a specific tool staying still.
 - **Numbering convention**: existing guide filenames are stable and unlinked from numbering (see [`ROADMAP.md`](ROADMAP.md) scope decisions). The numbers below define the recommended study order.
+- **Stage 6 is an annex, not a stage**: [interview preparation](./interview-prep/) can be entered at any time after Stage 1 and does not gate or depend on the practitioner track.
 
 ## Working definition
 
