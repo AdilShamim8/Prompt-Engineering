@@ -112,6 +112,8 @@ Run periodically, applied by a human who knows the library's history — the mod
 
 Take one prompt you actually use and run the critique pattern with real artifacts attached: your prompt, two real outputs it produced (one good, one bad), and the task description. Require numbered, ranked weaknesses with quoted evidence — reject any critique that could apply to any prompt (the genericity test). Then implement exactly the top-ranked fix and re-run on the same inputs. If the fix does not measurably change the weak output, the critique was flattery, not analysis — note what that teaches you about meta-prompting's acceptance test.
 
+**Second exercise — audit a pair.** Take two prompts from your library that do similar jobs and run the library-audit pattern on just those two: consistency (do they use the same terms for the same concepts?), consolidation (could they merge, and what would be lost?), and each one's weakest element. Then make one decision — merge them or differentiate them — and write the one-sentence rationale into wherever your library records decisions. The exercise trains the maintenance move: meta-prompting proposes; a human with history disposes.
+
 ## Honest Limits
 
 - Meta-prompting cannot know your data, your users, or your domain's failure patterns — the critique is text analysis, not field experience.
