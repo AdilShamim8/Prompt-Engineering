@@ -47,3 +47,25 @@ Then stage 2: its prompt consumes only the saved stage-1 JSON. Run it on all fiv
 Stage 3 consumes stage 2's label and stage 1's fields — paste them in as JSON, and state in the prompt that the reply may only promise actions from the allowed `next_action` enum. Run the full chain R1–R5 end to end.
 
 **Checkpoint:** compare R4's end-to-end result: did the refund-urgent classification actually change the draft's tone and next_action? A chain whose stages pass data but whose last stage ignores its inputs is two prompts wearing a trench coat — the failure the next step is designed to catch.
+
+# Steps (part 2)
+
+## Step 4 — Sabotage stage 1 (error propagation, watched)
+
+Introduce one silent bug into stage 1: remove the `not_stated` escape from one optional field, so the model must guess on a review where it is missing (R3 mentions no explicit action... or does it?). Re-run the chain on R3 only and watch what happens downstream: does stage 2 misclassify the forced guess? Does stage 3 then promise something the customer never asked for?
+
+**Checkpoint:** this is the lab's core observation. Log exactly how one missing escape value propagated through two more stages and turned into a customer-facing commitment. One sentence: where was the cheapest place this could have been caught, and which gate did you not have?
+
+## Step 5 — Add the verification gates
+
+Add two gates on paper and test what you can directly: (1) a schema-validation gate after stage 1 (parse failure → re-run stage 1 once with the schema restated; second failure → exception queue, never stage 2); (2) a rule gate after stage 2 (any `refund-urgent` classification routes to a human queue before stage 3 drafts anything — the model reports, code decides).
+
+Re-run sabotaged R3 through the gated chain.
+
+**Checkpoint:** the sabotage from step 4 should now die at a gate, not in a draft. If it still reaches stage 3, your gate is checking the wrong thing — say what and fix it. Log the difference in outcomes between step 4 and step 5: that difference is the value of chain verification, measured.
+
+## Step 6 — Break the chain on purpose, once more
+
+Pick your own sabotage: truncate a stage-1 output mid-JSON (simulating a token-cap hit), or feed stage 2 an empty stage-1 output, or swap two fields in the schema. Run the chain.
+
+**Checkpoint:** does your gated design fail *loud* (an error, a queue, a flag) or *silent* (a confident wrong draft)? One sentence in your log: what makes a chain trustworthy is not that stages never fail — it is that failures are loud, classified, and bounded.
