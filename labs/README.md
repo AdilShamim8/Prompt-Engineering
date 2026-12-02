@@ -36,4 +36,4 @@ Every lab follows the same structure:
 
 Labs 1 → 2 → 3 follow the curriculum's tiers A and D, and each builds on the previous lab's artifact: Lab 2's extractor becomes Lab 3's test subject. Lab 4 (security) and Lab 5 (chains) stand on their own after Lab 3. The capstone combines all five labs into one multi-week project. If you skip ahead, each lab provides starter material so it stands alone.
 
-Lab 4 covers injection red-teaming; chain design is covered by Lab 5; a multi-week capstone follows the labs. The remaining gap is a long-context position-effects lab — see [ROADMAP.md](../ROADMAP.md). New labs follow the format above and the standards in [CONTRIBUTING.md](../CONTRIBUTING.md).
+Labs 1–6 and the capstone cover the planned lab scope. New labs are welcome — see [ROADMAP.md](../ROADMAP.md) for current gaps, and follow the format above and the standards in [CONTRIBUTING.md](../CONTRIBUTING.md).
