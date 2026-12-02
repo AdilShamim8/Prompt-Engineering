@@ -18,6 +18,7 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 | Glossary | Repository-wide terminology (68 terms) | Complete — extend as terms appear |
 | References | Curated sources with review dates | Complete — review every 6 months |
 | Validation | `scripts/validate.py` (links, H1, index, coverage, anchors) | Complete |
+| CI | GitHub Actions workflow running `scripts/validate.py` on every push and PR | Complete |
 
 ## Deliberate scope decisions
 
