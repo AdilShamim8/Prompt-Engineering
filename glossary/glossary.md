@@ -12,6 +12,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Chain-of-thought (CoT) prompting** — Instructing a model to produce intermediate reasoning steps before its final answer, typically improving performance on multi-step problems. Established by Wei et al. (2022); the zero-shot variant ("let's think step by step") by Kojima et al. (2022). See [references](../references/references.md).
 
+**Chain spec** — The written design of a prompt chain: stage table, each stage's output schema, and the verification gates between stages. The artifact Lab 5 produces; the planning document a reviewer reads before touching the code.
+
 **Chain verification** — Reviewing each stage of a prompt chain's output before feeding it to the next stage. Catches error propagation early, where it is cheapest to fix.
 
 **Constraint** — An explicit boundary in a prompt: what to exclude, what to always do, what to refuse. Constraints shape behavior at the edges (missing data, out-of-scope input) where unconstrained prompts fail unpredictably.
