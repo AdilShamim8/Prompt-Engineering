@@ -23,6 +23,7 @@ The full curriculum — with prerequisites, module sequences, and mastery criter
 | 3 | Production techniques: structured outputs, chaining, RAG, tools, evaluation, security | [Advanced Techniques](./Advanced%20Prompt%20Engineering%20Techniques/) |
 | 4 | Domain application: your professional context | [Audience collections](#repository-structure) |
 | 5 | Guided practice with measurable artifacts | [Labs](./labs/) |
+| 6 | Interview readiness — as candidate or interviewer | [Interview Prep](./interview-prep/) |
 
 New here? Start at Stage 1. Building AI features? Jump to Stage 3 in the recommended tier order. What exists and what's next is tracked in [ROADMAP.md](./ROADMAP.md).
 
