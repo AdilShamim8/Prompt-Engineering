@@ -192,7 +192,7 @@ This handbook provides a **progressive, practical resource for entrepreneurs, ma
 - **Chain-of-Thought (CoT) Prompting:** Forces the AI to reason step-by-step for complex problem solving.[^2][^21][^3]
 - **Few-Shot/Zero-Shot Prompting:** Provides examples to guide response format and quality.
 - **Self-Refinement:** Ask AI to review and improve its own initial output.
-- **ReACT and Tree-of-Thought:** Directs reasoning for multi-step decision making.
+- **ReAct and Tree-of-Thoughts:** Directs reasoning for multi-step decision making.
 - **Prompt Chaining and Multi-Turn:** Enables nuanced, multi-step business processes (e.g., stepwise negotiation or multi-stage reporting).[^3][^2]
 
 
