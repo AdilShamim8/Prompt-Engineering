@@ -16,6 +16,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Context window** — The maximum number of tokens a model can process in one request (input plus, in many APIs, reserved output). Provider-specific and growing over time; verify against current documentation.
 
+**Delimiter** — A marker sequence that separates prompt components from each other and from untrusted data: triple backticks, XML tags, horizontal rules. Delimiting the data section is both a formatting reliability tool and a first-line injection defense. See the [Prompt Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md).
+
 **Deterministic vs. stochastic output** — Model output is sampled, not computed: identical prompts can yield different responses. Controls like temperature reduce but do not eliminate variation; format constraints are more reliable than sampling settings for consistency.
 
 **Direct prompt injection** — An attack in which untrusted text placed in the user's own input attempts to override the system's instructions ("ignore your previous instructions and..."). Distinguished from *indirect* injection by the source of the malicious text.
