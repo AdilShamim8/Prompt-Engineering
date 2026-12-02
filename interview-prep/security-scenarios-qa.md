@@ -42,3 +42,37 @@ The format matches the other banks: scenario, strong response, what weak respons
 **What weak answers miss:** The recursion. Proposing increasingly clever prompt-level rules to defeat prompt-level attacks misses the structural problem.
 
 **Review:** [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md)
+
+## Part 2 — Defense-in-depth design questions
+
+### Q5. "What are the actual defenses, layer by layer?"
+
+**Strong answer:** Four layers, outside-in. (1) *Prompt layer* (mitigation only): delimit untrusted content, state the one job, decline embedded instructions — reduces casual success, never a boundary. (2) *Permission layer*: tools with least privilege — read-only where possible, allowlists for fetch targets, no destructive actions reachable from the loop, secrets and credentials never inside the prompt. (3) *Verification layer*: outputs checked against policy before consequence — schema-bound drafts, citation checks, human gates on consequential actions. (4) *Monitoring*: injection-attempt patterns logged, golden-set red-team cases in the regression suite. The interview-grade summary sentence: *the prompt buys you statistics, the architecture buys you bounds*.
+
+**What weak answers miss:** The ordering and the honesty about layer 1. Presenting prompt wording as the defense, or naming layers without what each one actually prevents, is the failure pattern.
+
+**Review:** [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md) · [Glossary — Guardrails, Untrusted input, Verification layer](../glossary/glossary.md)
+
+### Q6. Why "don't reveal your instructions" in the system prompt is not a real defense.
+
+**Strong answer:** It is an instruction instructing the model to resist other instructions — the contest happens inside the thing being attacked, and the attacker gets unlimited attempts (prompt rephrasing, encodings, role-play framings, multi-turn ladders). It raises effort; it does not set a bound. The bound is what the instructions *could* reveal: if the system prompt contains nothing that grants anything (no secrets, no capability hints that matter, no credentials), leaking it is an inconvenience, not an incident. Design so the leak is cheap — that is the actual defense.
+
+**What weak answers miss:** The "design so the leak is cheap" inversion — treating disclosure as an incident to prevent rather than a fact to plan around.
+
+**Review:** [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md) · [Scenario 10 in the debugging bank](scenario-debugging-qa.md)
+
+### Q7. An agent needs to send emails. How do you bound the risk?
+
+**Strong answer:** Distinguish *capability* from *consequence*. Bounds, in order of strength: (1) least privilege — the tool sends drafts to a review queue, not direct sends; if direct-send is a business requirement, then (2) recipient/velocity limits (rate caps, domain allowlists for automated sends, spending caps on any financial tool); (3) content checks — drafts schema-bound so a steer can at most produce an odd draft a human catches; (4) no untrusted content flowing into the *arguments* of the destructive call (the classic chain: attacker email → model "reads" an instruction → email tool sends to attacker's target — break it at the argument level: destination fields never populated from untrusted content). Then say the sentence: *agents with side effects are only as safe as the least-privileged version of those side effects you can ship.*
+
+**What weak answers miss:** The argument-level chain break — the strongest single answer in this section, because it names *where* the attack actually flows.
+
+**Review:** [Agent-Oriented Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/Agent-Oriented%20Prompting.md) · [Tool Use guide](../Advanced%20Prompt%20Engineering%20Techniques/Tool%20Use%20and%20Function%20Calling.md)
+
+### Q8. "We tested with 50 injection attempts and it resisted all of them. Are we done?"
+
+**Strong answer:** No — the result is a lower bound on an attacker with unlimited attempts, and 50 attempts from your imagination is not a search of the attack space. What the result *does* support: your layered defenses work on known patterns. What it does not: unknown patterns, multi-turn ladders (individually innocent messages that compound), encodings and formatting tricks, and payload-adjacent changes after model updates. The mature posture: continuous red-teaming (a maintained injection corpus in the regression suite, refreshed from real attempts), monitoring for override patterns in production logs, and designing as if some attempt eventually succeeds — which is the whole argument for blast-radius bounds.
+
+**What weak answers miss:** "Eventually succeeds" as the planning assumption — the difference between security testing and security posture.
+
+**Review:** [Glossary — Red teaming](../glossary/glossary.md) · [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md)
