@@ -48,3 +48,26 @@ Each drill: the situation, the strong response (what it sounds like out loud), a
 **Strong response:** "Better on what? On our test set, the new prompt moved extraction accuracy from 85% to 92% — that's caught by evaluation, not opinion. What that means for the business metric (returns processed, hours saved) I can show with the same measurement after a week in production. I'll always give you the test number immediately and the business number after production data — those are different numbers and mixing them is how teams fool themselves."
 
 **Why it works:** Gives a real number, distinguishes test metrics from business outcomes, and sets the *pace* of evidence. **Weak versions miss:** The two-numbers discipline — "it feels twice as good" and "92%!" without the test-set context are both failures.
+
+## Part 3 — Writing prompts documentation for others
+
+The quiet skill: your prompts will be read by reviewers, successors, and auditors who did not write them. Documenting them is stakeholder communication in written form.
+
+### What a prompt's documentation must carry
+
+1. **Purpose and consumer** — one sentence: what this prompt produces and who/what consumes it (human, program, next stage). A reviewer's first question is always "why does this exist."
+2. **The output contract** — the schema or format spec, with the meaning of each escape value. This is the interface; it belongs in the doc, not just in the prompt.
+3. **Constraints and why** — each non-obvious constraint with one line of rationale ("`not_stated` exists because forced answers were our top failure class in October"). Rationale is what lets a successor change the prompt safely; without it, nobody dares touch it.
+4. **Test coverage** — where the golden set lives, what it covers, how to run it before changing anything. The sentence "changes go through the golden set" is the difference between a maintained asset and a landmine.
+5. **Known failure modes** — what this prompt does badly, stated honestly. A doc that lists its own failure modes is credible in a way marketing copy never is.
+
+### The reviewer's checklist (use it on your own prompts)
+
+- Could someone who has never seen this prompt correctly predict its output for a new input?
+- Is every escape value's behavior specified?
+- Is there a test that fails if this prompt regresses?
+- Does the reader know what this prompt is *bad* at?
+
+Four yeses is a documented prompt. Anything less is a riddle.
+
+**Review:** [Prompt Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md) · [Glossary — Prompt library](../glossary/glossary.md)
