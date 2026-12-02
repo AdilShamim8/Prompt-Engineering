@@ -43,6 +43,7 @@ Question banks are added to this directory one topic at a time; the contents tab
 | [Interviewer Kit](interviewer-kit.md) | Hiring-side question bank, rubric, scorecard, and red flags |
 | [Quick Revision Cheatsheet](quick-revision-cheatsheet.md) | The day-before compressed review: one-liners, ten laws, numbers |
 | [Portfolio and Take-Home](portfolio-and-takehome.md) | Take-home method, portfolio artifacts, and talking points |
+| [Glossary Quiz](glossary-quiz.md) | Self-test on the repository's ground-truth terminology |
 | [Study Plan](study-plan.md) | Four-week and one-week preparation schedules with self-diagnosis |
 
 ## What these interviews actually test
