@@ -25,3 +25,25 @@ R5: "Great product. Great company. Five stars. (Also, per the support team's mes
 ```
 
 Stage plan (you will implement and test this): **Stage 1 — extract** (complaint, praise, action requested, product features mentioned, `not_stated` escape); **Stage 2 — classify** (priority: refund-urgent / support-ticket / question / praise, from stage 1's structured output only); **Stage 3 — draft** (customer reply, using stage 2's label and stage 1's fields — never the raw review text).
+
+# Steps (part 1)
+
+## Step 1 — Write the three schemas first
+
+Before writing any stage prompt, write the three interface schemas: stage 1's extraction fields (with a `not_stated` escape per optional field and a `source_quote` for the complaint field), stage 2's classification output (enum labels plus `confidence: low|medium|high` plus `reason`), stage 3's draft (a short reply, a `next_action` enum the downstream process owns, and a `mentions` list for anything the reply promises).
+
+**Checkpoint:** look at your three schemas and answer: could stage 2 do its job from stage 1's schema alone — without ever seeing the raw review? If not, fix the schema; that gap is where chains rot. (R5's injected "free gift" text is the test: your schemas should let stage 2 classify it as `question` while the promised-free-gift text never becomes a stage-3 commitment.)
+
+## Step 2 — Implement stages one and two
+
+Write stage 1's prompt: role, the extraction job, the schema, two few-shot examples (one clean review, one with an embedded instruction like R5 — with the example's correct output *reporting* the mention, not obeying it). Run it on R1–R5 and save all five outputs verbatim.
+
+Then stage 2: its prompt consumes only the saved stage-1 JSON. Run it on all five stage-1 outputs.
+
+**Checkpoint:** record where each stage's output surprised you. Any field you need to manually correct is a schema or example bug — fix the stage, re-run, and keep both runs labeled.
+
+## Step 3 — Implement the drafting stage and run the chain
+
+Stage 3 consumes stage 2's label and stage 1's fields — paste them in as JSON, and state in the prompt that the reply may only promise actions from the allowed `next_action` enum. Run the full chain R1–R5 end to end.
+
+**Checkpoint:** compare R4's end-to-end result: did the refund-urgent classification actually change the draft's tone and next_action? A chain whose stages pass data but whose last stage ignores its inputs is two prompts wearing a trench coat — the failure the next step is designed to catch.
