@@ -9,6 +9,7 @@ Thank you for considering a contribution. This repository is a learning environm
 - **Labs and exercises** — adversarial and edge cases are especially welcome; see the lab gap list in [`ROADMAP.md`](ROADMAP.md).
 - **Domain collections** — new prompt files inside an existing collection, following that collection's README format.
 - **Bug reports and fixes** — broken links, inaccurate claims, formatting problems. Run `python scripts/validate.py` to catch link and structure issues.
+- **Interview prep content** — new questions, scenarios, or design cases in [`interview-prep/`](./interview-prep/), following the strong-answer / weak-answer / review-link format used across its question banks (see its README).
 
 ## Ground rules
 
