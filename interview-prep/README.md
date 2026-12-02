@@ -36,6 +36,7 @@ Question banks are added to this directory one topic at a time; the contents tab
 | [Evaluation Q&A](evaluation-qa.md) | Test sets, rubrics, metrics, LLM-as-judge, regression discipline |
 | [Trade-offs Q&A](trade-offs-qa.md) | Prompt vs. fine-tune, chain vs. single prompt, cost vs. quality decisions |
 | [Paper Literacy Q&A](paper-literacy-qa.md) | What each foundational paper established, in interview-ready sentences |
+| [Provider Cheatsheet](provider-cheatsheet.md) | Concept-level provider differences with verification pointers (dated) |
 
 ## What these interviews actually test
 
