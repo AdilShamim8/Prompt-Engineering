@@ -10,7 +10,8 @@ Checks:
   2. H1       - every content file in a subdirectory starts with an H1
   3. INDEX    - every content file is listed in its directory's README
                 (every subdirectory that has a README.md)
-  4. COVERAGE - every advanced guide is referenced by CURRICULUM.md
+  4. COVERAGE - every advanced guide and interview-prep file is
+                referenced by CURRICULUM.md
   5. ANCHORS  - every intra-repository link with an #anchor matches a
                 heading in the target file (GitHub slug rules)
 
@@ -101,21 +102,26 @@ def check_index(root: Path, report: list):
 
 
 def check_curriculum_coverage(root: Path, report: list):
-    """Every advanced guide must be referenced by CURRICULUM.md."""
+    """Every advanced guide and interview-prep file must be in CURRICULUM.md."""
     curriculum = root / "CURRICULUM.md"
     if not curriculum.exists():
         report.append("MISSING CURRICULUM.md at repository root")
         return
     text = curriculum.read_text(encoding="utf-8", errors="replace")
-    advanced = root / "Advanced Prompt Engineering Techniques"
-    for md in sorted(advanced.glob("*.md")):
-        if md.name == "README.md":
+    for directory in (root / "Advanced Prompt Engineering Techniques",
+                      root / "interview-prep"):
+        if not directory.exists():
+            report.append(f"MISSING DIRECTORY {directory.relative_to(root)}")
             continue
-        encoded = urllib.parse.quote(md.name)
-        if md.name not in text and encoded not in text:
-            report.append(
-                f"NOT IN CURRICULUM {md.relative_to(root)} (no reference in CURRICULUM.md)"
-            )
+        for md in sorted(directory.glob("*.md")):
+            if md.name == "README.md":
+                continue
+            encoded = urllib.parse.quote(md.name)
+            if md.name not in text and encoded not in text:
+                report.append(
+                    f"NOT IN CURRICULUM {md.relative_to(root)} "
+                    f"(no reference in CURRICULUM.md)"
+                )
 
 
 MD_LINK_RE = re.compile(r"(!?)\[[^\]]*\]\(([^)]+)\)")
