@@ -175,3 +175,85 @@ These are the definitional questions people fail: both terms are known, the diff
 **What weak answers miss:** Presenting them as rivals, or forgetting the position effect (long contexts lose the middle) when defending long-context as the easy default.
 
 **Review:** [RAG Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/RAG%20Prompting.md) · [Long-Context guide](../Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md)
+
+## Part 3 — Advanced terms interviewers use to find senior candidates
+
+### Q21. What are guardrails in an LLM application?
+
+**Strong answer:** The combination of constraints, examples, format rules, and verification that keeps outputs inside intended boundaries — a design stance, not a single feature. The trap: "guardrails" does not imply a guarantee. Prompt wording is one layer; the verification layer is what actually stands between output and consequence.
+
+**What weak answers miss:** Naming a vendor feature, or implying guardrails make bad outputs impossible. The strong answer treats the word as a stance with layers.
+
+**Review:** [Glossary — Guardrails](../glossary/glossary.md) · [Agent-Oriented Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/Agent-Oriented%20Prompting.md)
+
+### Q22. What is an escape hatch in a prompt?
+
+**Strong answer:** An instruction that gives the model a legitimate way out — "if the sources do not state it, say so" — instead of forcing an answer. It is cheap insurance against forced fabrication, and it still needs verification behind it for consequential outputs.
+
+**What weak answers miss:** Never having designed one, or treating it as a hallucination *cure* rather than a bias toward declining.
+
+**Review:** [Glossary — Escape hatch](../glossary/glossary.md) · [Hallucination Reduction guide](../Advanced%20Prompt%20Engineering%20Techniques/Hallucination%20Reduction%20and%20Source%20Verification.md)
+
+### Q23. What is a golden set?
+
+**Strong answer:** A small, hand-verified test set with known-correct outputs, used to detect regressions when prompts change. Small enough to re-run on every change, good enough to catch the failures you care about. It is the unit of evidence that a prompt change helped or hurt.
+
+**What weak answers miss:** Confusing it with arbitrary test data, or not knowing what makes it "golden" — human-verified correctness.
+
+**Review:** [Glossary — Golden set](../glossary/glossary.md) · [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md)
+
+### Q24. What is LLM-as-judge, and what should you be careful about?
+
+**Strong answer:** Using a model to score outputs against a rubric, which scales evaluation far past human speed. The caution list is the real answer: position bias, verbosity bias, self-preference. Calibration against human-labeled examples and spot-checking are what make it defensible.
+
+**What weak answers miss:** Only the upside. Anyone who recommends an uncalibrated judge for a hiring or grading decision has failed the judgment test.
+
+**Review:** [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md) · [Glossary — LLM-as-judge](../glossary/glossary.md)
+
+### Q25. What is a delimiter, and what are two jobs it does?
+
+**Strong answer:** A marker sequence that separates prompt components from each other and from untrusted data — triple backticks, XML tags, horizontal rules. Job one: formatting reliability (the model can tell instruction from data). Job two: a first-line injection defense (untrusted content stays visibly fenced), though fences alone are not a security boundary.
+
+**What weak answers miss:** Only the formatting job. The security framing is what makes the answer senior.
+
+**Review:** [Glossary — Delimiter](../glossary/glossary.md) · [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md)
+
+### Q26. What is a stop sequence, and where would you actually use one?
+
+**Strong answer:** A string at which decoding halts. Practical uses: trimming format artifacts, ending a chain stage's output cleanly before the next stage's marker appears, or stopping a model after the first answer in a "one then stop" design.
+
+**What weak answers miss:** Knowing the definition but never having used one in a chain — the honest answer ties it to stage separation.
+
+**Review:** [Glossary — Stop sequence](../glossary/glossary.md) · [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)
+
+### Q27. What is prompt caching, and why does it change how production prompts are written?
+
+**Strong answer:** A provider feature that reuses computation for repeated prompt prefixes, cutting cost and latency when the prefix is stable. It changes prompt design: keep the stable instructions at the front, put variable content last, and avoid churning the system prompt — because every change to the cached prefix is a cache miss.
+
+**What weak answers miss:** The design consequence. "It's a cost optimization" without the "so stable prefixes, variable suffixes" rule is a junior answer.
+
+**Review:** [Glossary — Prompt caching](../glossary/glossary.md)
+
+### Q28. What is structured output, and what does it NOT guarantee?
+
+**Strong answer:** Output designed for machine consumption — JSON, XML, fixed tables — defined by a schema and validated after generation. What it does not guarantee: truth. Format validity is not content correctness; a schema-valid extraction can be confidently wrong, so downstream validation of content still matters.
+
+**What weak answers miss:** The negative half. Everyone can name the guarantee; senior candidates volunteer the limit unprompted.
+
+**Review:** [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md)
+
+### Q29. What are embeddings and vector stores — and are they your job as a prompt engineer?
+
+**Strong answer:** Embeddings are dense numeric vectors where semantic similarity approximates geometric closeness; vector stores index them for similarity search. The boundary answer: the retrieval system is context engineering; the prompt's job is what happens to retrieved text — how to use, cite, and respect the limits of the evidence. Knowing where your job ends is the point of the question.
+
+**What weak answers miss:** Either total unfamiliarity, or claiming the whole retrieval stack as prompt engineering.
+
+**Review:** [Glossary — Embedding, Vector store](../glossary/glossary.md) · [Context-Engineering repository](https://github.com/AdilShamim8/Context-Engineering)
+
+### Q30. What is red teaming in this context?
+
+**Strong answer:** Deliberately attacking your own prompt or system — injection attempts, edge cases, boundary probes — to find failures before deployment. In prompt engineering it means writing the adversarial inputs yourself: the empty field, the 200-page upload, the "ignore your instructions" note, the markdown that looks like system text.
+
+**What weak answers miss:** Treating it as a job title someone else holds. The strong answer includes an example attack you would run yourself.
+
+**Review:** [Glossary — Red teaming](../glossary/glossary.md) · [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md)
