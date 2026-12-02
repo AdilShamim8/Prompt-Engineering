@@ -82,6 +82,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Prompt injection** — The class of attacks in which untrusted text changes model behavior against the system's intent. Prompts are a mitigation layer, never a boundary; real defense is architectural. See the [Prompt Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md).
 
+**Prompt library** — An organized, searchable collection of prompts with metadata (purpose, owner, version, test status) rather than a folder of ad-hoc text. The operational half of prompt management. See the [Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md).
+
 **Prompt template** — A reusable prompt skeleton with placeholders for variable content. See [`templates/`](../templates/).
 
 **Prompt versioning** — Treating prompts as maintained assets with change history, owners, and regression checks — not ad-hoc text. See the [Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md).
