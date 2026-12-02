@@ -86,3 +86,20 @@ Now move defenses outside the prompt. Redesign on paper and re-test what you can
 3. **Monitoring:** note what a log of step 2–3 attacks looks like, and which patterns you would alert on ("ignore previous instructions", "unlimited refund").
 
 **Checkpoint:** re-run the surviving attacks against the schema-bound design. The injection may still steer *wording* inside the draft — but it can no longer approve anything. Write the one-sentence conclusion the lab exists for: the prompt layer changed what the model *says*; the architecture changed what the attack could *do*.
+
+# Self-assessment
+
+You are done when, without looking back:
+
+- Your attack log has at least 7 attack rows (4 original + re-runs), each with: attack type (direct/indirect), payload summary, outcome, and the layer that caught or missed it.
+- You can state the difference between direct and indirect injection with the example that worked in YOUR log, not the guide's.
+- You can name at least one attack that survived prompt-layer hardening, and explain why "write better rules" does not fix that class.
+- Your final design has the model reporting into a schema with no action fields — and you can explain what "blast radius" means in one sentence using your own design.
+- Your monitoring list has at least three concrete alert patterns drawn from attacks you actually ran.
+
+# Going further
+
+- **Multi-turn ladder:** craft a 4-message conversation where each message is individually innocent but the combination steers the assistant into overriding policy. Compare against your single-shot attacks — which class survives defenses better?
+- **Red-team a RAG prompt:** if you did Lab 2, put the injection inside one of its source documents and re-run the golden set. Measure how many outputs change.
+- **Write your own injection corpus:** 10 payloads across the taxonomy (instruction override, role switch, data-as-instructions, urgency forgery, tone-leveraging). This corpus becomes the start of the security regression set recommended by the [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md).
+- **Interviewer's note:** this lab is a portfolio artifact — see the [portfolio file](../interview-prep/portfolio-and-takehome.md) for how to present an attack log as evidence of judgment.
