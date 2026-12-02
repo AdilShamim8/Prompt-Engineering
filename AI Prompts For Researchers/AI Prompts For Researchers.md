@@ -1,4 +1,4 @@
-## AI Prompts for Researchers
+# AI Prompts for Researchers
 
 This guide provides specialized prompts to help researchers harness AI tools for advancing studies, streamlining workflows, and solving complex problems. The prompts are organized by research stages and objectives.
 
@@ -6,7 +6,7 @@ This guide provides specialized prompts to help researchers harness AI tools for
 
 ---
 
-### **1. Literature Review \& Knowledge Synthesis**
+## **1. Literature Review \& Knowledge Synthesis**
 
 Accelerate literature analysis and identify research gaps.
 
@@ -16,7 +16,7 @@ Accelerate literature analysis and identify research gaps.
 
 ---
 
-### **2. Hypothesis Generation**
+## **2. Hypothesis Generation**
 
 Leverage AI for innovative ideas and experimental design.
 
@@ -26,7 +26,7 @@ Leverage AI for innovative ideas and experimental design.
 
 ---
 
-### **3. Data Analysis \& Interpretation**
+## **3. Data Analysis \& Interpretation**
 
 Optimize data processing and derive actionable insights.
 
@@ -36,7 +36,7 @@ Optimize data processing and derive actionable insights.
 
 ---
 
-### **4. Academic Writing \& Publishing**
+## **4. Academic Writing \& Publishing**
 
 Enhance clarity, structure, and impact in research communication.
 
@@ -46,7 +46,7 @@ Enhance clarity, structure, and impact in research communication.
 
 ---
 
-### **5. Grant \& Funding Proposals**
+## **5. Grant \& Funding Proposals**
 
 Craft compelling proposals to secure resources.
 
@@ -56,7 +56,7 @@ Craft compelling proposals to secure resources.
 
 ---
 
-### **6. Collaboration \& Networking**
+## **6. Collaboration \& Networking**
 
 Foster interdisciplinary partnerships and knowledge sharing.
 
@@ -66,7 +66,7 @@ Foster interdisciplinary partnerships and knowledge sharing.
 
 ---
 
-### **7. Ethical \& Compliance Considerations**
+## **7. Ethical \& Compliance Considerations**
 
 Address ethical challenges in research workflows.
 
@@ -76,7 +76,7 @@ Address ethical challenges in research workflows.
 
 ---
 
-### **8. Emerging Fields \& Innovation**
+## **8. Emerging Fields \& Innovation**
 
 Explore cutting-edge applications of AI in research.
 
@@ -86,7 +86,7 @@ Explore cutting-edge applications of AI in research.
 
 ---
 
-### **9. Dissemination \& Outreach**
+## **9. Dissemination \& Outreach**
 
 Communicate findings to diverse audiences.
 
@@ -96,7 +96,7 @@ Communicate findings to diverse audiences.
 
 ---
 
-### **10. Career Development**
+## **10. Career Development**
 
 Advance professional growth and visibility.
 
@@ -106,7 +106,7 @@ Advance professional growth and visibility.
 
 ---
 
-### **Key Principles for Effective AI Prompts in Research**
+## **Key Principles for Effective AI Prompts in Research**
 
 1. **Specificity**: Define scope, context, and desired output format (e.g., "Compare X and Y frameworks in 300 words").
 2. **Iterative Refinement**: Adjust prompts based on initial outputs (e.g., "Expand Section 3 to include case studies").
