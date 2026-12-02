@@ -7,7 +7,7 @@ scope decision in ROADMAP.md.
 Checks:
   1. LINKS    - every relative Markdown link in every .md file resolves
                 to an existing file (URL-decoded, anchors stripped)
-  2. H1       - every guide, lab, and template file starts with an H1
+  2. H1       - every content file in a subdirectory starts with an H1
   3. INDEX    - every content file is listed in its directory's README
                 (advanced guides, labs, templates)
   4. COVERAGE - every advanced guide is referenced by CURRICULUM.md
@@ -60,12 +60,14 @@ def check_links(root: Path, report: list):
 
 
 def check_h1(root: Path, report: list):
-    """Guide, lab, and template files must open with an H1 title."""
-    watched_dirs = ("Advanced Prompt Engineering Techniques", "labs", "templates")
+    """Every content file in any content directory must open with an H1 title.
+
+    Applies to every .md file inside a subdirectory except README.md files
+    (indexes may use their own conventions)."""
     for path in iter_markdown(root):
         rel = path.relative_to(root)
-        if len(rel.parts) < 2 or rel.parts[0] not in watched_dirs:
-            continue
+        if len(rel.parts) < 2:
+            continue  # root-level files (README, CURRICULUM, ...) are exempt
         if rel.name == "README.md":
             continue
         first_line = path.read_text(encoding="utf-8", errors="replace").lstrip().splitlines()
