@@ -257,3 +257,69 @@ These are the definitional questions people fail: both terms are known, the diff
 **What weak answers miss:** Treating it as a job title someone else holds. The strong answer includes an example attack you would run yourself.
 
 **Review:** [Glossary — Red teaming](../glossary/glossary.md) · [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md)
+
+## Part 4 — Misconceptions interviewers listen for
+
+These ten statements are all false. In each case, the interview question is "why is this wrong?" — being able to correct them precisely is a stronger signal than any right answer above.
+
+### Q31. "Lower temperature makes the model more accurate." True?
+
+**Strong answer:** No. Temperature shapes sampling variety, not correctness. If outputs are wrong, the fixes are better instructions, examples, constraints, or a different technique — changing temperature mostly changes *which* wrong answers you get, and format constraints are more reliable than sampling settings for consistency.
+
+**Review:** [Glossary — Temperature](../glossary/glossary.md)
+
+### Q32. "Prompt injection can be fixed with better prompt wording." True?
+
+**Strong answer:** No. Prompt wording is a mitigation layer, never a boundary. Real defense is architectural: treat content as untrusted, separate channels, restrict tools, verify outputs. A prompt that resists today's phrasing loses to tomorrow's.
+
+**Review:** [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md)
+
+### Q33. "JSON mode guarantees correct answers." True?
+
+**Strong answer:** No. Schema-constrained decoding guarantees the output *parses*. Content correctness is untouched: a schema-valid answer can be confidently wrong. Parse-ability is the floor, not the ceiling — validate content downstream.
+
+**Review:** [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md)
+
+### Q34. "More few-shot examples are always better." True?
+
+**Strong answer:** No. Examples cost context, and a homogeneous set teaches the common case while failing the edges. Selection and diversity beat count — two well-chosen examples that include an edge case outperform five near-duplicates.
+
+**Review:** [Few-Shot Mastery guide](../Advanced%20Prompt%20Engineering%20Techniques/Few-Shot%20Mastery%20and%20Example%20Selection.md)
+
+### Q35. "Chain-of-thought always improves results." True?
+
+**Strong answer:** No. CoT helps on multi-step problems where intermediate reasoning changes the outcome; on simple retrieval or formatting tasks it adds tokens, latency, and sometimes confabulated rationale. It is a design decision with measurable effects, not a default.
+
+**Review:** [Glossary — Chain-of-thought prompting](../glossary/glossary.md) · [Beginners guide §3](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md)
+
+### Q36. "A longer context window means retrieval is no longer needed." True?
+
+**Strong answer:** No. Long contexts lose the middle (position effects), cost more, and do not solve freshness or citation for corpora bigger than any window. The right answer discusses long-context *and* RAG as tools with different jobs.
+
+**Review:** [Long-Context guide](../Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md)
+
+### Q37. "Giving the model a persona grants it expertise." True?
+
+**Strong answer:** No. A persona activates register, framing, and defaults — it does not add knowledge or competence the model lacks. "Act as a senior tax accountant" changes the voice, not the accuracy of the tax answer; domain limits still apply.
+
+**Review:** [Glossary — Persona/role prompting](../glossary/glossary.md)
+
+### Q38. "A/B testing means trying a few prompts and picking the one I like." True?
+
+**Strong answer:** No. A/B testing is controlled comparison on the same inputs with a metric decided in advance. Vibes-based iteration is what the discipline exists to replace; the difference is reproducibility and a decision rule.
+
+**Review:** [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md) · [Glossary — A/B testing](../glossary/glossary.md)
+
+### Q39. "Model providers handle security, so prompts do not matter for it." True?
+
+**Strong answer:** No. Providers handle safety policies (refusals); the application's injection and data-handling risks are the application's to architect. OWASP's LLM Top 10 exists precisely because application design, not the provider, carries the risk.
+
+**Review:** [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md) · [references — OWASP](../references/references.md)
+
+### Q40. "Prompt engineering will be obsolete once models improve." True?
+
+**Strong answer:** No — it changes shape. Instruction-following is getting more forgiving, but the durable parts are not phrasing tricks: deciding what information the model needs, specifying output contracts, designing verification, and architecting context. Someone still designs the inputs; better models raise the ceiling, they do not remove the design problem.
+
+**What weak answers miss:** Conceding the premise or defending prompt tricks. The strong answer reframes around the durable half of the discipline.
+
+**Review:** [CURRICULUM — what this discipline is](../CURRICULUM.md#working-definition)
