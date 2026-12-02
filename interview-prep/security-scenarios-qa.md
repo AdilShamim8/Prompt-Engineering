@@ -121,4 +121,4 @@ The format matches the other banks: scenario, strong response, what weak respons
 
 **Strong answer:** Reversing the direction is a senior signal. Ask: "What untrusted text reaches your models today?" "What can the model trigger, and what gates those consequences?" "What's in your system prompts that shouldn't be?" "How do you know when an injection attempt succeeded?" A team with crisp answers is a team you can learn from; a team that answers "we haven't had problems" is telling you their monitoring, not their security, is absent. Asking these questions costs nothing and demonstrates the instinct every interviewer is hunting: treat untrusted input as hostile by default.
 
-**Review:** [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md) · the interviewer kit (added later in this directory)
+**Review:** [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md) · [the interviewer kit](interviewer-kit.md)
