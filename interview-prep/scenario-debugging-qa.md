@@ -74,3 +74,55 @@ Good candidates ask clarifying questions before answering — it is graded, not 
 **Weak response misses:** "Prompt harder" as the path from 95 to 99; no error analysis; no verification layer; treating the accuracy number as uniform across fields.
 
 **Review:** [Hallucination Reduction guide](../Advanced%20Prompt%20Engineering%20Techniques/Hallucination%20Reduction%20and%20Source%20Verification.md) · [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md)
+
+## Part 3 — Architecture failure scenarios
+
+### Scenario 5 — "The prompt works in the playground, fails in production"
+
+**Situation:** Carefully tuned in the provider's chat UI; wired into the API, quality collapses.
+
+**Strong response:** Diff the environments, in order of likelihood: the UI's hidden system prompt and defaults (the API call has exactly yours — and nothing else), sampling parameters (UI defaults differ from API defaults), conversation context (UI carries the whole session; production may send a fresh call), and input differences (real users send things you never tested: empty, 200 pages, wrong language). The fix: recreate the production environment in testing — same parameters, same context shape, real input distribution — and build the golden set from *production* samples, not playground examples.
+
+**Weak response misses:** Blaming "the model" as if the UI and API were the same system; testing with playground-shaped inputs.
+
+**Review:** [Fundamentals Q&A part 1](fundamentals-qa.md) · [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md)
+
+### Scenario 6 — "The few-shot extractor taught itself wrong"
+
+**Situation:** Few-shot extraction with 10 examples works beautifully on common documents; it invents values on a new document type.
+
+**Strong response:** Recognize overfitting to the example distribution: a homogeneous example set teaches that every input looks like the examples, so novel inputs get shoehorned. Fixes: diversify the set deliberately (add the new document type as an example class), add a decline example ("if the field is absent, return `not_found`"), and re-measure on a test set that includes the failing type. Preventive: the example set is a maintained asset with its own test coverage — add an example when a new failure class appears, not five more of the same.
+
+**Weak response misses:** Naming overfitting; the decline example as the specific fix; example sets as *maintained* rather than written once.
+
+**Review:** [Few-Shot Mastery guide](../Advanced%20Prompt%20Engineering%20Techniques/Few-Shot%20Mastery%20and%20Example%20Selection.md)
+
+### Scenario 7 — "It only reads the top of the document"
+
+**Situation:** Answers come from the first pages of a 150-page document; the answer is on page 90.
+
+**Strong response:** Position effect — the lost-in-the-middle phenomenon: models attend least to the middle of long contexts. Fixes, in order of cost: restructure the context (question-relevant sections first and last — this is retrieval, the RAG answer), chunk and map-reduce so no call sees an unmanageable middle, or add an explicit locate-then-read chain (stage 1: find relevant pages; stage 2: read them). Verify the fix on documents where the answer is *deliberately* at different positions — that is the test set this failure teaches you to build.
+
+**Weak response misses:** Knowing the position effect exists as a named phenomenon; the position-varied test set.
+
+**Review:** [Long-Context guide](../Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md) · [RAG Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/RAG%20Prompting.md)
+
+### Scenario 8 — "The one prompt that does everything"
+
+**Situation:** A single prompt handles triage, summarization, and drafting. All three jobs are now unreliable.
+
+**Strong response:** Prompt sprawl — one instruction set doing three jobs, optimized for none. The response: split by job into a chain with per-stage schemas and verification, keep a shared context block for what all stages need, and measure each stage against its own test set. The trade-off to say out loud: more calls, more latency, and interface surfaces to maintain — bought for reliability that one prompt cannot deliver. Also worth saying: this is usually discovered, not designed — the prompt *accreted* jobs; the interview answer is the same as the production answer: decompose.
+
+**Weak response misses:** Naming the trade-off; trying to fix sprawl with more instructions to the mega-prompt.
+
+**Review:** [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)
+
+### Scenario 9 — "Same prompt, wildly different answers across runs"
+
+**Situation:** An internal tool gives "inconsistent quality" — the same request sometimes gets 5-star output, sometimes unusable.
+
+**Strong response:** Separate the two variance sources: sampling variance (fixable with lower temperature/top-p and format constraints) and *ambiguity* variance (the prompt legitimately supports multiple readings; tightening the task, format, and constraints removes the readings). Diagnose which: if outputs are *different but individually reasonable*, it is ambiguity; if they vary in quality, look at sampling settings and instruction position. The senior close: consistency is mostly a design property, not a dial property — you constrain the shape of acceptable outputs and verify, rather than hoping for the mode.
+
+**Weak response misses:** The ambiguity/sampling distinction; treating temperature alone as the consistency fix.
+
+**Review:** [Glossary — Deterministic vs. stochastic output](../glossary/glossary.md) · [Fundamentals Q&A part 2](fundamentals-qa.md)
