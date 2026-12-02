@@ -124,3 +124,61 @@ The format matches [definitions Q&A](definitions-qa.md) and [fundamentals Q&A](f
 **What weak answers miss:** The diagnosis-first framing — this question is really about troubleshooting instincts.
 
 **Review:** [CURRICULUM Stage 3](../CURRICULUM.md#stage-3--core-production-techniques) · [Beginners guide §6.3](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md)
+
+## Part 3 — Role, audience, and framing patterns
+
+### Q15. Does role prompting ("act as a senior X") actually work?
+
+**Strong answer:** Yes, within its scope: it activates register, framing, and defaults — the model answers more like someone with that role would, which matters for tone, terminology, and perspective. It does not add expertise the model lacks; the strong answer draws the line and gives the test: check whether the *substance* changes or only the style.
+
+**What weak answers miss:** The line. "Role prompting improves quality" without the mechanism (activation, not competence) fails the follow-up.
+
+**Review:** [Glossary — Persona/role prompting](../glossary/glossary.md)
+
+### Q16. When is audience framing ("explain to a 10-year-old") more useful than a persona?
+
+**Strong answer:** When the variable that matters is the *output's* reading level and vocabulary, not the model's perspective. Audience framing directly specifies the comprehension target — words per sentence, analogies, assumed background. A persona is indirect: it implies an audience through a character. Use the direct tool when the audience is the job; use the persona when the model needs a *stance* (skeptic, editor, devil's advocate) rather than a reading level.
+
+**What weak answers miss:** The directness argument — or using both stacked ("act as a professor explaining to a child") without noticing the redundancy or the conflict.
+
+**Review:** [Glossary — Persona/role prompting](../glossary/glossary.md) · [Beginners guide §4](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md)
+
+### Q17. How do you control tone without "be friendly" hand-waving?
+
+**Strong answer:** Specify tone by reference and example, not adjective: name the register (formal report vs. chat message), show one desired-length example of the voice, and constrain the extremes ("no exclamation marks", "no emoji", "under 120 words"). Adjectives like "professional" have many readings; an example sentence in the target voice has one. The general law: examples specify what adjectives cannot.
+
+**What weak answers miss:** The example-based mechanism — tone is exactly the dimension where examples beat instructions.
+
+**Review:** [Few-Shot Mastery guide](../Advanced%20Prompt%20Engineering%20Techniques/Few-Shot%20Mastery%20and%20Example%20Selection.md) · [Marketing collection](../AI%20Prompts%20for%20Marketing%20%26%20Communications/)
+
+### Q18. What is the "perspective rotation" pattern and when is it worth a call?
+
+**Strong answer:** Asking the same question from multiple perspectives (optimist/pessimist/auditor; or three different stakeholder personas) and synthesizing — a self-consistency for judgment calls rather than single answers. Worth a call when the failure mode is blind spots in a single framing (strategy reviews, risk analysis, naming decisions); wasted when a right answer exists and the rotation just resamples the same fact.
+
+**What weak answers miss:** Knowing when it is resampling noise rather than exploring a space.
+
+**Review:** [Agent-Oriented Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/Agent-Oriented%20Prompting.md) · [Glossary — Self-consistency](../glossary/glossary.md)
+
+### Q19. What framing mistakes make outputs worse even when the prompt is technically complete?
+
+**Strong answer:** (1) Leading framing — a question phrased so the desired answer is implied ("what makes our new pricing great?") biases outputs toward agreement. (2) Buried-the-lede task — the actual ask lost in background. (3) Double negatives and compound asks — the model answers half. (4) No-framing at all — the model imports the chat-UI assistant register into a document it is drafting. The fix in every case is making the deliverable and its audience explicit.
+
+**What weak answers miss:** The leading-question bias — it is both the most common and the least noticed, and it converts a generation task into a confirmation task.
+
+**Review:** [Beginners guide §6](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md) · [Glossary — Constraint](../glossary/glossary.md)
+
+### Q20. When does a "critique your own answer" instruction help, and when is it theater?
+
+**Strong answer:** It helps when the critique pass is given specific criteria (a rubric, a checklist) and the authority to change the answer — self-refinement with a target (Madaan et al., 2023, established the pattern with feedback). It is theater when the instruction is "double-check your work" with no criteria: the model, being optimized to be agreeable to its context, tends to re-justify its own prior output. Give the critic a rubric and you gave it teeth; give it nothing and it rubber-stamps.
+
+**What weak answers miss:** The criteria condition — self-critique without a rubric is the exact "self-refine theater" trap interviewers are naming with this question.
+
+**Review:** [Glossary — Meta-prompting](../glossary/glossary.md) · [references — Self-Refine](../references/references.md) · [Meta-Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/Meta-Prompting%20and%20Prompt%20Optimization.md)
+
+### Q21. What do you do when the model answers a *different, easier* question than the one you asked?
+
+**Strong answer:** First diagnose why: usually the real question is ambiguous (two readings, the model took the easier one) or genuinely hard (the model substitutes the nearest familiar task). Fixes: tighten the task statement to one reading, add a constraint that rules out the easier reading, or make the difficulty explicit in the prompt. If the substitution persists, that is a capability limit — restructure (chain it, add tools) rather than rephrasing a fourth time.
+
+**What weak answers miss:** Treating it as a wording problem after the second failed rephrase — the instinct to keep rephrasing instead of re-architecting is what's being filtered.
+
+**Review:** [Beginners guide §6.3](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md) · [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)
