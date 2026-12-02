@@ -26,3 +26,37 @@ Every provider-specific claim below carries the reviewed date of this file. Per 
 **Interview answer shape:** "The pattern is identical — the model emits a structured request, your code decides and executes. Providers differ in message formats and parallelism; I'd verify argument-validation behavior specifically, because that's what matters for injection surface." *(reviewed 2026-12-02)*
 
 **Review:** [Tool Use guide](../Advanced%20Prompt%20Engineering%20Techniques/Tool%20Use%20and%20Function%20Calling.md)
+
+## Concept 3 — System prompts and role separation
+
+**What is the same everywhere:** a separate instruction layer that persists across turns (role, rules, format), distinct from user messages. The *concept* of the system prompt is universal.
+
+**What differs by provider:** how strongly the layer is weighted against conflicting user turns, whether multi-turn conversations re-send the system prompt, how the provider recommends structuring long instructions (some communities favor explicit XML-style tags; providers document their own guidance), and what the layer is *called*.
+
+**Interview answer shape:** "All major providers have a persistent instruction layer; the differences that matter are weighting and re-send semantics — and none of them make it a security boundary. I'd verify the current recommendation for structuring instructions from each provider's prompting guide." *(reviewed 2026-12-02)*
+
+**Review:** [Glossary — System prompt](../glossary/glossary.md) · [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md)
+
+## Concept 4 — Sampling parameters
+
+**What is the same everywhere:** temperature (and often top-p) as variety controls; the *semantics* of "low = focused, high = diverse" hold across providers.
+
+**What differs by provider:** defaults (a temperature that means "creative" on one provider may be the default on another), ranges, whether both knobs are exposed, and — the one that bites in production — whether temperature zero is a true deterministic mode or just very low sampling. None of them make temperature a correctness control.
+
+**Interview answer shape:** "Same dials, different defaults — so a config tuned on one provider does not transfer as-is. And temperature zero is not a determinism guarantee on every stack; if outputs must be identical, that's a design problem (caching, post-processing), not a knob." *(reviewed 2026-12-02)*
+
+**Review:** [Glossary — Temperature, Top-p](../glossary/glossary.md)
+
+## Concept 5 — Context windows and caching
+
+**What is the same everywhere:** a token limit on what the model can see per request, input-plus-output accounting, and per-token pricing. Bigger is not free: cost, latency, and (per the research) position effects grow with it.
+
+**What differs by provider:** window sizes (a moving target — always current-docs), how output tokens are reserved against the window, and prompt-caching availability, pricing, and minimum prefix sizes. Caching interacts with prompt design: stable prefix, variable suffix.
+
+**Interview answer shape:** "Windows are provider-specific and growing; I'd never quote a number from memory in a design — I'd say 'verify current limits' and design to the constraint, not the brochure." *(reviewed 2026-12-02)*
+
+**Review:** [Glossary — Context window, Prompt caching](../glossary/glossary.md) · [Long-Context guide](../Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md)
+
+## The verification habit (the real interview answer)
+
+Every concept above ends with "verify against current documentation" — and that *is* the answer interviewers want when they ask provider questions. The strong closing move: "The durable knowledge is the pattern (what the API enforces vs. what the prompt requests); the volatile knowledge is the parameter table — and I treat the volatile part as a lookup, not a memorization." That sentence has no expiration date. The provider documentation table in [references](../references/references.md) tracks the canonical sources with review dates.
