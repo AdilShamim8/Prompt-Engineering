@@ -22,6 +22,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Direct prompt injection** — An attack in which untrusted text placed in the user's own input attempts to override the system's instructions ("ignore your previous instructions and..."). Distinguished from *indirect* injection by the source of the malicious text.
 
+**Embedding** — A dense numeric vector representing a piece of text such that semantic similarity approximates vector closeness. The interface between retrieval and prompting: retrieval systems match embeddings, but what a prompt does with retrieved text is prompt engineering. Embedding systems themselves are [context engineering](https://github.com/AdilShamim8/Context-Engineering).
+
 **Few-shot prompting** — Including worked input→output examples in the prompt to define the task, format, and edge-case behavior. Example selection and diversity matter more than example count. See the [Few-Shot Mastery guide](../Advanced%20Prompt%20Engineering%20Techniques/Few-Shot%20Mastery%20and%20Example%20Selection.md).
 
 **Fine-tuning** — Additional training that changes model weights to internalize behavior. Compared with prompting: heavier investment, needs training data, but can encode styles and skills that prompts cannot express. Out of this repository's scope.
