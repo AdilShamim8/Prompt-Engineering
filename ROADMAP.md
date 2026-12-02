@@ -35,8 +35,7 @@ Ordered by learning value; each is a self-contained contribution (see [`CONTRIBU
 
 1. **Second capstone** — a generative/creative-track capstone for readers who do not want the extraction focus; the long-context position-effects lab (§3.4) is now covered by Lab 6.
 2. **PDF refresh** — regenerate collection PDFs from current Markdown for readers who want offline copies.
-3. **CI integration** — run `scripts/validate.py` on push once a runner configuration is chosen.
-4. **Interview-prep community feedback** — the question banks are model-written and dated; real interviewer feedback is the natural next review cycle.
+3. **Interview-prep community feedback** — the question banks are model-written and dated; real interviewer feedback is the natural next review cycle. CI integration is complete (see the status table).
 
 ## Maintenance policy
 
