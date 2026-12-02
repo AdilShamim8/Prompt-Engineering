@@ -58,3 +58,5 @@ Peer-reviewed or widely-cited preprint research behind the core techniques. Link
 ## Citation policy for contributors
 
 Adding a source to this file requires: (1) a real, checkable link; (2) one sentence on what it is authoritative for; (3) a reviewed date if it describes a changing product. Fabricated or unverifiable references are treated as content bugs — see [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+
+**Legacy exception:** the audience collections predate this policy and retain the footnoted URLs of the original PDF-era guides (each collection's main guide carries its footnote list). Those URLs are historical artifacts of the original content, not curated sources; new and revised content cites only sources that meet the three requirements above.
