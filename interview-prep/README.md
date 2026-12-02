@@ -39,6 +39,7 @@ Question banks are added to this directory one topic at a time; the contents tab
 | [Provider Cheatsheet](provider-cheatsheet.md) | Concept-level provider differences with verification pointers (dated) |
 | [Coding-Lite Challenges](coding-lite-challenges.md) | Schema design, tool-call handling, retry design — the hands-on round |
 | [Stakeholder Communication Q&A](stakeholder-communication-qa.md) | Explaining prompts to executives, expectation setting, honest limits |
+| [Mock Interview Scripts](mock-interview-script.md) | Three timed, leveled mock interviews built from the question banks |
 
 ## What these interviews actually test
 
