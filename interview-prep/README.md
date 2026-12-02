@@ -21,7 +21,7 @@ The grading bar mirrors the repository's own stance: techniques are explained wi
 3. **The day before:** the quick revision cheatsheet (added later in this directory) is designed to be the last thing you read.
 4. **As an interviewer:** the [interviewer kit](interviewer-kit.md) tells you what to ask and what good answers sound like.
 
-Question banks are added to this directory one topic at a time; the contents table below lists each file as it lands.
+The contents table below lists every file in this directory; each lands complete and cross-linked to the curriculum materials it draws on.
 
 ## Contents
 
