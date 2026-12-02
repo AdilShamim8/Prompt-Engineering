@@ -76,3 +76,55 @@ The format matches the other banks. The graded skill: turning "it seems better" 
 **What weak answers miss:** Treating disagreement as reviewer error to average away, rather than a rubric defect to fix.
 
 **Review:** [Glossary — Rubric](../glossary/glossary.md)
+
+## Part 3 — LLM-as-judge
+
+### Q9. When is LLM-as-judge legitimate, and when is it self-deception?
+
+**Strong answer:** Legitimate: scaling a *rubric* over many outputs — checking many candidate summaries against the same anchored criteria — with calibration against human-labeled examples and periodic spot-checks by a human. Self-deception: asking a model "which output is better?" with no rubric, on your own outputs, for decisions that matter (hiring, grading, safety). The differences that matter: judge ≠ author model (self-preference bias — models favor their own style), rubric or no rubric (unanchored judgment is vibes at scale), and calibration (a judge uncorrelated with humans on a labeled sample is a random number generator with confidence).
+
+**What weak answers miss:** All three conditions together — naming one bias and missing the calibration requirement is the most common near-miss.
+
+**Review:** [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md) · [Glossary — LLM-as-judge](../glossary/glossary.md)
+
+### Q10. What are the known judge biases, and how do you counter each?
+
+**Strong answer:** (1) *Position bias* — judges favor the first (or last) presented option; counter: evaluate both orders and require agreement, or randomize position. (2) *Verbosity bias* — longer looks better; counter: a concision dimension in the rubric, or length-controlled comparisons. (3) *Self-preference* — models rate their own outputs higher; counter: a different model family as judge. (4) *Anchoring by example* — a judge that sees a "reference answer" sometimes grades similarity to it rather than quality; counter: grade against criteria, with references used as anchors *for the rubric*, not as a comparison target. Each bias has a test: run known-biased pairs (identical outputs in swapped positions) through the judge — if the judge has a favorite position, it fails its own calibration.
+
+**What weak answers miss:** The counter-tests — knowing the bias list without knowing how to *detect* it in your own setup is theory without engineering.
+
+**Review:** [Glossary — LLM-as-judge](../glossary/glossary.md)
+
+### Q11. "The judge agrees with our human reviewers 82% of the time." Good enough?
+
+**Strong answer:** Depends on the baseline and the stakes. 82% against two humans agreeing with each other 88% of the time is close-to-human and fine for triage — not for final decisions. 82% when humans agree 95% of the time is a wide gap and needs the disagreement analysis: *which* cases does the judge miss (a consistent failure class = a rubric fix or a judge swap; scattered disagreements = the ceiling of the judge setup). And the decision rule: the judge screens and ranks; humans decide anything with consequence — the judge is a force multiplier for review, not a replacement for it.
+
+**What weak answers miss:** The human-human baseline — 82% is meaningless without knowing how much humans agree with each other on the same task.
+
+**Review:** [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md)
+
+## Part 4 — Regression, A/B, and CI discipline
+
+### Q12. What is a prompt regression, and how do you catch one before users do?
+
+**Strong answer:** A regression is a quality drop introduced by a change that fixed something else — the new prompt wins the case you were chasing and silently loses two cases you were not watching. Catching it: the golden set runs on every prompt change (the change ships only if the set holds or improves), the set includes every incident that ever shipped (failures become test cases), and provider-side changes get a scheduled re-run (silent model updates are regressions you did not cause but must catch). The discipline is the whole answer: one changed prompt, one set run, no exceptions for "small" wording tweaks — the small ones are the classic regression source.
+
+**What weak answers miss:** "Small change" exemption and the silent-model-update re-run — the two holes regressions actually slip through.
+
+**Review:** [Glossary — Regression](../glossary/glossary.md) · [Prompt Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md)
+
+### Q13. A/B testing vs. a golden set — when is each the right tool?
+
+**Strong answer:** A golden set is *development-time*: fast, deterministic (same inputs every run), catches regressions before shipping — but it is a sample you built, so it can drift from reality. A/B testing is *production-time*: real users, real distribution, real stakes — but slow, noisy, needs traffic volume, and measures the business metric rather than prompt correctness. The strong pattern is sequential: iterate against the golden set until it holds, then A/B in production to confirm the metric actually moves. Using A/B to do the golden set's job (exploratory iteration on live traffic) wastes weeks and risks real users on untested prompts.
+
+**What weak answers miss:** The sequential pattern, and what each instrument can *see* (correctness vs. behavior).
+
+**Review:** [Glossary — A/B testing](../glossary/glossary.md) · [Beginners guide §8](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md)
+
+### Q14. What belongs in CI for a prompt-based feature?
+
+**Strong answer:** (1) The validator: schema checks on outputs against a fixed set of inputs — parse failures and format drift caught instantly. (2) The golden set: run on every prompt or model change; a threshold breach fails the build. (3) Injection cases: the red-team set runs with the rest — security is a regression dimension. (4) Cost/length checks: a prompt whose golden-set run suddenly doubles token spend is a failed build, not a surprise bill. What does *not* belong: LLM-judge scoring on every push (too slow, too noisy — judges run as a scheduled job or pre-release gate, not per-commit). The summary sentence: deterministic checks per push, judgment checks per release.
+
+**What weak answers miss:** The per-push vs. per-release split — putting the judge in the hot path is the common over-engineering failure.
+
+**Review:** [Prompt Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md) · [ROADMAP — validation](../ROADMAP.md)
