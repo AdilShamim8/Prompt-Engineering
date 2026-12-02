@@ -140,3 +140,71 @@ The format matches [definitions Q&A](definitions-qa.md): strong answer, what wea
 **What weak answers miss:** Jumping straight to temperature 0 as a completeness guarantee — it is not.
 
 **Review:** [Glossary — Deterministic vs. stochastic output](../glossary/glossary.md) · [Glossary — Temperature](../glossary/glossary.md)
+
+## Part 3 — Common mistakes (and how you avoid them)
+
+This section reverses the format: each entry names a mistake candidates actually make in production, and the strong answer is how you avoid it. Interviewers ask these as "tell me about a prompt that failed" — having yours ready is the preparation.
+
+### Q17. What are the most common mistakes you see in production prompts?
+
+**Strong answer:** Five, in rough order of frequency: (1) vague task — the model cannot know what "good" means; (2) buried instructions — important rules lost mid-context; (3) missing constraints — undefined edge behavior; (4) prompt sprawl — one prompt doing five jobs, doing none reliably; (5) no escape hatch — the model forced to answer where it should decline. The fix pattern is the same: structure, constraints, and a debugging procedure, not more adjectives.
+
+**What weak answers miss:** Specificity. This question is asking whether you have a personal taxonomy of failure, built from real debugging.
+
+**Review:** [Beginners guide §6 — pitfalls](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md)
+
+### Q18. What is "prompt sprawl" and how do you fix it?
+
+**Strong answer:** One prompt accumulating jobs — extract, summarize, classify, format, translate — until none is done reliably. Fix: decompose into a chain (or parallel calls) where each stage has one job and its own verification. The tell in an interview: you can name what you moved OUT of the prompt, not just what you added.
+
+**What weak answers miss:** Recognizing sprawl as a decomposition problem, not a wording problem.
+
+**Review:** [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)
+
+### Q19. A stakeholder asks for "one prompt that does everything." How do you respond?
+
+**Strong answer:** Take the requirement seriously, then test it: prototype the mega-prompt against the use cases, measure, and show the failure pattern — usually good on the common case, unreliable at the edges. Then present the chain alternative with its cost trade-off. Data beats doctrine; but walk in knowing the likely outcome is decomposition.
+
+**What weak answers miss:** Either fighting the stakeholder on principle or agreeing without measuring. The hire signal is turning a preference dispute into a data question.
+
+**Review:** [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md) · [Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md)
+
+### Q20. What is the mistake people make with examples in prompts?
+
+**Strong answer:** Treating examples as decoration instead of specification: too few, too similar, or inconsistent with the stated instructions (the model follows the examples over the words). The rules: examples must match the requested format exactly; include an edge case; check the set's diversity — a homogeneous set teaches the model that only the common case exists.
+
+**What weak answers miss:** The conflict case — when instruction and example disagree, the example usually wins. That is a debugging insight, not trivia.
+
+**Review:** [Few-Shot Mastery guide](../Advanced%20Prompt%20Engineering%20Techniques/Few-Shot%20Mastery%20and%20Example%20Selection.md)
+
+### Q21. What mistake do people make with long inputs?
+
+**Strong answer:** Assuming position does not matter — critical material goes in the middle of a long context, where attention is weakest (lost in the middle). Fix: place the decision-critical content at the beginning and end; consider retrieval over wholesale stuffing. Second mistake: no delimiting between instructions and the input data, which both confuses parsing and creates injection surface.
+
+**What weak answers miss:** The position effect, or the delimiter/security point.
+
+**Review:** [Long-Context guide](../Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md)
+
+### Q22. What is the most common security mistake in prompt design?
+
+**Strong answer:** Trusting the system prompt — putting secrets in it, or assuming it cannot be overridden. The system prompt is instruction, not enforcement; anything security-critical belongs behind a boundary the model cannot reach (permissions, allowlists, a human approval step). A close second: feeding untrusted content into a prompt without delimiters or a verification layer.
+
+**What weak answers miss:** Any example of what "architectural defense" means concretely.
+
+**Review:** [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md) · [Glossary — Untrusted input](../glossary/glossary.md)
+
+### Q23. What is the most common evaluation mistake?
+
+**Strong answer:** Judging on vibes from the last few interactions — the sample is tiny, cherry-picked, and uncomparable across prompt versions. The fix is a saved test set and a rubric decided before looking at outputs. The evaluation mistake behind most shipped regressions is skipping evaluation entirely on "small" changes.
+
+**What weak answers miss:** That the mistake is methodological (no set, no rubric), not perceptual ("I should look more carefully").
+
+**Review:** [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md)
+
+### Q24. How do you keep your own prompt work maintainable?
+
+**Strong answer:** Treat prompts as versioned assets: a prompt library with purpose and owner metadata, changes reviewed against a golden set, and the current prompt in a file (not in someone's chat history). Version prompts alongside the code that consumes their output, because the output contract is an API whether or not it is labeled one.
+
+**What weak answers miss:** Having done it. This question is usually asked of mid-level+ candidates, and the difference between talking about versioning and having felt a regression is audible.
+
+**Review:** [Prompt Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md) · [Glossary — Prompt library](../glossary/glossary.md)
