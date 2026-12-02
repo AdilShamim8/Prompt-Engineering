@@ -12,7 +12,7 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 | Stage 3 — Core techniques | 13 advanced guides, tiers A–E (CURRICULUM §3.1–3.13) | Complete |
 | Stage 3 — Guide standards | Objectives/prerequisites headers and practice sections per guide | Complete |
 | Stage 4 — Domain collections | 7 collections: Business, Data Science, Researchers, Students, Teachers, HR, Marketing | Complete |
-| Stage 5 — Labs | 5 labs + capstone (baselines, few-shot, evaluation, red-teaming, chains, domain capstone) | Complete — one lab gap remains (long-context) |
+| Stage 5 — Labs | 6 labs + capstone (baselines, few-shot, evaluation, red-teaming, chains, position effects, domain capstone) | Complete — more welcome |
 | Stage 6 — Interview prep | 16-file annex: question banks, design cases, mocks, interviewer kit (CURRICULUM §6) | Complete — extend as the field moves |
 | Templates | Universal and advanced reusable prompt templates | Complete — more welcome |
 | Glossary | Repository-wide terminology (63 terms) | Complete — extend as terms appear |
