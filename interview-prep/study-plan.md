@@ -32,3 +32,17 @@ Pass check: your mock scores 4+ on accuracy, structure, and compression. If it d
 ### The one-week compressed version
 
 Days 1–2: definitions + fundamentals banks, spoken. Day 3: patterns + evaluation banks. Day 4: security bank + two design cases. Day 5: scenario bank, out loud, timed. Day 6: one full mock. Day 7: cheatsheet only. Compressed works if — and only if — you already knew the material and are refreshing; it cannot create fluency from zero.
+
+## Part 4 — Self-diagnosis: finding your weak bank
+
+Score yourself 1–5 per bank, honestly:
+
+| If you cannot… | Your weak bank is | Fix |
+|---|---|---|
+| Define terms in under 30 seconds | [Definitions](definitions-qa.md) | Re-read glossary entries for the terms you missed, next day retest |
+| Work a scenario without jumping to a fix | [Scenarios](scenario-debugging-qa.md) | Lab 1 + Beginners §6.3, then re-run scenarios 1–5 |
+| Name limits unprompted | All technique banks | For each technique you know, write one sentence on what it cannot do — from the guide's limits section |
+| Finish a design answer in five minutes | [Design cases](system-design-cases.md) | Re-learn Part 1's six moves; practice the moves, not the case |
+| Score 4+ on your mock | Mock + weakest bank | Repeat the mock after fixing the weakest bank; two mock runs minimum |
+
+The diagnosis is a loop, not a form: fix the weakest bank, re-mock, re-diagnose. Two or three iterations is normal before interview-ready.
