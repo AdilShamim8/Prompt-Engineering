@@ -208,3 +208,61 @@ This section reverses the format: each entry names a mistake candidates actually
 **What weak answers miss:** Having done it. This question is usually asked of mid-level+ candidates, and the difference between talking about versioning and having felt a regression is audible.
 
 **Review:** [Prompt Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md) · [Glossary — Prompt library](../glossary/glossary.md)
+
+## Part 4 — Token and cost literacy
+
+### Q25. How do you reason about the cost of a prompt?
+
+**Strong answer:** Three drivers: input tokens (your prompt and context — you pay for everything the model reads, including few-shot examples and pasted documents), output tokens (usually priced higher), and call count (a chain multiplies calls; self-consistency multiplies by sampled paths). Optimization order: cut irrelevant context first (biggest lever), then constrain output length with a format spec or max tokens, then question the architecture (is a chain doing work one call could do?).
+
+**What weak answers miss:** The input-cost realization — candidates price the output and forget the pasted 50-page document in the input.
+
+**Review:** [Glossary — Token](../glossary/glossary.md) · [Long-Context guide](../Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md)
+
+### Q26. What is context budgeting?
+
+**Strong answer:** Deciding how the context window gets spent: how much for instructions, examples, retrieved material, and how much to reserve for the output — before you build the prompt. It is a design constraint like a budget: without one, few-shot examples and pasted context silently crowd out either the instructions' clarity or the output's room.
+
+**What weak answers miss:** The word "deciding" — treating the window as something that fills up rather than something you allocate.
+
+**Review:** [Long-Context guide](../Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md) · [Context-Engineering repository](https://github.com/AdilShamim8/Context-Engineering)
+
+### Q27. Your JSON responses are getting cut off mid-object. What is happening and what are the fixes?
+
+**Strong answer:** Most likely max tokens — the response length cap is truncating output before the object closes. Fixes, in order: reduce required output (trim fields, shorten the schema), raise max tokens if the budget allows, split the generation (chain it — extract in pages and merge), or drop examples that teach verbosity. A schema-valid format does not survive truncation; the fix is budget or design, not more insistent instructions.
+
+**What weak answers miss:** Naming the cause at all, or "ask the model to be shorter" as the first move — format and budget controls beat politeness.
+
+**Review:** [Glossary — Max tokens](../glossary/glossary.md) · [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md)
+
+### Q28. When is a more expensive, more capable model the right call?
+
+**Strong answer:** After the prompt is already good — right structure, right examples, right constraints — and the failure is capability (reasoning quality, instruction subtlety), not design. The decision path: fix the prompt first, verify the gap persists, then upgrade the model for the stages that need it. In chains, use the capable model only for the hard stage and cheap models for extraction and formatting — heterogeneous models per stage is a standard cost lever.
+
+**What weak answers miss:** Model routing per stage, or reaching for the upgrade before the prompt work is done.
+
+**Review:** [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)
+
+### Q29. How does prompt caching change prompt design?
+
+**Strong answer:** Stable prefixes get cached cheaply; churn in the prefix is a cache miss. So production design puts stable instructions (system prompt, tool definitions, long rubrics) at the front and variable content at the end, and avoids gratuitous edits to the system prompt — the cost of an "improvement" to a cached prefix includes re-warming the cache. Availability and pricing are provider-specific and worth verifying against current docs.
+
+**What weak answers miss:** The layout consequence (stable-front, variable-back) — the actual design change caching imposes.
+
+**Review:** [Glossary — Prompt caching](../glossary/glossary.md)
+
+### Q30. How do you set expectations with stakeholders about what prompts cost?
+
+**Strong answer:** Give a per-call and per-workflow number, not a vibe: tokens per typical call (input and output), calls per workflow, multiply by volume, and show the levers (context trimming, shorter outputs, cheaper models for easy stages). Also set the reliability expectation: prompt spend is recurring compute, and quality fixes (verification layers) can add calls — cost and reliability trade against each other and both should be on the page.
+
+**What weak answers miss:** The workflow-level framing — per-call pricing without volume math answers the wrong question.
+
+**Review:** [Glossary — Token](../glossary/glossary.md) · [Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md)
+
+### Q31. What is the cheapest reliability improvement you know?
+
+**Strong answer:** An escape hatch plus a format constraint — "if the source does not state it, return `not_stated`" — costs nothing but tokens and removes an entire class of forced-fabrication failures. Runners-up: a golden set of 20–50 examples to catch regressions, and delimiter discipline between instructions and data. The pattern behind all three: cheap structure beats expensive wording.
+
+**What weak answers miss:** Anything cheap. Candidates reach for "use a better model" when the question asks for pennies.
+
+**Review:** [Glossary — Escape hatch](../glossary/glossary.md) · [Beginners guide §6](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md)
