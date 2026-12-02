@@ -91,7 +91,9 @@ Each email: Subject line, 200-300 words, one clear CTA, personalization elements
 
 ## Audience Targeting Mastery
 
-### Buyer Persona Development:[^7][^8]
+### Buyer Persona Development
+
+Sources: [^7][^8]
 
 ```
 Create detailed buyer personas for [product/service] based on this data: [customer information].
@@ -109,7 +111,9 @@ Generate 3 distinct personas with names and specific marketing applications.
 ```
 
 
-### Customer Journey Mapping:[^9][^10]
+### Customer Journey Mapping
+
+Sources: [^9][^10]
 
 ```
 Map the complete customer journey for [product/service] from awareness to advocacy.
@@ -128,7 +132,9 @@ Include touchpoints across digital and physical channels.
 
 ## Campaign Ideation Prompts
 
-### Creative Concept Generation:[^11][^12]
+### Creative Concept Generation
+
+Sources: [^11][^12]
 
 ```
 Generate 10 innovative campaign concepts for [product launch/promotion].
@@ -155,7 +161,9 @@ Focus on memorable, shareable concepts that drive measurable results.
 
 ## Content Generation Excellence
 
-### Product Descriptions:[^13][^14]
+### Product Descriptions
+
+Sources: [^13][^14]
 
 ```
 Write compelling product descriptions for [product] that convert browsers to buyers.
@@ -174,7 +182,9 @@ Avoid: Jargon, generic superlatives, feature lists
 ```
 
 
-### Blog Content:[^11]
+### Blog Content
+
+Sources: [^11]
 
 ```
 Write a [word count]-word blog post about [topic] targeting [audience].
@@ -196,7 +206,9 @@ Requirements:
 
 ## Brand Voice Consistency
 
-### Voice Development:[^15][^16][^17]
+### Voice Development
+
+Sources: [^15][^16][^17]
 
 ```
 Analyze these brand content samples [insert 3-5 examples] and create comprehensive voice guidelines.
@@ -215,7 +227,9 @@ Format as a practical guide for team consistency.
 
 ## Conversion Optimization
 
-### CTA Enhancement:[^18][^19][^20]
+### CTA Enhancement
+
+Sources: [^18][^19][^20]
 
 ```
 Create 8 high-converting CTA variations for [landing page/email].
@@ -238,7 +252,9 @@ Goal: Increase conversion rates while maintaining brand consistency.
 
 ## Success Metrics Framework
 
-### Key Performance Indicators by Content Type:[^21][^1]
+### Key Performance Indicators by Content Type
+
+Sources: [^21][^1]
 
 **Content Generation**:
 
@@ -271,7 +287,9 @@ Goal: Increase conversion rates while maintaining brand consistency.
 
 ## Implementation Best Practices
 
-### Optimization Process:[^4][^22]
+### Optimization Process
+
+Sources: [^4][^22]
 
 1. **Start Simple**: Begin with basic prompts and iterate
 2. **Add Specificity**: Include detailed context and constraints
@@ -374,133 +392,3 @@ Twitter(x) - https://x.com/adil_shamim8  <br>
 [^21]: https://jonathanmast.com/10-best-guidelines-for-measuring-ai-prompting-success/
 
 [^22]: https://foundationinc.co/lab/prompt-engineering-guide-marketers/
-
-[^23]: https://useme.com/en/blog/ai-prompts-for-copywriting/
-
-[^24]: https://narrato.io/blog/ai-copywriting-prompts-to-create-ads-that-grab-attention/
-
-[^25]: https://www.taskade.com/prompts/agency/research-target-audience-prompt
-
-[^26]: https://www.typeface.ai/blog/ai-copywriting-prompts-for-high-converting-ad-copy
-
-[^27]: https://storychief.io/blog/ai-marketing-prompts
-
-[^28]: https://docsbot.ai/prompts/tags?tag=Target+Audience
-
-[^29]: https://campusrecmag.com/seven-best-practices-for-ai-prompt-engineering/
-
-[^30]: https://www.copy.ai/blog/sales-marketing-ai-prompts
-
-[^31]: https://www.socialpilot.co/blog/ai-prompt-examples
-
-[^32]: https://www.digitalocean.com/resources/articles/prompt-engineering-best-practices
-
-[^33]: https://www.jasper.ai/prompts/24-copywriting-advanced-prompts
-
-[^34]: https://venngage.com/blog/ai-prompts-for-marketing/
-
-[^35]: https://cloud.google.com/discover/what-is-prompt-engineering
-
-[^36]: https://www.notion.com/help/guides/10-ai-prompts-to-help-marketers-write-better-copy-faster
-
-[^37]: https://kroolo.com/blog/ai-content-prompts
-
-[^38]: https://stratpilot.ai/powerful-ai-prompts-for-email-marketing-campaigns/
-
-[^39]: https://planable.io/blog/social-media-ai-prompts/
-
-[^40]: https://www.typeface.ai/blog/ai-email-prompts-for-writing-marketing-emails-that-drive-conversions
-
-[^41]: https://www.bigtincan.com/resources/ai-prompts-for-marketers/
-
-[^42]: https://www.copy.ai/blog/social-media-ai-prompts
-
-[^43]: https://www.salesforce.com/blog/ai-prompts-for-small-business-marketing/
-
-[^44]: https://www.copy.ai/tools/content-idea-generator
-
-[^45]: https://foundationinc.co/lab/chatgpt-email-marketing
-
-[^46]: https://www.glean.com/blog/ai-prompts-for-marketing
-
-[^47]: https://www.notion.com/templates/category/ai-prompts
-
-[^48]: https://yaelkeon.com/email-prompt/
-
-[^49]: https://blog.hubspot.com/marketing/ai-prompt-examples
-
-[^50]: https://socialbee.com/blog/ai-social-media-prompts/
-
-[^51]: https://clickup.com/ai/prompts/marketing-plan
-
-[^52]: https://workspace.google.com/resources/ai/prompts-for-marketing/
-
-[^53]: https://spinsucks.com/communication/ai-public-relations-prompts/
-
-[^54]: https://www.jasper.ai/prompts/brainstorming-unique-marketing-angles
-
-[^55]: https://www.copy.ai/tools/product-description-generator
-
-[^56]: https://mediashower.com/blog/press-release-generator/
-
-[^57]: https://www.aiprm.com/prompts/copywriting/product-description/
-
-[^58]: https://ahrefs.com/writing-tools/product-description-generator
-
-[^59]: https://clickup.com/ai/prompts/creating-press-releases
-
-[^60]: https://www.jasper.ai/prompts/writing-product-descriptions
-
-[^61]: https://www.aiforwork.co/prompt-articles/chatgpt-prompt-digital-marketing-specialist-marketing-create-a-conversion-rate-optimization-plan-a75dd
-
-[^62]: https://www.shopify.com/blog/ai-conversion-rate-optimization
-
-[^63]: https://seowind.io/tone-of-voice-examples-ai/
-
-[^64]: https://www.airops.com/prompts/conversion-copy-optimization-perplexity-ai-seo-prompts
-
-[^65]: https://www.airops.com/prompts/buyer-journey-content-perplexity-ai-seo-prompts
-
-[^66]: https://aibranding.academy/instant-brand-voice-generator-claude-ai-prompt/
-
-[^67]: https://promptsty.com/prompts-for-customer-journey-mapping/
-
-[^68]: https://copyhackers.com/ai-prompt/brand-voice/
-
-[^69]: https://agencyanalytics.com/blog/ai-conversion-rate-optimization
-
-[^70]: https://www.gosearch.ai/solutions/prompt-library/product/customer-journey-ai-prompts
-
-[^71]: https://www.getmagical.com/blog/how-to-write-good-ai-prompts
-
-[^72]: https://clickup.com/ai/prompts-for-marketing-analytics
-
-[^73]: https://stratpilot.ai/5-ai-powered-prompts-for-crafting-effective-and-insightful-performance-reviews/
-
-[^74]: https://www.godofprompt.ai/blog/11-ai-metrics-that-actually-matter-for-small-business-growth
-
-[^75]: https://faqprime.com/en/campaign-performance-analysis-1/
-
-[^76]: https://www.airops.com/blog/ai-prompts-to-get-unique-content
-
-[^77]: https://www.airops.com/prompts/data-analysis-marketing-prompts-ai
-
-[^78]: https://clickup.com/blog/ai-prompt-templates/
-
-[^79]: http://teamai.com/prompts/create_roi_measurement_plan/
-
-[^80]: https://www.atlassian.com/blog/artificial-intelligence/ai-prompts-for-marketing
-
-[^81]: https://www.godofprompt.ai/blog/8-ai-prompt-templates-for-educational-content-creation
-
-[^82]: https://www.aiforwork.co/prompt-articles/chatgpt-prompt-chief-marketing-officer-entrepreneur-create-a-marketing-roi-report
-
-[^83]: https://www.notion.com/templates/chatgpt-prompts-manager-for-content-creator-ai-prompt
-
-[^84]: https://www.copy.ai/blog/marketing-roi-measurement
-
-[^85]: https://offers.hubspot.com/ai-marketing-toolkit
-
-[^86]: https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/40a043c35a55955b71b9a72b95d79d8a/a5786493-3ab1-4683-a61f-f622290b99e0/43f0d21e.csv
-
-[^87]: https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/40a043c35a55955b71b9a72b95d79d8a/c5436c0a-4548-492c-b4e5-33e238691009/db5cb146.md
