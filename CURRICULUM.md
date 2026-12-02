@@ -58,7 +58,7 @@ Continues in the Beginners guide; adds your first domain application.
 | 2.1 | Ethical Considerations (§7) | Responsible use, bias mitigation, privacy and security | Stage 1 |
 | 2.2 | Tools and Workflows (§8) | Prompt management, testing, A/B methodology | Stage 1 |
 | 2.3 | Practice Exercises (§9) | Beginner through advanced exercises and projects | Stages 1–2.2 |
-| 2.4 | Reference Materials (§10) | Glossary, templates, checklists, further reading | — (reference) |
+| 2.4 | Reference Materials (§10) | Glossary, [templates](./templates/), checklists, further reading | — (reference) |
 | 2.5 | One domain collection | Apply the fundamentals in the collection matching your work (see Stage 4 table) | Stage 1 |
 
 **Outcomes:** you use AI assistance with an accurate mental model of its failure modes, you keep prompts as reusable assets instead of one-off text, and you have applied the fundamentals inside at least one real domain workflow.
