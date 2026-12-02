@@ -43,3 +43,19 @@ For each length (short/medium/long) and each position (top/middle/bottom), ask t
 Pick the redesign your table justifies: (1) restructure — planted facts moved to the edges, filler demoted; (2) locate-then-read — a first call that finds the relevant section, a second that reads only it (the map-reduce instinct from the [chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)); or (3) question-anchoring — the question restated at the top AND bottom, documents in between. Re-run the weak cells three times each.
 
 **Checkpoint:** record the before/after for the weak cell only — that comparison is the redesign's evidence. One sentence: which redesign you chose, why your table justified it, and what it cost (an extra call? more tokens?).
+
+# Self-assessment
+
+You are done when, without looking back:
+
+- Your table has all nine cells, three runs each, with the honest sample size stated.
+- You can state your model's weak cell in one sentence — or state honestly that no U-curve reproduced at your lengths.
+- Your redesign was chosen *because of* your table, and you can explain the causal link.
+- You re-ran the weak cells and recorded the before/after difference.
+- You can name the trade-off of your redesign (latency, tokens, complexity) without prompting.
+
+# Going further
+
+- **Chunking boundaries:** repeat with the fact split across a paragraph boundary vs. intact — does the retrieval instinct (structure-aware chunking) show up in your results?
+- **Question placement:** move the question to the very top instead of the bottom and re-run the grid — interaction effects between question position and answer position are where the practical placement rules come from.
+- **Interview artifact:** a position-effects table with an honest "did not reproduce" cell is a *stronger* portfolio story than a perfect U-curve — it demonstrates measurement over recitation. See [portfolio and take-home](../interview-prep/portfolio-and-takehome.md).
