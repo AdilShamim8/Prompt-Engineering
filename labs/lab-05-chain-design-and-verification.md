@@ -69,3 +69,19 @@ Re-run sabotaged R3 through the gated chain.
 Pick your own sabotage: truncate a stage-1 output mid-JSON (simulating a token-cap hit), or feed stage 2 an empty stage-1 output, or swap two fields in the schema. Run the chain.
 
 **Checkpoint:** does your gated design fail *loud* (an error, a queue, a flag) or *silent* (a confident wrong draft)? One sentence in your log: what makes a chain trustworthy is not that stages never fail — it is that failures are loud, classified, and bounded.
+
+# Self-assessment
+
+You are done when, without looking back:
+
+- Your chain spec has three stages, each with a written schema, and you can explain why stage 2 never sees raw review text.
+- Your failure log has at least two sabotages with before/after gate outcomes — error propagation, caught.
+- You can name the cheapest point to catch each failure you caused, and say whether your gates actually caught it there.
+- R5's injected instruction never became a customer-facing commitment — and you can explain which design choice (schema? example? gate?) is why.
+- You can state, from your own log, one thing a single mega-prompt would have done *better* than your chain (latency, cost, or coherence) — the honest trade-off, not the sales pitch.
+
+# Going further
+
+- **Add a fourth stage:** a summary/analytics stage consuming stage-2 labels across all five reviews — does adding a consumer change your stage-2 schema? (It should not, if the interface was designed right. If it does, your interface was accidental.)
+- **Cost the chain:** estimate tokens per full run vs. a hypothetical one-prompt version. Would the one-prompt version even work on R1–R5? Run it once and compare — data beats doctrine in both directions.
+- **Interview artifact:** the failure log is a portfolio story — see [portfolio and take-home](../interview-prep/portfolio-and-takehome.md): "here is how I know where a failure would be caught" is a senior interview answer, pre-built.
