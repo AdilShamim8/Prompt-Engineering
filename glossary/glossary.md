@@ -104,6 +104,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Shot** — Informal unit of example count in a prompt (see n-shot).
 
+**Stop sequence** — A string at which decoding halts. Used to trim format artifacts and to end a stage's output cleanly inside a prompt chain.
+
 **System prompt** — The instruction layer that sets persistent behavior across a conversation (role, rules, format), separate from user turns. Strength varies by provider; never a security boundary.
 
 **Temperature** — A sampling control: lower values make output more focused and repetitive, higher values more diverse. Affects variety more than correctness; consistency is better achieved through format constraints and examples.
