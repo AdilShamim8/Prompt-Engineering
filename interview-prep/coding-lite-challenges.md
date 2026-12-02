@@ -47,3 +47,47 @@ And say what the schema *is doing*: `order_number` as a pattern so format drift 
 **What weak responses miss:** Failure 1 — candidates chase the argument validation and never notice the model *lied about the outcome*. The narration-of-failure is the interview's real test.
 
 **Review:** [Tool Use guide](../Advanced%20Prompt%20Engineering%20Techniques/Tool%20Use%20and%20Function%20Calling.md) · [Hallucination Reduction guide](../Advanced%20Prompt%20Engineering%20Techniques/Hallucination%20Reduction%20and%20Source%20Verification.md)
+
+## Challenge 3 — Design the retry policy
+
+**Situation:** "Your extraction stage returns invalid JSON about 2% of the time. You're the last check before the accounting system. Design what happens on failure."
+
+**Strong response:** A layered policy, each layer named with its trigger and cap:
+
+1. **Validate** — parse the response against the schema the moment it lands; failure is detected here, not downstream.
+2. **Classify the failure** — truncation (mid-object cutoff → raise the token cap, retry once), malformed-but-complete (schema violation → retry once with the schema restated), wrong content (valid JSON, wrong values → do NOT retry the same prompt; that's a prompt bug, retrying just re-rolls dice).
+3. **Retry with a budget** — one retry, with the *fix for the failure class* (token cap or restated schema), never a bare identical re-call. A second failure routes to the exception queue.
+4. **Fail safe** — the exception queue gets the raw output, the document, and the failure class; a human resolves it. The accounting system never receives unparsed text.
+
+The sentence that closes it: "The policy's job is to make failure *loud, classified, and bounded* — two loud failures cost less than one silent wrong number in accounting."
+
+**What weak responses miss:** The failure-class split — the wrong-content case where retrying is the *wrong* move. Blanket "retry 3 times" is the answer being filtered out.
+
+**Review:** [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md) · [Glossary — Chain verification](../glossary/glossary.md)
+
+## Challenge 4 — Write the verification check
+
+**Situation:** "Given a summary and the document it came from, describe (in words or pseudocode) the check that catches summaries that say more than the document does."
+
+**Strong response:** A claim-level spot check, described as a pipeline, not a single test:
+
+1. **Extract claims** — a second model pass over the summary with a strict instruction: list each factual claim as a short, self-contained sentence (schema: `{claim, location_in_summary}`). This stage is extraction, so it is schema-bound, not free text.
+2. **Match against the source** — each claim is checked for support: a second prompt receives the claim and the source document and returns a verdict enum — `supported`, `contradicted`, `not_addressed` — with a required `source_quote` when `supported`. The quote requirement is the anti-hallucination device: a judge that must quote tends not to bless what is not there.
+3. **The rule** — any `contradicted` or `not_addressed` claim fails the summary for consequential use; the failure routes the summary for revision or human review.
+4. **Know its limits** — say them unprompted: this is an LLM judge, so it inherits judge biases (position, verbosity), and it needs calibration against human-labeled examples; it is a *screening* layer that cheaply removes unsupported summaries, not a proof of correctness.
+
+**What weak responses miss:** The quote requirement and the calibration honesty — both are what make it engineering rather than a vibe.
+
+**Review:** [Hallucination Reduction guide](../Advanced%20Prompt%20Engineering%20Techniques/Hallucination%20Reduction%20and%20Source%20Verification.md) · [Evaluation Q&A — LLM-as-judge](evaluation-qa.md)
+
+## What interviewers grade in the hands-on round
+
+| Dimension | Strong | Weak |
+|---|---|---|
+| Edge cases | Escape values and failure modes designed in | Happy path only |
+| Failure behavior | Loud, classified, bounded | Silent, uniform, or unbounded retries |
+| Tool discipline | Model requests what it needs; never narrates unverified outcomes | Model improvises outcomes |
+| Structure | Schemas between stages; validation at every machine boundary | Prose handoffs |
+| Self-critique | Names the limits of your own design | Presents the design as done |
+
+The last row is the tiebreaker: the candidate who says "and this fails when..." is the one who has operated the design in production.
