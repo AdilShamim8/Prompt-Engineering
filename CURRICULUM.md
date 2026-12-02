@@ -134,6 +134,7 @@ Hands-on labs in [`labs/`](labs/) turn the curriculum into demonstrated skill. E
 | 5.1 | [Prompt Anatomy and Baselines](./labs/lab-01-prompt-anatomy-and-baselines.md) | Structuring a vague request; measuring the improvement | Stage 1 |
 | 5.2 | [Few-Shot and Structured Outputs](./labs/lab-02-few-shot-and-structured-outputs.md) | Example selection; schema-constrained extraction | 3.1, 3.2 |
 | 5.3 | [Evaluation and Regression Testing](./labs/lab-03-evaluation-and-regression-testing.md) | Test sets, rubrics, iteration with measurement | 3.10 |
+| 5.4 | [Injection Red-Teaming Your Own Prompts](./labs/lab-04-injection-red-teaming.md) | Attack taxonomy, prompt vs. architecture defenses, attack logs | 3.11 |
 
 **Outcomes:** you have artifacts (baseline comparisons, a working few-shot extractor, a scored test set) that demonstrate the skills, not just familiarity with the reading.
 
