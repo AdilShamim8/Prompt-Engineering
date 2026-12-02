@@ -2,6 +2,8 @@
 
 Terminology is used consistently with this glossary throughout the repository. When a term has competing industry definitions, the definition used here is stated explicitly. The Beginners guide's §10.1 glossary is a shorter starter list; this file is the repository-wide reference.
 
+**A/B testing** — Comparing two prompt variants on the same inputs under identical conditions and adopting the winner by a metric decided in advance, not by preference. Distinguished from ad-hoc iteration by controlled comparison and a fixed decision rule. See the [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md) and the Beginners guide §8.
+
 **Agent** — A configuration in which a model operates in a loop: it plans, selects actions (often tool calls), observes results, and continues until a stopping condition. Distinguished from a single prompt-response exchange by autonomy over multiple steps. See the [Agent-Oriented Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/Agent-Oriented%20Prompting.md).
 
 **Chain-of-thought (CoT) prompting** — Instructing a model to produce intermediate reasoning steps before its final answer, typically improving performance on multi-step problems. Established by Wei et al. (2022); the zero-shot variant ("let's think step by step") by Kojima et al. (2022). See [references](../references/references.md).
