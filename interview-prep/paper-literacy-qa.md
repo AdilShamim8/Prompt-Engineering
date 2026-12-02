@@ -112,3 +112,34 @@ Every paper below is cited from [references](../references/references.md), with 
 **Interview use:** The source behind the "please don't write 'ignore previous instructions' and call it security" stance. [simonwillison.net](https://simonwillison.net/tags/prompt-injection/)
 
 **Strong follow-up:** "What is his core argument?" — that LLMs cannot reliably distinguish instructions from data, so the security boundary must live outside the model. Being able to attribute the argument is stronger than being able to paraphrase it vaguely.
+
+## Part 5 — Surveys, patterns, and human factors
+
+### Sahoo et al. (2024), *A Systematic Survey of Prompt Engineering in Large Language Models*
+
+**Established:** The broadest recent systematic survey of the technique landscape — zero-shot, few-shot, CoT, chain designs, and the rest, organized with citations into the primary literature.
+
+**Interview use:** The "start here" citation when someone asks where the field's techniques are catalogued — and the honest answer to "how big is this field?" (larger than a cheatsheet, smaller than a science). [arXiv:2402.07927](https://arxiv.org/abs/2402.07927)
+
+### White et al. (2023), *A Prompt Pattern Catalog to Enhance Prompt Engineering with ChatGPT*
+
+**Established:** A pattern-language treatment of prompting — reusable, named solutions to recurring problems (persona pattern, template patterns, output formats), borrowed from software design patterns.
+
+**Interview use:** The citation behind the phrase "prompt patterns" — and behind this repository's own structure: techniques as named patterns with intent, not as vibes. [arXiv:2302.11382](https://arxiv.org/abs/2302.11382)
+
+**Strong follow-up:** "Give an example pattern and when it fails." — e.g., the persona pattern: frames register and stance; fails the moment the task needs competence the model lacks.
+
+### Zamfirescu-Pereira et al. (2023), *Why Johnny Can't Prompt*
+
+**Established:** That non-experts naturally fail at prompting — they write under-specified, happy-path prompts — and that the failures are systematic, not random (a CHI 2023 study).
+
+**Interview use:** The evidence-based answer to "why does prompt engineering exist as a discipline at all?" — because naive prompting fails in predictable ways, and the fixes are learnable. It is also the humble answer: everyone starts as Johnny. [arXiv:2307.06873](https://arxiv.org/abs/2307.06873)
+
+### How to keep paper literacy honest in an interview
+
+- One sentence per paper is enough; two is a lecture. Depth goes into the *application*, not the recitation.
+- "I know the finding, not the title" is a fine answer — describe what was established and ask if they know the citation.
+- Never cite a paper you cannot summarize: being caught bluffing one reference costs more credibility than admitting ten gaps. Interviewers trust "I don't know that one" from candidates who demonstrably know the others.
+- Connect each paper to a design decision you have actually made: "the lost-in-the-middle result is why our RAG prompt puts excerpts last" is a stronger sentence than the citation itself.
+
+**Review:** [references — all papers above with links](../references/references.md)
