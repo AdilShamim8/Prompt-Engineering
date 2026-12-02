@@ -42,6 +42,7 @@ Question banks are added to this directory one topic at a time; the contents tab
 | [Mock Interview Scripts](mock-interview-script.md) | Three timed, leveled mock interviews built from the question banks |
 | [Interviewer Kit](interviewer-kit.md) | Hiring-side question bank, rubric, scorecard, and red flags |
 | [Quick Revision Cheatsheet](quick-revision-cheatsheet.md) | The day-before compressed review: one-liners, ten laws, numbers |
+| [Portfolio and Take-Home](portfolio-and-takehome.md) | Take-home method, portfolio artifacts, and talking points |
 
 ## What these interviews actually test
 
