@@ -1,16 +1,12 @@
 # AI Prompts for Students
 
----
-
-## Comprehensive Research Guide: Tailored AI Prompts for Students
-
 Here is a collection of tailored AI prompts designed to help students utilize artificial intelligence effectively for learning, creativity, and problem-solving. These prompts are categorized based on their purpose and application.
 
 > **Companion guides in this directory:** [Study Techniques & Active Recall](./Study%20Techniques%20%26%20Active%20Recall%20Prompts.md) · [Exam Preparation](./Exam%20Preparation%20Prompts.md) · [Academic Integrity & AI](./Academic%20Integrity%20%26%20AI%20Prompts.md) · [Note-Taking & Organization](./Note-Taking%20%26%20Organization%20Prompts.md) · [Writing & Research Skills](./Writing%20%26%20Research%20Skills%20Prompts.md) · [STEM Problem-Solving](./STEM%20Problem-Solving%20Prompts.md) · [Group Work & Collaboration](./Group%20Work%20%26%20Collaboration%20Prompts.md)
 
 ---
 
-### **1. Learning and Study Assistance**
+## **1. Learning and Study Assistance**
 
 These prompts aim to enhance understanding, simplify complex topics, and foster critical thinking.
 
@@ -21,7 +17,7 @@ These prompts aim to enhance understanding, simplify complex topics, and foster 
 
 ---
 
-### **2. Writing and Creativity**
+## **2. Writing and Creativity**
 
 These prompts encourage students to explore their creative side.
 
@@ -31,7 +27,7 @@ These prompts encourage students to explore their creative side.
 
 ---
 
-### **3. Problem-Solving and Critical Thinking**
+## **3. Problem-Solving and Critical Thinking**
 
 Use these prompts to develop analytical skills and tackle challenges.
 
@@ -41,7 +37,7 @@ Use these prompts to develop analytical skills and tackle challenges.
 
 ---
 
-### **4. Research and Exploration**
+## **4. Research and Exploration**
 
 These prompts help students dive deeper into academic topics or explore new ideas.
 
@@ -51,7 +47,7 @@ These prompts help students dive deeper into academic topics or explore new idea
 
 ---
 
-### **5. Personalized Learning**
+## **5. Personalized Learning**
 
 Enable students to tailor their learning experience with these prompts.
 
@@ -60,7 +56,7 @@ Enable students to tailor their learning experience with these prompts.
 
 ---
 
-### **6. Collaboration and Brainstorming**
+## **6. Collaboration and Brainstorming**
 
 Prompts that foster teamwork or ideation.
 
@@ -69,7 +65,7 @@ Prompts that foster teamwork or ideation.
 
 ---
 
-### **7. Video-Based Learning**
+## **7. Video-Based Learning**
 
 Enhance engagement through interactive video prompts.
 
@@ -78,7 +74,7 @@ Enhance engagement through interactive video prompts.
 
 ---
 
-### **8. Feedback and Improvement**
+## **8. Feedback and Improvement**
 
 Prompts that guide students toward refining their work.
 
@@ -87,7 +83,7 @@ Prompts that guide students toward refining their work.
 
 ---
 
-### **9. Exam Preparation**
+## **9. Exam Preparation**
 
 Prepare effectively with targeted prompts.
 
@@ -96,7 +92,7 @@ Prepare effectively with targeted prompts.
 
 ---
 
-### **10. Fun and Engagement**
+## **10. Fun and Engagement**
 
 Keep learning enjoyable with creative or gamified prompts.
 
@@ -105,7 +101,7 @@ Keep learning enjoyable with creative or gamified prompts.
 
 ---
 
-### Key Principles for Effective AI Prompts
+## Key Principles for Effective AI Prompts
 
 To maximize learning outcomes from AI tools:
 
