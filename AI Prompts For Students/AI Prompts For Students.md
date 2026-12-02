@@ -42,7 +42,7 @@ Use these prompts to develop analytical skills and tackle challenges.
 These prompts help students dive deeper into academic topics or explore new ideas.
 
 - *Scientific Analysis*: "Break down the findings of a recent study on renewable energy sources and discuss their implications for sustainable development"[^4].
-- *Historical Exploration*: "Analyze the causes and effects of World War II on global politics"[^5].
+- *Historical Exploration*: "Analyze the causes and effects of World War II on global politics".
 - *Data Interpretation*: "Interpret current trends in technology adoption among teenagers and predict future implications"[^4].
 
 ---
@@ -51,8 +51,8 @@ These prompts help students dive deeper into academic topics or explore new idea
 
 Enable students to tailor their learning experience with these prompts.
 
-- *Customized Study Plans*: "Create a personalized study schedule for preparing for final exams in biology, including daily goals and resources"[^6].
-- *Language Practice*: "Develop a language learning video focused on conversational phrases for travelers, including greetings, ordering food, and asking for directions"[^5].
+- *Customized Study Plans*: "Create a personalized study schedule for preparing for final exams in biology, including daily goals and resources".
+- *Language Practice*: "Develop a language learning video focused on conversational phrases for travelers, including greetings, ordering food, and asking for directions".
 
 ---
 
@@ -69,8 +69,8 @@ Prompts that foster teamwork or ideation.
 
 Enhance engagement through interactive video prompts.
 
-- *Interactive Science Videos*: "Produce an animated video explaining Newton's laws of motion with real-life examples"[^5].
-- *Historical Reenactments*: "Create an interactive video about the signing of the Declaration of Independence, followed by critical thinking questions about its impact"[^5].
+- *Interactive Science Videos*: "Produce an animated video explaining Newton's laws of motion with real-life examples".
+- *Historical Reenactments*: "Create an interactive video about the signing of the Declaration of Independence, followed by critical thinking questions about its impact".
 
 ---
 
@@ -78,8 +78,8 @@ Enhance engagement through interactive video prompts.
 
 Prompts that guide students toward refining their work.
 
-- *Feedback Requests*: "Review my essay on climate change solutions and suggest improvements for clarity and coherence"[^1][^6].
-- *Error Identification*: "Evaluate this math solution for errors: [Insert problem]"[^6].
+- *Feedback Requests*: "Review my essay on climate change solutions and suggest improvements for clarity and coherence"[^1].
+- *Error Identification*: "Evaluate this math solution for errors: [Insert problem]".
 
 ---
 
@@ -87,8 +87,8 @@ Prompts that guide students toward refining their work.
 
 Prepare effectively with targeted prompts.
 
-- *Mock Exams*: "Generate 10 exam-style questions on trigonometry with detailed solutions"[^6].
-- *Concept Reinforcement*: "Explain the concept of probability using practical examples from everyday life"[^6].
+- *Mock Exams*: "Generate 10 exam-style questions on trigonometry with detailed solutions".
+- *Concept Reinforcement*: "Explain the concept of probability using practical examples from everyday life".
 
 ---
 
@@ -96,8 +96,8 @@ Prepare effectively with targeted prompts.
 
 Keep learning enjoyable with creative or gamified prompts.
 
-- *Trivia Games*: "Create a trivia game with 10 questions about world geography"[^5].
-- *Interactive Challenges*: "Design a scavenger hunt game where clues are based on historical events from the 18th century"[^5].
+- *Trivia Games*: "Create a trivia game with 10 questions about world geography".
+- *Interactive Challenges*: "Design a scavenger hunt game where clues are based on historical events from the 18th century".
 
 ---
 
@@ -113,10 +113,6 @@ By leveraging these tailored AI prompts, students can transform their educationa
 
 
 [^1]: https://blog.khanacademy.org/how-to-create-effective-ai-prompts-khanmigo-kl/
-
-[^2]: https://clickup.com/ai/prompts/teachers
-
-[^3]: https://clickup.com/ai/prompts/school
 
 [^4]: https://creately.com/guides/how-to-write-ai-prompts/
 
