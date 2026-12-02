@@ -32,10 +32,10 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 
 Ordered by learning value; each is a self-contained contribution (see [`CONTRIBUTING.md`](CONTRIBUTING.md)):
 
-1. **More labs** — the highest-value gap. Candidates: a chain-design lab (§3.3), a long-context position-effects lab (§3.4), an injection red-team lab (§3.11).
-2. **Capstone projects** — 2–3 multi-week projects that combine tiers, e.g. "build and evaluate a domain-specific extraction chain."
-3. **PDF refresh** — regenerate collection PDFs from current Markdown for readers who want offline copies.
-4. **CI integration** — run `scripts/validate.py` on push once a runner configuration is chosen.
+1. **Long-context lab** — the remaining lab gap: a position-effects lab (§3.4), plus a second capstone for readers who want a generative/creative track.
+2. **PDF refresh** — regenerate collection PDFs from current Markdown for readers who want offline copies.
+3. **CI integration** — run `scripts/validate.py` on push once a runner configuration is chosen.
+4. **Interview-prep community feedback** — the question banks are model-written and dated; real interviewer feedback is the natural next review cycle.
 
 ## Maintenance policy
 
