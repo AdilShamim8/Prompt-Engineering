@@ -82,7 +82,7 @@ All modules are guides in [Advanced Prompt Engineering Techniques](./Advanced%20
 | 3.4 | [Long-Context and Context Management](./Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md) | Large documents, position effects, what to include | Stage 1 |
 | 3.5 | [RAG Prompting](./Advanced%20Prompt%20Engineering%20Techniques/RAG%20Prompting.md) | Grounding answers in retrieved source material | 3.3, 3.4 |
 
-### Tier C — Extend beyond plain text-in/text-out
+### Tier C — Extend beyond plain text in, text out
 
 | # | Guide | Focus | Prerequisites |
 |---|---|---|---|
