@@ -25,3 +25,22 @@ Then the interviewer picks a dimension and drills. The follow-ups in each case b
 ### The meta-advice interviewers volunteer afterwards
 
 The single most common senior-round failure is designing the prompt before the requirement: choosing few-shot or chaining because they are familiar, not because the case needs them. The second is omitting the verification layer until prompted — strong candidates volunteer it before being asked, because the question is designed to find people who think of it unprompted.
+
+## Part 2 — Case: support-ticket triage bot
+
+**The prompt:** "Design the prompt layer for a support bot that reads incoming tickets and routes them: billing, technical, account, spam, or escalate-to-human — with a confidence value and a one-line reason."
+
+**Strong design response:**
+
+- **Decomposition:** One classifier prompt, structured output — a single decision is one stage; chaining classification would be over-engineering. Schema: `{category, confidence, reason, suggested_priority}` with `category` as an enum, `confidence` as low/medium/high (calibrated buckets, not a fake-decimal number), and a `not_enough_information` escape value.
+- **Examples:** 5–10 few-shot examples spanning the categories, weighted toward confusable pairs (billing vs. account) and including at least one `not_enough_information` ticket. The example set is drawn from real tickets, not synthetic ones.
+- **Escalation design:** escalate on low confidence, on the escape value, and on any ticket containing account actions (refunds, cancellations) — the *policy* lives in code, not in the prompt. The prompt reports; the code decides.
+- **Failure modes:** ambiguous tickets (mitigation: escape value + human queue), category drift as products change (mitigation: golden set re-run on prompt change), and adversarial tickets trying to steer routing (mitigation: the classifier only emits a category — no tool access, so steering has a small blast radius).
+- **Measurement:** golden set of ~200 labeled tickets, precision/recall per category, confusion matrix reviewed monthly. Accuracy target set by the cost of a wrong route (an angry customer vs. a delay).
+
+**Follow-ups to expect:**
+- *Why not let the model free-text the reason?* — the reason feeds a dashboard; a schema'd short reason aggregates, free text does not.
+- *The product wants it to also draft a reply — change the design?* — now two jobs: classify (structured, code decides routing) then draft (generative, human-in-the-loop, separate prompt). The routing decision must never depend on the drafted reply.
+- *Confidence numbers are fake decimals — what do you do?* — bucketed confidence plus an escape value, calibrated against the golden set; "0.83" from a language model is theater.
+
+**Review:** [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md) · [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md)
