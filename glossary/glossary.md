@@ -54,6 +54,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Least-to-most prompting** — Decomposing a problem into subproblems solved in order, each building on the previous answers. Suited to tasks with a natural escalation of difficulty.
 
+**LLM-as-judge** — Using a model to score outputs against a rubric, scaling evaluation far beyond human speed. Known biases (position, verbosity, self-preference) mean it must be calibrated against human-labeled examples and spot-checked. See the [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md).
+
 **Lost in the middle** — The empirically observed tendency of models to attend less to information in the middle of long contexts, favoring the beginning and end. Position matters in long-context prompting; place critical material at the edges. Liu et al. (2023).
 
 **Meta-prompting** — Using a model to draft, critique, or refine prompts themselves. Accelerates iteration but does not replace evaluation: a model can be confidently wrong about its own prompt quality. See the [Meta-Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/Meta-Prompting%20and%20Prompt%20Optimization.md).
