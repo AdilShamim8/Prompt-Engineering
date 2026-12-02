@@ -77,13 +77,9 @@ My prompt failed on this input: [INPUT] — produced [OUTPUT] instead of
    inputs that currently work)?
 ```
 
-## What Meta-Prompting Is Good and Bad At
+## What Meta-Prompting Is Good At
 
-**Good at:** spotting ambiguity, generating variations, identifying missing edge-case handling, restructuring for clarity, producing critique checklists, translating a goal into a first draft.
-
-**Bad at:** knowing your data, your users, or your domain's failure patterns; predicting which variation will actually perform better (only your test set knows); anything requiring the taste that comes from having run the prompt on real inputs.
-
-**The cardinal rule:** meta-prompting output is a hypothesis. Every AI-proposed prompt and variation gets tested on your real inputs before adoption (see the Evaluation guide). Prompts proposed by models have exactly the same epistemic status as prose written by models: plausible until proven.
+Spotting ambiguity, generating variations, identifying missing edge-case handling, restructuring for clarity, producing critique checklists, translating a goal into a first draft. These share a shape: mechanical analysis over text you supply — which is why every meta-pattern in this guide takes your artifacts as required input.
 
 ## Meta-Prompting a Prompt Library
 
@@ -115,6 +111,14 @@ Run periodically, applied by a human who knows the library's history — the mod
 ## Practice
 
 Take one prompt you actually use and run the critique pattern with real artifacts attached: your prompt, two real outputs it produced (one good, one bad), and the task description. Require numbered, ranked weaknesses with quoted evidence — reject any critique that could apply to any prompt (the genericity test). Then implement exactly the top-ranked fix and re-run on the same inputs. If the fix does not measurably change the weak output, the critique was flattery, not analysis — note what that teaches you about meta-prompting's acceptance test.
+
+## Honest Limits
+
+- Meta-prompting cannot know your data, your users, or your domain's failure patterns — the critique is text analysis, not field experience.
+- It cannot predict which variation will actually perform better; only your test set knows, and any model claim about its own outputs' quality is noise.
+- It cannot supply the taste that comes from having run the prompt on real inputs.
+
+**The cardinal rule:** meta-prompting output is a hypothesis. Every AI-proposed prompt and variation gets tested on your real inputs before adoption (see the [Evaluation guide](./Prompt%20Evaluation%20and%20Testing.md)). Prompts proposed by models have exactly the same epistemic status as prose written by models: plausible until proven.
 
 ## Further Reading
 
