@@ -124,4 +124,6 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Verification layer** — The checks (human review, programmatic validation, source cross-checking) that stand between model output and consequence. Non-negotiable for consequential outputs; prompts improve the odds, verification catches the rest.
 
+**Vector store** — A database built to store and search embeddings by similarity. The retrieval machinery behind RAG systems — outside this repository's instruction-layer scope (see [Context-Engineering](https://github.com/AdilShamim8/Context-Engineering)).
+
 **Zero-shot prompting** — Instructing the task with no examples. Baseline for well-known tasks; few-shot adds definition for novel formats or edge-case behavior.
