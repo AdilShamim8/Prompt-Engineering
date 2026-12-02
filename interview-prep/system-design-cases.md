@@ -44,3 +44,23 @@ The single most common senior-round failure is designing the prompt before the r
 - *Confidence numbers are fake decimals — what do you do?* — bucketed confidence plus an escape value, calibrated against the golden set; "0.83" from a language model is theater.
 
 **Review:** [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md) · [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md)
+
+## Part 3 — Case: invoice extraction pipeline
+
+**The prompt:** "We process 10,000 supplier invoices a day — PDFs in three languages, wildly different layouts. Extract vendor, invoice number, date, line items, totals, and tax. Feed our accounting system."
+
+**Strong design response:**
+
+- **Decomposition:** Two stages: (1) extraction per invoice (one prompt, one document, schema-constrained — the model never sees two invoices at once); (2) a validation pass that is mostly code, not model: totals vs. sum of line items, date plausibility, vendor against the master vendor list. Say explicitly which checks are model work and which are arithmetic — arithmetic is code's job; models doing arithmetic is a reliability hole.
+- **Schema design:** Every field nullable with a `not_found` value and a `source_text` snippet field for two of the most error-prone fields (vendor and total) — so the verification layer can check extraction against the actual document text, and a human reviewer sees *why* the model said 1,240.
+- **Multilingual handling:** One prompt with language-agnostic instructions and one example per language beats per-language prompts (test this — if one language measurably lags, split only that one out). Layout chaos argues for extraction quality per vendor cluster, not per language.
+- **Volume economics:** 10k/day means input-token discipline — no few-shot sprawl (2–4 examples), schema trimmed to what accounting consumes, and per-vendor caching of the stable instruction prefix. Cheap model first; upgrade only the stages the golden set shows lagging.
+- **Failure modes:** truncated totals (max tokens budget), ambiguous formats (comma vs. decimal point — a *constraint* in the schema: "decimal point, two places"), invoices the schema cannot represent (mitigation: escape value + exception queue). Verification: arithmetic checks catch most format hallucinations; a sampled human audit (e.g. 2%) catches the rest — name the sampling scheme.
+- **Measurement:** per-field precision on a labeled golden set of real invoices across all three languages and the worst layouts you can find; regression run on every prompt change.
+
+**Follow-ups to expect:**
+- *Why not fine-tune a document model instead?* — honest answer: if 10k/day of a fixed vendor set with fixed formats, classic OCR/rules may beat prompts; prompts win where layouts vary and change. The design answer covers what happens when a new layout class appears (add examples, extend the golden set) — that is the maintenance story.
+- *Where do hallucinated numbers come from?* — forced answers on illegible fields; the `not_found` escape plus arithmetic verification is the countermeasure pair.
+- *Legal says some invoices contain confidential data — does the design change?* — data-handling constraints (which provider, retention) are requirements, discovered before design; strong candidates ask about data policy in Part 1 of the structure.
+
+**Review:** [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md) · [Hallucination Reduction guide](../Advanced%20Prompt%20Engineering%20Techniques/Hallucination%20Reduction%20and%20Source%20Verification.md)
