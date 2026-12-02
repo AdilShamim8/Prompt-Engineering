@@ -47,3 +47,34 @@ Target: you have completed the [advanced guides](../Advanced%20Prompt%20Engineer
 | 10 | 4 | Your questions: "How do prompts move from idea to production here?" | Process curiosity, ownership signal |
 
 **Pass bar:** Q1 opens with requirements questions (who consumes the output, what volume, what failure cost); Q4 names the rubric-before-outputs order; Q9 proposes verification-on-the-tail rather than "prompt harder."
+
+## Mock 3 — Senior (75 minutes)
+
+Target: you have completed the whole curriculum and this directory; you are interviewing to set direction — architecture, process, and the team's prompt discipline.
+
+| # | Minutes | Question (source) | Checking |
+|---|---|---|---|
+| 1 | 6 | "Design the summarizer over untrusted email — full stack." ([design case 5](system-design-cases.md)) | Security-first architecture; blast radius framing |
+| 2 | 6 | "An agent loop went rogue and deleted files. Root cause and redesign." ([security scenario S2](security-scenarios-qa.md)) | Autonomy as a budget; gates on consequences |
+| 3 | 5 | "How do you build evaluation culture on a team that ships on vibes?" ([evaluation Q1, Q12](evaluation-qa.md)) | Process design, adoption realism |
+| 4 | 5 | "Our CEO asked whether prompt engineering survives better models." ([definitions Q40](definitions-qa.md)) | Reframing the durable half of the discipline |
+| 5 | 6 | "Cost tripled. Nothing changed.' Diagnose." ([scenario 11](scenario-debugging-qa.md)) | input/output/calls decomposition |
+| 6 | 5 | "When would you actually fine-tune? Rule, not vibes." ([trade-offs Q1](trade-offs-qa.md)) | Escalation on a named, measured limit |
+| 7 | 5 | "How do you keep provider differences from breaking production?" ([provider cheatsheet](provider-cheatsheet.md)) | Verify-against-docs discipline as a system |
+| 8 | 6 | "Interview me back: what would you check about our prompt practice?" ([security Q10](security-scenarios-qa.md)) | Senior signal: auditing upward |
+| 9 | 5 | "What's the first thing you'd change in our prompt practice in week one?" (synthesis) | Prioritization: baseline, golden set, or versioning first |
+| 10 | 5 | Your questions: eval process, incident history, who owns prompts | Team-evaluation signal |
+
+**Pass bar:** Q1 states the threat model before the summarization quality; Q3 addresses adoption (the humans), not just the artifacts; Q9 names a concrete first week (find the prompts, stand up a golden set, version the top 5) rather than "audit everything."
+
+## Scoring your mock
+
+After each run, score three dimensions, 1–5:
+
+1. **Accuracy** — was the technical content right, and were limits stated unprompted?
+2. **Structure** — did answers have a shape (diagnosis → options → decision), or were they lists of possibly-related facts?
+3. **Compression** — 30–90 seconds per answer, with one clear takeaway each.
+
+A run scoring 4+ on all three is interview-ready for that level. Structure is usually the first fix; accuracy is usually fine on a second pass of the relevant bank. Compression is the one that dies under pressure — which is why the timer stays strict in every run.
+
+**Review:** the interviewer kit (added later in this directory) — the scoring rubric and question bank from the other side of the table
