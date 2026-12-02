@@ -6,6 +6,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Agent** — A configuration in which a model operates in a loop: it plans, selects actions (often tool calls), observes results, and continues until a stopping condition. Distinguished from a single prompt-response exchange by autonomy over multiple steps. See the [Agent-Oriented Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/Agent-Oriented%20Prompting.md).
 
+**Attack log** — The recorded outcome of every red-team attempt against your own prompt or system: payload, type (direct/indirect), outcome, and which layer caught or missed it. The artifact Lab 4 produces; the security half of a regression set.
+
 **Chain-of-thought (CoT) prompting** — Instructing a model to produce intermediate reasoning steps before its final answer, typically improving performance on multi-step problems. Established by Wei et al. (2022); the zero-shot variant ("let's think step by step") by Kojima et al. (2022). See [references](../references/references.md).
 
 **Chain verification** — Reviewing each stage of a prompt chain's output before feeding it to the next stage. Catches error propagation early, where it is cheapest to fix.
