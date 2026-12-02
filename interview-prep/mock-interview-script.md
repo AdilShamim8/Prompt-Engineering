@@ -9,7 +9,7 @@ Timing and difficulty match real loops: warm-up definitions, mid-interview funda
 - **Time it strictly.** Each script states minutes per question. Going over is a failure mode, not thoroughness — real interviews cut you off.
 - **Answer out loud.** Reading answers silently trains reading. Speaking trains retrieval — and exposes every "I knew that" that you did not.
 - **Record and replay once.** Note every filler phrase, every answer over 90 seconds, and every question where you invented a fact. Inventing facts in practice is how people do it in the room.
-- **Score with the interviewer kit's rubric.** The interviewer kit (added later in this directory) contains the scoring rubric used across all three scripts.
+- **Score with the interviewer kit's rubric.** The [interviewer kit](interviewer-kit.md) contains the scoring rubric used across all three scripts.
 
 ## Mock 1 — Junior (45 minutes)
 
@@ -77,4 +77,4 @@ After each run, score three dimensions, 1–5:
 
 A run scoring 4+ on all three is interview-ready for that level. Structure is usually the first fix; accuracy is usually fine on a second pass of the relevant bank. Compression is the one that dies under pressure — which is why the timer stays strict in every run.
 
-**Review:** the interviewer kit (added later in this directory) — the scoring rubric and question bank from the other side of the table
+**Review:** [the interviewer kit](interviewer-kit.md) — the scoring rubric and question bank from the other side of the table
