@@ -137,6 +137,32 @@ Hands-on labs in [`labs/`](labs/) turn the curriculum into demonstrated skill. E
 
 **Outcomes:** you have artifacts (baseline comparisons, a working few-shot extractor, a scored test set) that demonstrate the skills, not just familiarity with the reading.
 
+## Stage 6 — Interview Preparation (annex)
+
+An optional annex, not a sequential stage: it converts the rest of the curriculum into interview readiness, for both candidates and interviewers. Enter after Stage 1 (the definitional banks assume the fundamentals); the design cases and mock interviews assume Stage 3.
+
+| File | Drills | Prerequisites |
+|---|---|---|
+| [Interview prep overview](./interview-prep/) | How the annex works; the question format | Stage 1 |
+| [Definitions Q&A](./interview-prep/definitions-qa.md) | Core terms, compare-and-contrast, misconceptions | Stage 1 |
+| [Fundamentals Q&A](./interview-prep/fundamentals-qa.md) | Anatomy, debugging procedure, mistakes, cost literacy | Stage 1 |
+| [Patterns Q&A](./interview-prep/patterns-qa.md) | Example patterns, reasoning strategies, framing | Stage 3 |
+| [Scenario Debugging Q&A](./interview-prep/scenario-debugging-qa.md) | Behavioral scenarios and production incidents | Stages 1–3 |
+| [System Design Cases](./interview-prep/system-design-cases.md) | Five design cases with follow-ups and a rubric | Stage 3 |
+| [Security Scenarios Q&A](./interview-prep/security-scenarios-qa.md) | Threat models, defense layers, incident response | 3.11 |
+| [Evaluation Q&A](./interview-prep/evaluation-qa.md) | Golden sets, rubrics, metrics, judges, regressions | 3.10 |
+| [Trade-offs Q&A](./interview-prep/trade-offs-qa.md) | Decision procedures for the classic trade-offs | Stage 3 |
+| [Paper Literacy Q&A](./interview-prep/paper-literacy-qa.md) | What each foundational paper established | Stage 3 |
+| [Provider Cheatsheet](./interview-prep/provider-cheatsheet.md) | Concept-level provider differences (dated) | Stage 3 |
+| [Coding-Lite Challenges](./interview-prep/coding-lite-challenges.md) | Schemas, tool loops, retries, verification | 3.1, 3.6 |
+| [Stakeholder Communication Q&A](./interview-prep/stakeholder-communication-qa.md) | Executive explanations, expectation setting | Stage 2 |
+| [Mock Interview Scripts](./interview-prep/mock-interview-script.md) | Three timed, leveled mocks with scoring | The banks above |
+| [Interviewer Kit](./interview-prep/interviewer-kit.md) | Hiring-side questions, rubric, scorecard | The banks above |
+| [Quick Revision Cheatsheet](./interview-prep/quick-revision-cheatsheet.md) | The day-before compressed review | All of the above |
+| [Portfolio and Take-Home](./interview-prep/portfolio-and-takehome.md) | Take-home method, lab artifacts as portfolio | Stage 5 |
+
+**Outcomes:** you can deliver the definitional answers in under 30 seconds each, work a scenario with diagnosis-first structure under time pressure, and — on the interviewer's side — run a bias-resistant selection process with a fixed rubric.
+
 ## Time expectations
 
 Honest ranges for a working professional, reading actively and doing exercises:
