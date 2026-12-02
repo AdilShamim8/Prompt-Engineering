@@ -68,3 +68,47 @@ Every paper below is cited from [references](../references/references.md), with 
 **Interview use:** The citation behind the "critique your answer" pattern — with the rubric qualifier: the paper's critique step is criteria-driven; "double-check your work" with no criteria is the theater version. [arXiv:2303.17651](https://arxiv.org/abs/2303.17651)
 
 **Strong follow-up:** "When does self-refinement hurt?" — when the model cannot evaluate its own output (no signal), self-critique rationalizes rather than corrects; the fix is external criteria or an independent judge.
+
+## Part 3 — Reliability and context research
+
+### Liu et al. (2023), *Lost in the Middle: How Language Models Use Long Contexts*
+
+**Established:** That models attend less to information in the middle of long contexts — accuracy follows a U-shaped curve favoring the beginning and end, regardless of where the answer sits.
+
+**Interview use:** The citation behind every "position matters" design claim: critical material at the edges, middle is where answers go to disappear. [arXiv:2307.03172](https://arxiv.org/abs/2307.03172)
+
+**Strong follow-up:** "So should I put the question first or last?" — the durable practice: instructions and the question at the edges, retrieved material in the middle, and test on documents with answers at varied positions.
+
+### Ji et al. (2022), *Survey of Hallucination in Natural Language Generation*
+
+**Established:** A taxonomy and causal analysis of hallucination — why fluent systems generate fluent wrongness (source-data problems, training objectives rewarding plausibility over truth, decoding strategies preferring confidence).
+
+**Interview use:** The citation behind "hallucination is a property, not a bug" — it grounds the repo's position that fabrication is managed by architecture (grounding + verification), not eliminated by wording. [arXiv:2202.03629](https://arxiv.org/abs/2202.03629)
+
+**Strong follow-up:** "Can hallucination ever be zero?" — the engineering answer: reducible, not eliminable; the design question is the verification layer's coverage, not the fantasy of a hallucination-free prompt.
+
+### Greshake et al. (2023), *Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection*
+
+**Established:** The indirect-injection threat model — malicious instructions embedded in content the model *processes* (web pages, retrieved documents) can commandeer LLM-integrated applications, demonstrated against real system patterns.
+
+**Interview use:** The citation behind "untrusted content is an attack surface" — and the reason prompt-only defenses are insufficient: the injection rides the same channel as the data. [arXiv:2302.12173](https://arxiv.org/abs/2302.12173)
+
+**Strong follow-up:** "What is the actual defense?" — layered: least-privilege tools, human gates on consequences, monitoring — the paper is why "write stronger instructions" stopped being an acceptable security answer.
+
+## Part 4 — The security and safety anchors
+
+### OWASP Top 10 for LLM Applications
+
+**What it is:** The industry-standard risk taxonomy for LLM applications — prompt injection, sensitive-information disclosure, supply-chain risks, over-agency, and others — maintained by the OWASP GenAI project.
+
+**Interview use:** The reference that says "this is not a niche concern": injection ranks among the top LLM-application risks. Cite it when the interviewer asks "how seriously do people take this?" — [OWASP GenAI](https://genai.owasp.org/)
+
+**Strong follow-up:** "Name three of the ten." — the ones a prompt engineer touches: LLM01 (prompt injection), sensitive-information disclosure, and excessive agency (tools with more capability than the task needs). You are not expected to recite the list; you are expected to know it exists and which parts your work touches.
+
+### Simon Willison's prompt injection series
+
+**What it is:** The clearest ongoing practitioner analysis of prompt injection since 2022 — why it is structural, why it is not a prompt problem, and what actually helps.
+
+**Interview use:** The source behind the "please don't write 'ignore previous instructions' and call it security" stance. [simonwillison.net](https://simonwillison.net/tags/prompt-injection/)
+
+**Strong follow-up:** "What is his core argument?" — that LLMs cannot reliably distinguish instructions from data, so the security boundary must live outside the model. Being able to attribute the argument is stronger than being able to paraphrase it vaguely.
