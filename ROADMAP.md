@@ -12,7 +12,7 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 | Stage 3 — Core techniques | 13 advanced guides, tiers A–E (CURRICULUM §3.1–3.13) | Complete |
 | Stage 3 — Guide standards | Objectives/prerequisites headers and practice sections per guide | Complete |
 | Stage 4 — Domain collections | 7 collections: Business, Data Science, Researchers, Students, Teachers, HR, Marketing | Complete |
-| Stage 5 — Labs | 6 labs + capstone (baselines, few-shot, evaluation, red-teaming, chains, position effects, domain capstone) | Complete — more welcome |
+| Stage 5 — Labs | 6 labs + 2 capstones (baselines, few-shot, evaluation, red-teaming, chains, position effects; extraction + creative capstones) | Complete — more welcome |
 | Stage 6 — Interview prep | 20-file annex: question banks, design cases, mocks, interviewer kit (CURRICULUM §6) | Complete — extend as the field moves |
 | Templates | Universal and advanced reusable prompt templates | Complete — more welcome |
 | Glossary | Repository-wide terminology (68 terms) | Complete — extend as terms appear |
@@ -33,9 +33,8 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 
 Ordered by learning value; each is a self-contained contribution (see [`CONTRIBUTING.md`](CONTRIBUTING.md)):
 
-1. **Second capstone** — a generative/creative-track capstone for readers who do not want the extraction focus; the long-context position-effects lab (§3.4) is now covered by Lab 6.
-2. **PDF refresh** — regenerate collection PDFs from current Markdown for readers who want offline copies.
-3. **Interview-prep community feedback** — the question banks are model-written and dated; real interviewer feedback is the natural next review cycle. CI integration is complete (see the status table).
+1. **PDF refresh** — regenerate collection PDFs from current Markdown for readers who want offline copies. Both capstones now exist (extraction and creative tracks); the long-context position-effects lab (§3.4) is covered by Lab 6.
+2. **Interview-prep community feedback** — the question banks are model-written and dated; real interviewer feedback is the natural next review cycle. CI integration is complete (see the status table).
 
 ## Maintenance policy
 
