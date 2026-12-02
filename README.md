@@ -102,6 +102,13 @@ Supporting material sits alongside the content sections: [CURRICULUM.md](./CURRI
 - Prompt evaluation, testing, and versioning discipline
 - Prompt injection defense and hallucination reduction
 
+### [Interview Prep](./interview-prep)
+- Question banks with model answers: definitions, fundamentals, patterns, security, evaluation
+- Scenario and debugging drills for behavioral rounds
+- System design cases with follow-ups and grading rubrics
+- Mock interview scripts (junior, mid, senior) and an interviewer's kit
+- The day-before cheatsheet and portfolio/take-home guidance
+
 ## Why Prompt Engineering Matters
 
 Effective prompt engineering is essential to:
