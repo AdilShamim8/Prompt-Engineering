@@ -22,3 +22,13 @@ Week 2 sessions (6–7): [Lab 2](../labs/lab-02-few-shot-and-structured-outputs.
 Week 3 sessions (6): [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md) + [security scenarios](security-scenarios-qa.md) (two), [Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md) + [Lab 3](../labs/lab-03-evaluation-and-regression-testing.md) (two), [evaluation Q&A](evaluation-qa.md) (one), [paper literacy](paper-literacy-qa.md) (one).
 
 Pass check: you can work [scenario 1, 3, 5](scenario-debugging-qa.md) out loud in under two minutes each, and you can state the injection answer — prompt wording is a mitigation, never a boundary — unprompted.
+
+## Part 3 — Week 4: Design, mocks, and compression
+
+Sessions (5–6): [system design cases](system-design-cases.md) — one case per session, whiteboarded (three), [mock interview](mock-interview-script.md) at your level — recorded, scored against the [interviewer kit](interviewer-kit.md) scorecard (two), [cheatsheet](quick-revision-cheatsheet.md) final pass the day before (one, no new material).
+
+Pass check: your mock scores 4+ on accuracy, structure, and compression. If it does not, repeat the mock after two days — the second run is usually dramatically better; that is the training effect, arriving on schedule.
+
+### The one-week compressed version
+
+Days 1–2: definitions + fundamentals banks, spoken. Day 3: patterns + evaluation banks. Day 4: security bank + two design cases. Day 5: scenario bank, out loud, timed. Day 6: one full mock. Day 7: cheatsheet only. Compressed works if — and only if — you already knew the material and are refreshing; it cannot create fluency from zero.
