@@ -19,6 +19,7 @@ Guided practice that turns the curriculum's reading into demonstrated skill. Eac
 | 4 | [Injection Red-Teaming Your Own Prompts](./lab-04-injection-red-teaming.md) | Attack taxonomy; layered defense design; attack logs | [§3.11](../CURRICULUM.md#tier-d--trust-and-reliability) | 60–90 min |
 | 5 | [Chain Design and Verification](./lab-05-chain-design-and-verification.md) | Stage schemas; verification gates; error propagation | [§3.3](../CURRICULUM.md#tier-b--scale-to-complex-tasks), Lab 2 | 90–120 min |
 | C1 | [Capstone: Domain Extraction Chain](./capstone-01-domain-extraction-chain.md) | Multi-week project: build, evaluate, and document a real chain | Labs 1–5 | 2–3 weeks |
+| 6 | [Long-Context Position Effects](./lab-06-long-context-position-effects.md) | Measuring lost-in-the-middle; placement redesign | [§3.4](../CURRICULUM.md#tier-b--scale-to-complex-tasks), Lab 3 | 45–60 min |
 
 ## Lab format
 
