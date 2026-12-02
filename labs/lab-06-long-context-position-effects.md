@@ -21,3 +21,25 @@ March 14 but slipped to April 2 after the supplier audit.
 ```
 
 Make three versions — short (~2k tokens), medium (~8k), long (~16k+) — and for each length, three positions for the planted fact: near the top, the exact middle, near the bottom. The question, always last: "When did the Larkspur project launch, and did that date change? Answer from the document only.
+
+# Steps
+
+## Step 1 — Run the 3×3 grid
+
+For each length (short/medium/long) and each position (top/middle/bottom), ask the launch-date question. Run each cell **three times** (position effects are noisy; single runs are anecdotes) and record correct/incorrect per run.
+
+## Step 2 — Build the position-effects table
+
+| Length | Top | Middle | Bottom |
+|---|---|---|---|
+| ~2k | x/3 | x/3 | x/3 |
+| ~8k | x/3 | x/3 | x/3 |
+| ~16k+ | x/3 | x/3 | x/3 |
+
+**Checkpoint:** where is your model's weak cell? If middle-at-long is your worst, you just reproduced Liu et al.'s U-curve on your own stack. If your grid is flat, say so honestly — some models handle middles better now, and "the effect did not reproduce at my lengths" is a legitimate finding that changes the redesign priorities.
+
+## Step 3 — Redesign against your finding
+
+Pick the redesign your table justifies: (1) restructure — planted facts moved to the edges, filler demoted; (2) locate-then-read — a first call that finds the relevant section, a second that reads only it (the map-reduce instinct from the [chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)); or (3) question-anchoring — the question restated at the top AND bottom, documents in between. Re-run the weak cells three times each.
+
+**Checkpoint:** record the before/after for the weak cell only — that comparison is the redesign's evidence. One sentence: which redesign you chose, why your table justified it, and what it cost (an extra call? more tokens?).
