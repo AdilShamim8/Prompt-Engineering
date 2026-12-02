@@ -91,3 +91,87 @@ Each entry gives the strong answer, what weak answers miss, and where to review 
 **What weak answers miss:** Confusing it with fine-tuning (no weights change), or not being able to name it as the mechanism few-shot relies on.
 
 **Review:** [Glossary — In-context learning](../glossary/glossary.md) · [Few-Shot Mastery guide](../Advanced%20Prompt%20Engineering%20Techniques/Few-Shot%20Mastery%20and%20Example%20Selection.md)
+
+## Part 2 — Compare-and-contrast drills
+
+These are the definitional questions people fail: both terms are known, the difference is not. Practice delivering each contrast in two sentences — one per side, one for the boundary.
+
+### Q11. Temperature vs. top-p — what is the difference?
+
+**Strong answer:** Both are sampling controls, not correctness controls. Temperature reshapes the probability distribution (lower = sharper); top-p restricts generation to the most probable token set cumulating to p. In practice: change one, leave the other at default, and if outputs are wrong, neither is the right lever — fix the prompt or add constraints.
+
+**What weak answers miss:** Presenting them as interchangeable "creativity settings," or recommending you tune both aggressively. The strong answer names the mechanism difference and when tuning is a distraction.
+
+**Review:** [Glossary — Temperature and Top-p](../glossary/glossary.md)
+
+### Q12. Zero-shot vs. few-shot vs. fine-tuning — when is each right?
+
+**Strong answer:** Zero-shot for well-known task shapes; few-shot when the format or edge-case behavior needs defining; fine-tuning when prompting cannot express the behavior at all — a specific style, domain, or skill the model does not have — and you have training data and the operational appetite. Cost and iteration speed order them: prompting is minutes, fine-tuning is a project.
+
+**What weak answers miss:** "Few-shot is always better" (it spends context and can overfit the common case), or treating fine-tuning as the upgrade path for every prompt problem.
+
+**Review:** [Glossary — Fine-tuning](../glossary/glossary.md) · [Few-Shot Mastery guide](../Advanced%20Prompt%20Engineering%20Techniques/Few-Shot%20Mastery%20and%20Example%20Selection.md)
+
+### Q13. Prompt engineering vs. context engineering — where is the line?
+
+**Strong answer:** Prompt engineering designs the instruction layer — what you say. Context engineering designs everything the model sees at inference time: retrieval, memory, state, tools, budgeting. Prompts are one component inside that system. A strong answer draws the line and points across it ("the retrieval system feeding my prompt is context engineering; how I instruct the model to use and cite what it retrieved is prompt engineering").
+
+**What weak answers miss:** Not knowing context engineering exists as a named discipline, or claiming the line is fuzzy with no example of what lands on each side.
+
+**Review:** [CURRICULUM adjacent-disciplines table](../CURRICULUM.md#working-definition) · [Context-Engineering repository](https://github.com/AdilShamim8/Context-Engineering)
+
+### Q14. System prompt vs. user prompt — what changes between them?
+
+**Strong answer:** The system prompt sets persistent behavior across a conversation — role, rules, format; user turns carry the variable requests. Provider implementations differ in how strongly they weight system instructions, and neither layer is immutable from the model's perspective — which is why the system prompt is not a security boundary.
+
+**What weak answers miss:** Assuming system prompts are untouchable or secret. The follow-up ("can untrusted content change model behavior?") is the actual test.
+
+**Review:** [Glossary — System prompt](../glossary/glossary.md) · [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md)
+
+### Q15. Direct vs. indirect prompt injection — what is the difference and which is more common in production?
+
+**Strong answer:** Direct: the attacker types malicious instructions in their own input ("ignore previous instructions"). Indirect: malicious text arrives through content the model processes — a retrieved document, a web page, an uploaded file. Indirect dominates real-world risk because it scales past the attacker's own messages, and it requires architectural defenses, not prompt wording.
+
+**What weak answers miss:** Knowing only the "ignore your instructions" example, or treating both as a prompt-wording problem. Saying "indirect injection is why untrusted content needs a verification layer" is the hire signal.
+
+**Review:** [Glossary — Direct/Indirect injection](../glossary/glossary.md) · [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md)
+
+### Q16. A provider's structured-output feature vs. prompt-level schema instructions — what does each give you?
+
+**Strong answer:** Prompt-level schema instructions ask the model to emit a format; compliance is high but not guaranteed. Provider structured-output features (JSON mode, schema-constrained decoding) constrain decoding itself, so the output parses by construction. The honest limit: both constrain *format*, never *truth* — a schema-valid answer can still be wrong.
+
+**What weak answers miss:** "Use JSON mode and you're done" — without the format-is-not-truth clause, or without knowing the prompt-level version exists (you do not always have the feature in the loop).
+
+**Review:** [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md)
+
+### Q17. Prompt chaining vs. one mega-prompt — when do you split?
+
+**Strong answer:** Chains trade one unreliable mega-prompt for a pipeline of reliable steps, when the task decomposes cleanly (extract → transform → generate), when you need per-stage verification, or when intermediate outputs feed other consumers. Do not chain when a single prompt is already reliable — chains add latency, cost, and error-propagation surfaces.
+
+**What weak answers miss:** Only the benefits, never the costs. The strong answer volunteers when chaining is the wrong choice.
+
+**Review:** [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)
+
+### Q18. Function calling vs. tool use — same thing?
+
+**Strong answer:** Function calling is the provider API feature in which the model emits a structured call (name plus arguments) for application code to execute. Tool use is the broader prompting pattern of instructing a model to invoke external capabilities; the API feature is one implementation of it. In practice the terms blur; the strong answer states both and keeps the distinction.
+
+**What weak answers miss:** Not knowing either half ("function calling is when AI calls functions"), or not knowing the model emits the *request* and your code decides and executes.
+
+**Review:** [Tool Use guide](../Advanced%20Prompt%20Engineering%20Techniques/Tool%20Use%20and%20Function%20Calling.md) · [Glossary — Function calling](../glossary/glossary.md)
+
+### Q19. Grounding vs. verification — are they the same?
+
+**Strong answer:** No. Grounding constrains the answer to supplied source material; verification is the check that runs on the output (human review, programmatic validation, cross-checking). Grounding reduces fabrication, verification catches what it misses. Consequential outputs need both — this repository treats that as the non-negotiable line.
+
+**What weak answers miss:** Using "grounded" to mean "true." A grounded answer can still misread its source; that is what verification is for.
+
+**Review:** [Glossary — Grounding and Verification layer](../glossary/glossary.md) · [Hallucination Reduction guide](../Advanced%20Prompt%20Engineering%20Techniques/Hallucination%20Reduction%20and%20Source%20Verification.md)
+
+### Q20. RAG vs. long-context prompting — when is each the right tool?
+
+**Strong answer:** Long-context prompting supplies material directly and asks the model to work across it; RAG retrieves the relevant material first and supplies a focused subset. Long-context wins for one document set you already have; RAG wins when the corpus is bigger than any window, when you need citations, or when freshness matters. Both share the same prompt-side problem: instructing the model to use, cite, and respect the limits of supplied evidence.
+
+**What weak answers miss:** Presenting them as rivals, or forgetting the position effect (long contexts lose the middle) when defending long-context as the easy default.
+
+**Review:** [RAG Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/RAG%20Prompting.md) · [Long-Context guide](../Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md)
