@@ -64,3 +64,24 @@ The single most common senior-round failure is designing the prompt before the r
 - *Legal says some invoices contain confidential data — does the design change?* — data-handling constraints (which provider, retention) are requirements, discovered before design; strong candidates ask about data policy in Part 1 of the structure.
 
 **Review:** [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md) · [Hallucination Reduction guide](../Advanced%20Prompt%20Engineering%20Techniques/Hallucination%20Reduction%20and%20Source%20Verification.md)
+
+## Part 4 — Case: documentation Q&A chatbot
+
+**The prompt:** "A Q&A bot over our 5,000-page product documentation. Users ask questions; answers must cite the docs and admit when the docs do not say."
+
+**Strong design response:**
+
+- **Architecture split, said out loud:** retrieval is context engineering (what gets found and supplied); this design owns the *RAG prompt* — how the model is instructed to use, cite, and respect the limits of what it was handed. Naming the boundary is itself the first scoring moment.
+- **The RAG prompt core:** (1) answer only from the supplied excerpts, (2) cite the excerpt per claim, (3) if the excerpts do not contain the answer, say exactly that and offer the closest documented alternative if one exists. The escape hatch is not a nice-to-have here — "the docs do not say" is a *first-class correct answer* and must be exampled like one.
+- **Examples:** include one answered-from-docs case, one partial case (related doc, different question — the model must decline, not improvise), and one decline case. Without the decline example the prompt teaches that every question gets an answer — the exact bug the case is testing for.
+- **Position effects:** instructions and question at the edges of the context (beginning/end); the middle is the retrieved excerpts' — say "lost in the middle" unprompted, it is the term the interviewer is listening for.
+- **Verification layers:** citation check as code (every cited ID exists in the retrieved set — fabricated citations are the classic RAG failure), plus a sampled human audit against the docs. Optional second model pass ("does this answer follow from the excerpts?") on high-stakes questions — a verification *gate*, not a co-author.
+- **Failure modes:** retrieval misses (right answer exists, not retrieved — the model correctly declines; fix is the retrieval side, not the prompt — knowing this distinguishes candidates), stale docs (answer policy includes version), adversarial users trying to make the bot say things (prompt reports, guardrails restrict; injection hardening per the security case).
+- **Measurement:** golden set of real user questions with documented answers; precision on citations; decline accuracy (does it decline when docs do not cover?); regression on every prompt change.
+
+**Follow-ups to expect:**
+- *Users complain it refuses questions the old chatbot answered — respond?* — the old one *fabricated*; the refusal is the feature working; the fix path is coverage (docs, retrieval), and communicating that honestly.
+- *Should the model ask clarifying questions?* — yes for multi-product ambiguity, designed as a structured clarification step, not free-text stalling.
+- *Where does hallucination still get through?* — unflagged partial matches: the answer is *near* a doc claim but overstated. That is the sampled-audit layer's job; say so.
+
+**Review:** [RAG Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/RAG%20Prompting.md) · [Long-Context guide](../Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md)
