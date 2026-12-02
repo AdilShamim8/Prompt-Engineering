@@ -30,6 +30,7 @@ Question banks are added to this directory one topic at a time; the contents tab
 | [Definitions Q&A](definitions-qa.md) | Core terms, compare-and-contrast pairs, common misconceptions |
 | [Fundamentals Q&A](fundamentals-qa.md) | Prompt anatomy, iteration and debugging, common mistakes, token and cost literacy |
 | [Patterns Q&A](patterns-qa.md) | Example-based patterns, reasoning strategies, role framing, chaining patterns |
+| [Scenario Debugging Q&A](scenario-debugging-qa.md) | Behavioral scenarios: failing prompts, regressions, production incidents |
 
 ## What these interviews actually test
 
