@@ -11,6 +11,8 @@ Checks:
   3. INDEX    - every content file is listed in its directory's README
                 (every subdirectory that has a README.md)
   4. COVERAGE - every advanced guide is referenced by CURRICULUM.md
+  5. ANCHORS  - every intra-repository link with an #anchor matches a
+                heading in the target file (GitHub slug rules)
 
 Usage:  python scripts/validate.py [--root PATH]
 Exit code 0 = all checks pass; 1 = failures (printed with file:line).
@@ -116,11 +118,87 @@ def check_curriculum_coverage(root: Path, report: list):
             )
 
 
+MD_LINK_RE = re.compile(r"(!?)\[[^\]]*\]\(([^)]+)\)")
+
+
+def github_slug(heading: str) -> str:
+    """GitHub's heading anchor: lowercase, drop punctuation (keep word
+    characters and hyphens), spaces become hyphens."""
+    out = []
+    for ch in heading.strip().lower():
+        if ch.isalnum() or ch in "-_":
+            out.append(ch)
+        elif ch == " ":
+            out.append("-")
+    return "".join(out)
+
+
+def extract_heading_slugs(path: Path) -> list:
+    """All heading anchors a GitHub-rendered page of this file would have."""
+    slugs = []
+    in_fence = False
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        m = re.match(r"#{1,6}\s+(.*?)\s*#*\s*$", line)
+        if m:
+            slugs.append(github_slug(m.group(1)))
+    return slugs
+
+
+def check_anchors(root: Path, report: list):
+    """Every intra-repository link with an #anchor must match a heading in
+    the target file (same-page anchors check against the linking file)."""
+    cache = {}
+
+    def slugs_for(path: Path):
+        key = path.resolve()
+        if key not in cache:
+            cache[key] = extract_heading_slugs(path)
+        return cache[key]
+
+    for path in iter_markdown(root):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        in_fence = False
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            if line.lstrip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
+            for is_image, target in MD_LINK_RE.findall(line):
+                if is_image or target.startswith(EXTERNAL_PREFIXES):
+                    continue
+                if "#" not in target:
+                    continue
+                path_part, anchor = target.split("#", 1)
+                if not anchor:
+                    continue
+                anchor = urllib.parse.unquote(anchor.strip())
+                if path_part:
+                    decoded = urllib.parse.unquote(path_part.strip())
+                    resolved = (path.parent / decoded).resolve()
+                    if not resolved.exists():
+                        continue  # broken file link: reported by LINKS check
+                    slugs = slugs_for(resolved)
+                else:
+                    slugs = slugs_for(path)
+                if anchor not in slugs:
+                    report.append(
+                        f"BROKEN ANCHOR {path.relative_to(root)}:{lineno} "
+                        f"-> {target}"
+                    )
+
+
 CHECKS = [
     ("LINKS", check_links),
     ("H1", check_h1),
     ("INDEX", check_index),
     ("COVERAGE", check_curriculum_coverage),
+    ("ANCHORS", check_anchors),
 ]
 
 
