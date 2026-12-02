@@ -32,6 +32,7 @@ Question banks are added to this directory one topic at a time; the contents tab
 | [Patterns Q&A](patterns-qa.md) | Example-based patterns, reasoning strategies, role framing, chaining patterns |
 | [Scenario Debugging Q&A](scenario-debugging-qa.md) | Behavioral scenarios: failing prompts, regressions, production incidents |
 | [System Design Cases](system-design-cases.md) | Designing prompt architectures end to end, with follow-ups and a rubric |
+| [Security Scenarios Q&A](security-scenarios-qa.md) | Threat models, injection defense, blast radius, incident response |
 
 ## What these interviews actually test
 
