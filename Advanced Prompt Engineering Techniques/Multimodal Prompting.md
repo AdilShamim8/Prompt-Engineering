@@ -6,7 +6,7 @@ Working with models that accept images (and in some cases audio, video, and docu
 
 **Learning objectives** — after this guide you can: calibrate expectations to what multimodal models do well and badly; apply the four core patterns (grounded description, multi-image comparison, extraction with an uncertainty hatch, chart-reading with read-vs-infer flags); and treat image-borne text as untrusted input.
 
-**Prerequisites** — [Beginners guide](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md) fundamentals; the untrusted-input sections of [Injection Defense](./Prompt%20Injection%20Defense.md) make the security angle land harder. Curriculum position: [§3.8](../CURRICULUM.md#tier-c--extend-beyond-plain-textin-text-out).
+**Prerequisites** — [Beginners guide](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md) fundamentals; the untrusted-input sections of [Injection Defense](./Prompt%20Injection%20Defense.md) make the security angle land harder. Curriculum position: [§3.8](../CURRICULUM.md#tier-c--extend-beyond-plain-text-in-text-out).
 
 ## What Multimodal Models Can Actually Do
 
