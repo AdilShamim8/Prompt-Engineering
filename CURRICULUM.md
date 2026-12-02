@@ -173,6 +173,7 @@ Honest ranges for a working professional, reading actively and doing exercises:
 | 3 | 5–7 hours | 15–25 hours |
 | 4 (one collection) | 2–4 hours | 5–8 hours |
 | 5 (all labs) | — | 6–10 hours |
+| 6 (annex, weeks out) | 6–8 hours | 15–20 hours incl. one mock per level |
 
 ## What this curriculum deliberately does not cover
 
