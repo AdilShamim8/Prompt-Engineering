@@ -28,6 +28,7 @@ Question banks are added to this directory one topic at a time; the contents tab
 | File | What it drills |
 |---|---|
 | [Definitions Q&A](definitions-qa.md) | Core terms, compare-and-contrast pairs, common misconceptions |
+| [Fundamentals Q&A](fundamentals-qa.md) | Prompt anatomy, iteration and debugging, common mistakes, token and cost literacy |
 
 ## What these interviews actually test
 
