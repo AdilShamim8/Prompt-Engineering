@@ -11,7 +11,7 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 | Stage 2 — Responsible use | Beginners guide §7–10 (ethics, tools, exercises, reference) | Complete |
 | Stage 3 — Core techniques | 13 advanced guides, tiers A–E (CURRICULUM §3.1–3.13) | Complete |
 | Stage 3 — Guide standards | Objectives/prerequisites headers and practice sections per guide | Complete |
-| Stage 4 — Domain collections | 8 collections: Business, Data Science, Researchers, Students, Teachers, HR, Marketing | Complete |
+| Stage 4 — Domain collections | 7 collections: Business, Data Science, Researchers, Students, Teachers, HR, Marketing | Complete |
 | Stage 5 — Labs | 3 labs (baselines, few-shot + structured outputs, evaluation) | Complete — more welcome |
 | Templates | Universal and advanced reusable prompt templates | Complete — more welcome |
 | Glossary | Repository-wide terminology | Complete — extend as terms appear |
@@ -32,10 +32,9 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 Ordered by learning value; each is a self-contained contribution (see [`CONTRIBUTING.md`](CONTRIBUTING.md)):
 
 1. **More labs** — the highest-value gap. Candidates: a chain-design lab (§3.3), a long-context position-effects lab (§3.4), an injection red-team lab (§3.11).
-2. **Guide standards rollout** — complete the objectives/prerequisites and practice sections across all 13 advanced guides (tracked above).
-3. **Capstone projects** — 2–3 multi-week projects that combine tiers, e.g. "build and evaluate a domain-specific extraction chain."
-4. **PDF refresh** — regenerate collection PDFs from current Markdown for readers who want offline copies.
-5. **CI integration** — run `scripts/validate.py` on push once a runner configuration is chosen.
+2. **Capstone projects** — 2–3 multi-week projects that combine tiers, e.g. "build and evaluate a domain-specific extraction chain."
+3. **PDF refresh** — regenerate collection PDFs from current Markdown for readers who want offline copies.
+4. **CI integration** — run `scripts/validate.py` on push once a runner configuration is chosen.
 
 ## Maintenance policy
 
