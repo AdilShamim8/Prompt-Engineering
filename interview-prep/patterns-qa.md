@@ -182,3 +182,69 @@ The format matches [definitions Q&A](definitions-qa.md) and [fundamentals Q&A](f
 **What weak answers miss:** Treating it as a wording problem after the second failed rephrase — the instinct to keep rephrasing instead of re-architecting is what's being filtered.
 
 **Review:** [Beginners guide §6.3](../AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md) · [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)
+
+## Part 4 — Decomposition and chaining patterns
+
+### Q22. What signals tell you a task should be a chain instead of one prompt?
+
+**Strong answer:** (1) Multiple distinct jobs — extract, then evaluate, then write — that each need their own instructions and verification. (2) A quality cliff — the one-prompt version is fine on simple inputs and collapses on complex ones, meaning the task outgrew a single instruction set. (3) Reuse — an intermediate output (the extraction) is valuable to another consumer. (4) Context economics — separate calls let each stage see exactly what it needs instead of sharing one bloated window.
+
+**What weak answers miss:** Signals read from *observed failure* of the single prompt, rather than a preference for the architecture.
+
+**Review:** [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)
+
+### Q23. What does chain design get wrong most often?
+
+**Strong answer:** Stage boundaries that split a single judgment — the model extracts in stage 1 but needs information stage 2 will produce, so the interface is lossy. Design stages around *stable interfaces*: each stage's output schema fully specified, each stage able to succeed with exactly what the previous one provides. Second: no per-stage verification — one bad stage 1 poisons everything downstream, and chain verification exists to catch errors where they are cheapest to fix.
+
+**What weak answers miss:** The interface/schema-first view of chains, or the error-propagation point.
+
+**Review:** [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md) · [Glossary — Chain verification](../glossary/glossary.md)
+
+### Q24. How do you size the stages of a chain?
+
+**Strong answer:** One decision per stage, sized by what needs its own instructions and its own verification — not "one stage per sentence." Fewer, well-defined stages beat many granular ones (each interface is a failure surface and a cost center). A chain of 3–5 stages with clear jobs outperforms a 10-stage chain that fragments judgment across calls; if a stage's output is trivial, fold it into its neighbor.
+
+**What weak answers miss:** The failure-surface argument — candidates who fragment enthusiastically have never debugged a 12-stage chain at 2 a.m.
+
+**Review:** [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)
+
+### Q25. When is a chain the WRONG answer?
+
+**Strong answer:** When a single prompt is already reliable — chains add latency, cost, and error-propagation surfaces for no gain; when the task is one judgment that cannot truly be split; and when latency matters more than marginal quality (a two-call chain doubles first-token latency). The discipline cuts both ways: the question is asked to find candidates who chain reflexively, not just candidates who never decompose.
+
+**What weak answers miss:** Volunteering any downside of chains at all.
+
+**Review:** [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md)
+
+### Q26. What is chain verification, in practice?
+
+**Strong answer:** Checking each stage's output before feeding the next: schema validation for structure, spot checks against the source for content, escape flags for "this stage cannot do its job" (missing input, below-threshold confidence). The design principle is catching error propagation at the earliest, cheapest point — a wrong extraction caught at stage 1 costs one re-run; caught at stage 4, it costs the whole chain and a debugging session.
+
+**What weak answers miss:** The escape flag — verification without a designed failure path just moves the crash downstream.
+
+**Review:** [Glossary — Chain verification](../glossary/glossary.md) · [Lab 3](../labs/lab-03-evaluation-and-regression-testing.md)
+
+### Q27. Map-and-reduce over documents — how do you design it as prompts?
+
+**Strong answer:** The map stage gets one chunk plus a strict extraction schema, sized so each chunk fits comfortably in context with room for output; the reduce stage gets the *structured outputs* of the maps, never the raw prose, plus instructions on how to merge (sum vs. list-union vs. re-synthesis). Chunk boundaries fall on document structure, not token counts, when structure exists. Include per-chunk escape hatches so an empty chunk returns a clean "nothing here" rather than an invented summary.
+
+**What weak answers miss:** Feeding raw text into the reduce stage, or chunking mid-logical-unit because the tokenizer said so.
+
+**Review:** [Long-Context guide](../Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md) · [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md)
+
+### Q28. What is the relationship between chaining and agents?
+
+**Strong answer:** A chain is a fixed pipeline — stages and order chosen at design time by you; an agent is a loop — the model plans, selects actions (usually tool calls), observes results, and decides the next step at run time. Chains: predictable, testable, right when the workflow is known. Agents: flexible, right when the path genuinely varies — but harder to test and easier to fail dangerously, so the design rule is "chain until you cannot, then agent," with tight guardrails and budgets when you do.
+
+**What weak answers miss:** The control-flow ownership distinction — that is the entire answer to "what is an agent."
+
+**Review:** [Agent-Oriented Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/Agent-Oriented%20Prompting.md) · [Glossary — Agent](../glossary/glossary.md)
+
+### Q29. You have a 3-stage chain and stage 2 regressed after a model update. Walk me through your response.
+
+**Strong answer:** Stage isolation first — re-run the chain with stage 2's saved inputs against both models to confirm the regression is stage 2's, not upstream drift. Then examine the failure class (format? content? refusals?) on the golden set, because model updates often shift format behavior before content behavior. Fix in order of cost: stage prompt adjustment (constraint, example, delimiter), then schema tightening, then pinning the model version while the fix is validated. Re-run the full chain end-to-end before declaring victory — stage-local fixes can shift downstream inputs.
+
+**What weak answers miss:** The end-to-end re-check, and version pinning as a legitimate production lever.
+
+**Review:** [Prompt Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md) · [Lab 3](../labs/lab-03-evaluation-and-regression-testing.md)
