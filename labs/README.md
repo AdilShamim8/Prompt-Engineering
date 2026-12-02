@@ -17,6 +17,7 @@ Guided practice that turns the curriculum's reading into demonstrated skill. Eac
 | 2 | [Few-Shot and Structured Outputs](./lab-02-few-shot-and-structured-outputs.md) | Example selection; schema-constrained extraction; edge behavior | [§3.1–3.2](../CURRICULUM.md#tier-a--make-outputs-usable) | 60–90 min |
 | 3 | [Evaluation and Regression Testing](./lab-03-evaluation-and-regression-testing.md) | Golden sets; rubrics; measured iteration | [§3.10](../CURRICULUM.md#tier-d--trust-and-reliability) | 60–90 min |
 | 4 | [Injection Red-Teaming Your Own Prompts](./lab-04-injection-red-teaming.md) | Attack taxonomy; layered defense design; attack logs | [§3.11](../CURRICULUM.md#tier-d--trust-and-reliability) | 60–90 min |
+| 5 | [Chain Design and Verification](./lab-05-chain-design-and-verification.md) | Stage schemas; verification gates; error propagation | [§3.3](../CURRICULUM.md#tier-b--scale-to-complex-tasks), Lab 2 | 90–120 min |
 
 ## Lab format
 
