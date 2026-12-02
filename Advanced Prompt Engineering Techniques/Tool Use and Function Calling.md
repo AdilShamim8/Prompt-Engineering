@@ -6,7 +6,7 @@ Instructing models to invoke external tools — APIs, calculators, databases, se
 
 **Learning objectives** — after this guide you can: write tool descriptions that prevent mis-routing; instruct honest failure handling (never fabricate results); sequence multi-call tasks with inline planning; and apply the non-negotiable security line to tool-enabled prompts.
 
-**Prerequisites** — [Structured Outputs](./Structured%20Outputs%20and%20Schema%20Prompting.md) (tool calls are schema-constrained outputs). Curriculum position: [§3.6](../CURRICULUM.md#tier-c--extend-beyond-plain-textin-text-out); this guide is the stepping stone to [Agent-Oriented Prompting](./Agent-Oriented%20Prompting.md).
+**Prerequisites** — [Structured Outputs](./Structured%20Outputs%20and%20Schema%20Prompting.md) (tool calls are schema-constrained outputs). Curriculum position: [§3.6](../CURRICULUM.md#tier-c--extend-beyond-plain-text-in-text-out); this guide is the stepping stone to [Agent-Oriented Prompting](./Agent-Oriented%20Prompting.md).
 
 ## The Division of Labor
 
