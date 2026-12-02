@@ -16,6 +16,7 @@ Guided practice that turns the curriculum's reading into demonstrated skill. Eac
 | 1 | [Prompt Anatomy and Baselines](./lab-01-prompt-anatomy-and-baselines.md) | Restructuring a vague request; measuring the gain | [Stage 1](../CURRICULUM.md#stage-1--foundations) | 45–60 min |
 | 2 | [Few-Shot and Structured Outputs](./lab-02-few-shot-and-structured-outputs.md) | Example selection; schema-constrained extraction; edge behavior | [§3.1–3.2](../CURRICULUM.md#tier-a--make-outputs-usable) | 60–90 min |
 | 3 | [Evaluation and Regression Testing](./lab-03-evaluation-and-regression-testing.md) | Golden sets; rubrics; measured iteration | [§3.10](../CURRICULUM.md#tier-d--trust-and-reliability) | 60–90 min |
+| 4 | [Injection Red-Teaming Your Own Prompts](./lab-04-injection-red-teaming.md) | Attack taxonomy; layered defense design; attack logs | [§3.11](../CURRICULUM.md#tier-d--trust-and-reliability) | 60–90 min |
 
 ## Lab format
 
@@ -32,4 +33,4 @@ Every lab follows the same structure:
 
 Labs 1 → 2 → 3 follow the curriculum's tiers A and D, and each builds on the previous lab's artifact: Lab 2's extractor becomes Lab 3's test subject. If you skip ahead, Lab 3 provides starter material so it stands alone.
 
-Contributing new labs (chain design, long-context position effects, injection red-teaming are the current gaps — see [ROADMAP.md](../ROADMAP.md)) follows the format above and the standards in [CONTRIBUTING.md](../CONTRIBUTING.md).
+Lab 4 covers injection red-teaming; chain design is covered by Lab 5; a multi-week capstone follows the labs. The remaining gap is a long-context position-effects lab — see [ROADMAP.md](../ROADMAP.md). New labs follow the format above and the standards in [CONTRIBUTING.md](../CONTRIBUTING.md).
