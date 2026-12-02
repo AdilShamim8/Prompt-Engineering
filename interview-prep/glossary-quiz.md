@@ -38,3 +38,18 @@ Score yourself honestly: anything you hesitated on is a miss for interview purpo
 | A/B testing vs. golden set | Production-time behavior on real users vs. development-time correctness on a fixed set |
 | RAG vs. long-context | Retrieve the relevant subset vs. supply everything; different jobs, same prompt-side discipline |
 | Persona vs. audience framing | A stance the model takes vs. a reader the output targets |
+
+## Part 3 — The traps (say why each is wrong)
+
+1. "Lower temperature makes it more accurate." → Variety control, not correctness; fix ambiguity and add constraints.
+2. "JSON mode guarantees correct answers." → Guarantees parsing; content correctness is untouched.
+3. "More few-shot examples are always better." → Homogeneous sets overfit the common case; selection beats count.
+4. "CoT always helps." → Only where intermediate reasoning changes the outcome; elsewhere it adds cost and confabulation.
+5. "A bigger context window removes the need for retrieval." → Position effects, cost, freshness, citations.
+6. "Put secrets in the system prompt; it can't be overridden." → It can be leaked; design so the leak is cheap.
+7. "We tested 50 injections and it resisted — we're safe." → A lower bound against an attacker with unlimited attempts.
+8. "The judge agrees with humans 82% of the time — good." → Meaningless without the human-human baseline on the same task.
+9. "95% accuracy — nearly perfect." → One in twenty wrong; fine or fatal depends on failure cost.
+10. "Prompts that worked yesterday work today." → Silent model updates are regressions you didn't cause but must catch.
+
+**Scoring:** 25+ of 35 correct = quiz-pass; 20–24 = re-read the linked glossary entries for misses only; below 20 = the banks, not the quiz, are your next session.
