@@ -38,6 +38,7 @@ Question banks are added to this directory one topic at a time; the contents tab
 | [Paper Literacy Q&A](paper-literacy-qa.md) | What each foundational paper established, in interview-ready sentences |
 | [Provider Cheatsheet](provider-cheatsheet.md) | Concept-level provider differences with verification pointers (dated) |
 | [Coding-Lite Challenges](coding-lite-challenges.md) | Schema design, tool-call handling, retry design — the hands-on round |
+| [Stakeholder Communication Q&A](stakeholder-communication-qa.md) | Explaining prompts to executives, expectation setting, honest limits |
 
 ## What these interviews actually test
 
