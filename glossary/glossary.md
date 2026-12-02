@@ -40,6 +40,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Hallucination** — Fluent, confident output that is factually wrong or fabricated, including invented citations, quotes, and capabilities. Not a bug that prompts fully remove; a failure mode that architecture and verification manage. See the [Hallucination Reduction guide](../Advanced%20Prompt%20Engineering%20Techniques/Hallucination%20Reduction%20and%20Source%20Verification.md).
 
+**Guardrails** — The combination of constraints, examples, format rules, and verification that keeps outputs inside intended boundaries. Prompt wording is one guardrail layer, never the boundary itself; the term names a design stance, not a guarantee. See the [Agent-Oriented Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/Agent-Oriented%20Prompting.md).
+
 **In-context learning** — A model acquiring task behavior from what the prompt contains (examples, demonstrations) without any weight change — the mechanism behind few-shot prompting. See the [Few-Shot Mastery guide](../Advanced%20Prompt%20Engineering%20Techniques/Few-Shot%20Mastery%20and%20Example%20Selection.md).
 
 **Indirect prompt injection** — An attack in which malicious instructions arrive through content the model processes — a retrieved document, a web page, an attached file — rather than the user's message. The dominant real-world injection vector; requires architectural defenses, not just prompt wording.
