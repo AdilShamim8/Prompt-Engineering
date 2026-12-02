@@ -1,0 +1,25 @@
+name: Validate
+
+# Runs the repository's consistency checks on every push and pull request.
+# The validator is stdlib-only by policy (see ROADMAP.md scope decision 3),
+# so the job needs no dependency installation step.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run repository validation
+        run: python scripts/validate.py
