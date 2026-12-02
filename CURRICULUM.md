@@ -138,7 +138,7 @@ Hands-on labs in [`labs/`](labs/) turn the curriculum into demonstrated skill. E
 | 5.5 | [Chain Design and Verification](./labs/lab-05-chain-design-and-verification.md) | Stage schemas, verification gates, error propagation | 3.3, 5.2 |
 | 5.6 | [Capstone: Domain Extraction Chain](./labs/capstone-01-domain-extraction-chain.md) | Two-to-three-week project combining Labs 1–5 | 5.1–5.5 |
 
-**Outcomes:** you have artifacts (baseline comparisons, a working few-shot extractor, a scored test set) that demonstrate the skills, not just familiarity with the reading.
+**Outcomes:** you have artifacts (baseline comparisons, a working few-shot extractor, a scored test set, an attack log, a gated chain spec, and — via the capstone — a documented end-to-end project) that demonstrate the skills, not just familiarity with the reading.
 
 ## Stage 6 — Interview Preparation (annex)
 
