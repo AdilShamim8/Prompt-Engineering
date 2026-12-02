@@ -97,7 +97,7 @@ When you feed a model images containing text — screenshots, documents, photos 
 - **Audio**: transcription and meeting summarization work well across major providers; speaker attribution ("who said what") is the weak point — verify names against the participants list.
 - **Video**: models generally process sampled frames; events between frames can be missed entirely. For anything requiring temporal precision, ask what the sampling density is (per the provider's docs) and test with known content.
 
-## Privacy: Images Are the Leakest Leak
+## Privacy: Images Are the Leakiest Leak
 
 Photographs of whiteboards, screens, desks, and documents contain exactly the confidential data that text sanitization would have caught: names on badges, open tabs, client logos. Before uploading any real-world image, look at it — actually look — and ask what a stranger would learn. Redact before sharing what you would not share in text form.
 
