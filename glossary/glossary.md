@@ -58,6 +58,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Lost in the middle** — The empirically observed tendency of models to attend less to information in the middle of long contexts, favoring the beginning and end. Position matters in long-context prompting; place critical material at the edges. Liu et al. (2023).
 
+**Max tokens** — API parameter capping how long a response may run. Set too low, outputs truncate mid-structure — a common cause of broken JSON inside chains. Current limits are provider-specific; verify against current documentation.
+
 **Meta-prompting** — Using a model to draft, critique, or refine prompts themselves. Accelerates iteration but does not replace evaluation: a model can be confidently wrong about its own prompt quality. See the [Meta-Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/Meta-Prompting%20and%20Prompt%20Optimization.md).
 
 **Multimodal prompting** — Constructing prompts that include or reference multiple media types: images, audio, video, alongside text. Capabilities and limits are provider-specific and changing; treat claims as dated.
