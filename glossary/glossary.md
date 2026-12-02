@@ -128,6 +128,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Untrusted input** — Any text that enters the model from outside the system's control: user messages, retrieved documents, web content, uploaded files. Treated as a potential injection vector in every security-relevant design.
 
+**Verification gate** — A check between chain stages (schema validation, rule routing, human review) that a stage's output must pass before feeding the next. Gates make chain failure loud, classified, and bounded — see [Lab 5](../labs/lab-05-chain-design-and-verification.md).
+
 **Verification layer** — The checks (human review, programmatic validation, source cross-checking) that stand between model output and consequence. Non-negotiable for consequential outputs; prompts improve the odds, verification catches the rest.
 
 **Vector store** — A database built to store and search embeddings by similarity. The retrieval machinery behind RAG systems — outside this repository's instruction-layer scope (see [Context-Engineering](https://github.com/AdilShamim8/Context-Engineering)).
