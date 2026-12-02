@@ -118,6 +118,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Top-p (nucleus sampling)** — A sampling control restricting generation to the most probable token set cumulating to probability p. Like temperature, a variety dial — not a correctness control.
 
+**Tree-of-Thoughts (ToT)** — A reasoning strategy that explores multiple candidate branches, evaluates progress, and backtracks — generalizing chain-of-thought's single path. Yao et al. (2023). See [references](../references/references.md).
+
 **Untrusted input** — Any text that enters the model from outside the system's control: user messages, retrieved documents, web content, uploaded files. Treated as a potential injection vector in every security-relevant design.
 
 **Verification layer** — The checks (human review, programmatic validation, source cross-checking) that stand between model output and consequence. Non-negotiable for consequential outputs; prompts improve the odds, verification catches the rest.
