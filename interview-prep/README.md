@@ -23,6 +23,12 @@ The grading bar mirrors the repository's own stance: techniques are explained wi
 
 Question banks are added to this directory one topic at a time; the contents table below lists each file as it lands.
 
+## Contents
+
+| File | What it drills |
+|---|---|
+| [Definitions Q&A](definitions-qa.md) | Core terms, compare-and-contrast pairs, common misconceptions |
+
 ## What these interviews actually test
 
 Prompt-engineering interviews rarely test trivia. They test four things, and this directory is organized around all four:
