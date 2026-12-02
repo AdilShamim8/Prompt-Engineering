@@ -48,6 +48,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Instruction** — The imperative content of a prompt: what to do. Distinguished from context (what to know), format (how to respond), and constraints (what to avoid).
 
+**Jailbreaking** — Crafting inputs that bypass a system's safety policies (refusals, content rules). Distinguished from prompt injection: injection hijacks instruction-following; jailbreaking attacks the refusal layer. Both defeat prompt-only defenses. See the [Prompt Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md).
+
 **JSON mode / structured output feature** — Provider API features that constrain decoding so output is valid JSON or conforms to a supplied schema. More reliable than prompt-only format instructions; availability and semantics vary by provider — verify against current docs. See the [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md).
 
 **Least-to-most prompting** — Decomposing a problem into subproblems solved in order, each building on the previous answers. Suited to tasks with a natural escalation of difficulty.
