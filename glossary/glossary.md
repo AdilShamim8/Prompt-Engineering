@@ -74,6 +74,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Prompt** — The authored input to a model: instructions, examples, context, and format/constraint specifications. In this repository, "prompt" is the instruction layer; the model's full context is a broader system.
 
+**Prompt caching** — Provider feature that reuses computation for repeated prompt prefixes, cutting cost and latency for stable system prompts — one reason the instruction layer changes slowly in production. Availability and semantics are provider-specific; verify against current docs.
+
 **Prompt chain** — A sequence of prompts in which each stage consumes the previous stage's output. Trades one unreliable mega-prompt for a pipeline of reliable steps. See the [Prompt Chaining guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md).
 
 **Prompt evaluation** — Systematic measurement of prompt quality against a test set with defined criteria (rubric, pass/fail, comparative judgment). Distinguished from vibes-based iteration by reproducibility. See the [Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md).
