@@ -88,6 +88,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **One-shot prompting** — Including exactly one example; a middle ground between zero-shot economy and few-shot definition.
 
+**Optimizer (prompt)** — A search algorithm that proposes prompt variants (instructions, demonstrations) and keeps those that maximize a chosen metric on a validation split. Replaces hand-tuning with measured search; the result is fitted to the model family it was tuned on. See the [Automatic Prompt Optimization guide](../Advanced%20Prompt%20Engineering%20Techniques/Automatic%20Prompt%20Optimization%20with%20DSPy.md).
+
 **Output schema** — A formal definition of required output structure (fields, types, allowed values). Supplied to the prompt as a specification, or to a provider API's structured-output feature for enforcement.
 
 **Persona / role prompting** — Assigning the model a role ("act as a senior tax accountant") to activate relevant knowledge, register, and defaults. Useful for tone and domain framing; not a qualification — the model's expertise limits still apply.
