@@ -191,9 +191,9 @@ Honest ranges for a working professional, reading actively and doing exercises:
 | Stage | Reading | With exercises |
 |---|---|---|
 | 1–2 | 4–6 hours | 10–15 hours |
-| 3 | 5–7 hours | 15–25 hours |
+| 3 | 7–9 hours | 18–28 hours (three guides added by the book-integration pass) |
 | 4 (one collection) | 2–4 hours | 5–8 hours |
-| 5 (all labs) | — | 8–13 hours |
+| 5 (all 12 labs) | — | 16–24 hours (Labs 7–12 added by the book-integration pass) |
 | 6 (annex, weeks out) | 6–8 hours | 15–20 hours incl. one mock per level |
 
 ## What this curriculum deliberately does not cover
