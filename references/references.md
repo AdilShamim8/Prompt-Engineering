@@ -23,6 +23,10 @@ Peer-reviewed or widely-cited preprint research behind the core techniques. Link
 | Kojima et al. (2022), *Large Language Models are Zero-Shot Reasoners* | "Let's think step by step" — zero-shot CoT | [arXiv:2205.11916](https://arxiv.org/abs/2205.11916) |
 | Wang et al. (2022), *Self-Consistency Improves Chain of Thought Reasoning in Language Models* | Majority-vote over sampled reasoning paths | [arXiv:2203.11171](https://arxiv.org/abs/2203.11171) |
 | Zhou et al. (2022), *Least-to-Most Prompting Enables Complex Reasoning in Large Language Models* | Decomposition into ordered subproblems | [arXiv:2205.10625](https://arxiv.org/abs/2205.10625) |
+| Gao et al. (2023), *PAL: Program-Aided Language Models* | Code as the reasoning medium; the interpreter as verifier | [arXiv:2211.10435](https://arxiv.org/abs/2211.10435) |
+| Zheng et al. (2023), *Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models* | Step-back prompting: general rule before specific case | [arXiv:2310.06117](https://arxiv.org/abs/2310.06117) |
+| Chen et al. (2023), *Do Models Explain Themselves? Counterfactual-Style Evaluation of Chain-of-Thought Prompting* | Reasoning traces can rationalize rather than reflect computation (faithfulness) | [arXiv:2306.04905](https://arxiv.org/abs/2306.04905) |
+| Agrawal et al. (2025), *GEPA: Reflective Prompt Evolution* | Evolutionary prompt optimization that reads metric feedback | [arXiv:2507.19457](https://arxiv.org/abs/2507.19457) |
 | Yao et al. (2022), *ReAct: Synergizing Reasoning and Acting in Language Models* | Interleaving reasoning traces with tool actions | [arXiv:2210.03629](https://arxiv.org/abs/2210.03629) |
 | Yao et al. (2023), *Tree of Thoughts: Deliberate Problem Solving with Large Language Models* | Exploring multiple reasoning branches with lookahead and backtracking | [arXiv:2305.10601](https://arxiv.org/abs/2305.10601) |
 | Madaan et al. (2023), *Self-Refine: Iterative Refinement with Self-Feedback* | Improving outputs by feeding the model its own critique | [arXiv:2303.17651](https://arxiv.org/abs/2303.17651) |
