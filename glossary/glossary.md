@@ -16,6 +16,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Bootstrapping (optimization)** — The optimizer technique of running a program on its training data and keeping the traces that pass the metric as in-context demonstrations. The mechanism behind DSPy's BootstrapFewShot family. See the [Automatic Prompt Optimization guide](../Advanced%20Prompt%20Engineering%20Techniques/Automatic%20Prompt%20Optimization%20with%20DSPy.md).
 
+**Canary** — A planted input (often a boundary case with a known-correct label) whose failure in a regression run is an early tripwire. Canaries fail before averages move, which is why they gate releases. See [Lab 11](../labs/lab-11-production-prompt-release.md).
+
 **Chain-of-thought (CoT) prompting** — Instructing a model to produce intermediate reasoning steps before its final answer, typically improving performance on multi-step problems. Established by Wei et al. (2022); the zero-shot variant ("let's think step by step") by Kojima et al. (2022). See [references](../references/references.md).
 
 **Chain spec** — The written design of a prompt chain: stage table, each stage's output schema, and the verification gates between stages. The artifact Lab 5 produces; the planning document a reviewer reads before touching the code.
