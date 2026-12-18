@@ -44,6 +44,55 @@ The changelog's breaking-change notation matters most: prompt 2.0-to-2.1 with a 
 
 Where do prompts live? The same place your code does — version control (this repository is itself an example), with the same review discipline for prompts that drive anything real. Prompt changes to production workflows get code-review treatment: diff shown, test results attached, a human approves.
 
+## The Prompt Lifecycle
+
+The record above is one snapshot; production prompts move through a loop. Each stage names its artifact and its exit criterion:
+
+```text
+Requirements → Baseline → Test dataset → Experiment → Evaluation
+      │             │            │             │          │
+  why + acceptance  current      sealed        one        valset
+  criteria (what    behavior,    split,        measured   comparison:
+  "good" means)    measured     never         change     gain, cost,
+      │             │            optimized     at a      regressions
+      │             │            against       time           │
+      ▼             ▼            ▼             ▼          ▼
+ Versioning ← Deployment ← Monitoring ← Regression detection ←
+      │             │             │              │
+  diff + review   release      accuracy       canary +
+  + record        with         proxy,        threshold
+                  rollback     cost, drift    breach →
+                  conditions   trend          rollback or
+                  declared                    improve
+```
+
+Two properties make the loop trustworthy: **every arrow produces an artifact** (acceptance criteria, baseline table, dataset card, experiment record, evaluation report, version diff, release note, monitoring lines) — a stage without its artifact did not happen; and **rollback conditions are declared at deployment, not improvised during an incident** (the full decision drill is [Lab 11](../labs/lab-11-production-prompt-release.md)).
+
+## The Prompt Specification Template
+
+The minimum viable record above is the entry point; this is the full contract for prompts that consumers depend on. Copy the block into the prompt's file (or registry entry) and fill every line — an unfilled line is a gap a reviewer can see:
+
+```text
+Prompt ID:        unique, stable (e.g., support-triage-classify)
+Version:          semver per this guide's semantics
+Owner:            named person (paged when it misbehaves)
+Task:             one sentence, the job it does
+
+Required inputs:  fields, types, source (incl. what is untrusted)
+Output contract:  schema/format, validation rules, missing-info behavior
+Model config:     provider/model, version, temperature, other settings,
+                  + date last verified against live behavior
+
+Evaluation:       dataset + version, metric, acceptance criteria
+                  (numbers that gate release, per criterion)
+Known limits:     what it cannot do, failure modes, boundaries
+Change history:   version, date, what changed, why, evidence link
+Rollback:         prior version reference + trigger conditions +
+                  who decides
+```
+
+The two lines teams skip and regret: **known limits** (the honesty line — what this prompt does *not* do, in writing) and **rollback** (the pre-declared tripwire — "revert when [observable condition]" decided while calm, per the lifecycle above). A prompt spec without a rollback line is a bet, not a decision.
+
 ## The Maintenance Triggers
 
 Prompts decay without anyone touching them. The events that should trigger a maintenance pass:
