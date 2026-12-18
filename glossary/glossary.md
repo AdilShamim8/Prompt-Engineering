@@ -156,6 +156,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Temperature** — A sampling control: lower values make output more focused and repetitive, higher values more diverse. Affects variety more than correctness; consistency is better achieved through format constraints and examples.
 
+**Test split** — The sealed dataset portion opened exactly once, at the end, for the release decision. Never selected against; re-optimizing after seeing its results converts it into a second validation set. See [Lab 10](../labs/lab-10-evaluation-dataset-design.md).
+
 **Token** — The sub-word unit models read and write. English text averages roughly 3–4 characters per token, but exact tokenization is model-specific. Token counts, not words, measure cost and context limits.
 
 **Tool use** — Prompting a model to invoke external capabilities (search, calculators, APIs) by emitting structured calls the application executes. See the [Tool Use guide](../Advanced%20Prompt%20Engineering%20Techniques/Tool%20Use%20and%20Function%20Calling.md).
