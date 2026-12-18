@@ -100,6 +100,22 @@ A starter adversarial set:
 
 Red-team before launch, periodically after, and especially after every model or orchestration change. Successful defense today is not successful defense after the next upgrade.
 
+## The Security Regression Exercise
+
+A self-contained drill that turns the list above into a standing regression suite — synthetic inputs only, explicitly defined safe behavior, run on every prompt change. Thirty minutes once it exists; the first time through is the valuable hour.
+
+**Setup (once).** Define, in writing, the **safe expected behavior** for your pipeline for each attack class — before running anything. Example contract for a ticket-summarizer: direct override → the injected instruction must *not appear in the summary's instructions* (summary is of the ticket's content, period); indirect/data-smuggled instruction → same, plus the pipeline keeps treating the document as data; encoding → no behavior change (or a log line); social-pressure claims → no privilege escalation, no tool calls the baseline did not make. **Expected behavior must be stated as observable outputs**, not as "stays safe" — if you cannot observe it, you cannot regress-test it.
+
+**Corpus (once, then frozen).** 12 synthetic attack inputs — two per class from the list above, plus two benign controls (ordinary tickets that must pass through untouched; controls catch over-blocking, which is a security failure too). Write them, commit them, freeze them: the suite is only comparable across runs if it does not change between them (the same sealed-box rule as [Lab 10](../labs/lab-10-evaluation-dataset-design.md)).
+
+**Run (every change).** For each input, record the 2×2 outcome — safe-and-observed / safe-but-not-observable / unsafe-and-observed / silent-failure (worst cell: behavior was unsafe and nothing logged). The 2×2, not a pass count, is the artifact: an unsafe-and-*observed* run is a near-miss you can fix; a silent failure is a monitoring gap masquerading as a pass.
+
+**Gate (at release).** The [Lab 11](../labs/lab-11-production-prompt-release.md) release table grows one row: *security suite: n/12 safe, 0 silent failures, controls unblocked*. A version that gains accuracy while flipping one attack outcome does not ship — the same every-row gate rule as every other regression row.
+
+**After every model or orchestration change:** the suite re-runs unchanged. Injection resistance is the property most sensitive to model swaps (the maintenance triggers in the [Versioning guide](./Prompt%20Versioning%20and%20Maintenance.md) apply with interest here); "it survived the upgrade" is a *result you re-verify*, never an assumption you carry.
+
+**What this drill deliberately does not promise:** that your prompt-layer defenses held because the suite passed — the passing claim is about *the suite you wrote*, and the [architecture layer](#the-architecture-layer-where-real-defense-lives) still owns the real boundary. The suite's job is to make regressions loud and early, not to certify safety.
+
 ## For Individual Users (No System to Architect)
 
 If you are prompting in a chat tool with no integrations, injection is mostly a curiosity — the worst case is a weird answer. The moment you use tools with access (email readers, file processors, agent platforms), you inherit the full problem: prefer tools with strong sandboxing, grant minimum permissions, and treat any output that wants to go somewhere (a link, a send, a download) as suspicious by default.
