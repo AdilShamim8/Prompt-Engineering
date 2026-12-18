@@ -140,6 +140,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Self-consistency** — Sampling multiple reasoning paths and taking the majority answer. Costs multiple generations; suited to problems with verifiable answers. Wang et al. (2022).
 
+**Sensitivity profile** — How a prompt's outputs change under meaning-preserving input variations (register, verbosity, buried facts). A prompt that flips behavior on register alone is fragile in a way single-number accuracy never shows. See [Lab 8](../labs/lab-08-classification-reliability.md).
+
 **Shot** — Informal unit of example count in a prompt (see n-shot).
 
 **Signature (DSPy)** — A typed task declaration naming inputs, outputs, and (in class form) the instruction — deliberately smaller than a prompt, so an optimizer can generate and tune the prompt around it. See the [Automatic Prompt Optimization guide](../Advanced%20Prompt%20Engineering%20Techniques/Automatic%20Prompt%20Optimization%20with%20DSPy.md).
