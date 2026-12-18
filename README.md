@@ -25,7 +25,45 @@ The full curriculum — with prerequisites, module sequences, and mastery criter
 | 5 | Guided practice with measurable artifacts | [Labs](./labs/) |
 | 6 | Interview readiness — as candidate or interviewer | [Interview Prep](./interview-prep/) |
 
-New here? Start at Stage 1. Building AI features? Jump to Stage 3 in the recommended tier order. What exists and what's next is tracked in [ROADMAP.md](./ROADMAP.md).
+### Three pathways through the same material
+
+Different readers need different routes. Pick yours:
+
+**PATH 1 — Beginner** (new to prompting)
+
+```text
+LLM fundamentals (Beginners §2)
+  → Prompt anatomy (Beginners §2.2, §4)
+  → Core patterns (Beginners §3; Reasoning Patterns guide)
+  → Basic practice (Lab 1 → Lab 2 → one domain collection)
+```
+Start at [Stage 1](./AI%20Prompt%20for%20Beginners/). Do the §9 exercises as you go; finish with [Lab 1](./labs/lab-01-prompt-anatomy-and-baselines.md) to make the fundamentals measurable. Eight to fifteen hours, end to end.
+
+**PATH 2 — AI Engineer** (building AI features)
+
+```text
+Advanced patterns (Structured Outputs → Chaining → Reasoning Patterns)
+  → Evaluation (Evaluation guide + Lab 3 + Lab 10)
+  → Optimization (Automatic Prompt Optimization guide + Lab 9)
+  → Security (Injection Defense + Lab 4 + the security regression exercise)
+  → Production workflows (Versioning guide + Labs 7, 8, 11, 12; capstone C3)
+```
+Work the tiers in [CURRICULUM §3](./CURRICULUM.md) order; the measurement spine (evaluate before optimize, optimize before ship) is what makes this path an engineering discipline rather than prompt tinkering. Twenty-five to forty hours with the labs.
+
+**PATH 3 — Interview preparation** (interview in 1–4 weeks)
+
+```text
+Foundations review (Quick Revision Cheatsheet + Definitions QA)
+  → Technical questions (the QA banks: fundamentals, patterns, evaluation, optimization, trade-offs)
+  → Debugging scenarios (Scenario Debugging + Security Scenarios)
+  → Mock interviews (Mock Interview Scripts, timed)
+  → Cumulative Mastery Assessment (scored /100)
+```
+Enter through the [interview-prep README](./interview-prep/); the [study plan](./interview-prep/study-plan.md) compresses it to your timeline. The banks cite the lesson each answer comes from — follow the links for anything you cannot answer cold.
+
+### Curated books
+
+Four professional books anchor the advanced material — what to read, why it matters, and where each chapter is practiced here: [the book library and reading guides](./references/books.md). The repository is a companion to the books, never a substitute for them.
 
 ## Repository Structure
 
@@ -96,10 +134,11 @@ Supporting material sits alongside the content sections: [CURRICULUM.md](./CURRI
 ### [Advanced Prompt Engineering Techniques](./Advanced%20Prompt%20Engineering%20Techniques)
 - Structured outputs and schema-constrained responses
 - Prompt chaining and multi-stage workflows
-- Few-shot mastery, meta-prompting, and prompt optimization
+- Few-shot mastery, meta-prompting, and automatic prompt optimization (DSPy)
+- Reasoning patterns with verification: step-back, self-consistency, program-assisted
 - Multimodal, long-context, and RAG prompting
 - Tool use, function calling, and agent-oriented patterns
-- Prompt evaluation, testing, and versioning discipline
+- Prompt evaluation, testing, and versioning discipline — including the intervention decision guide
 - Prompt injection defense and hallucination reduction
 
 ### [Interview Prep](./interview-prep)
