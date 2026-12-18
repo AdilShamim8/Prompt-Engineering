@@ -28,6 +28,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Context** — The total information available to the model in a request: instructions, examples, supplied documents, conversation history, and attached media. Distinguished from *prompt*, which this repository uses for the authored instruction layer. System-level context management is covered by the companion [Context-Engineering](https://github.com/AdilShamim8/Context-Engineering) repository.
 
+**Context efficiency** — Tokens of materially relevant material per total tokens sent. The ratio that decides whether a fat prompt is paying its way; the number behind the [decision guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Selection%20Decision%20Guide.md)'s budget arithmetic.
+
 **Context window** — The maximum number of tokens a model can process in one request (input plus, in many APIs, reserved output). Provider-specific and growing over time; verify against current documentation.
 
 **Delimiter** — A marker sequence that separates prompt components from each other and from untrusted data: triple backticks, XML tags, horizontal rules. Delimiting the data section is both a formatting reliability tool and a first-line injection defense. See the [Prompt Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md).
