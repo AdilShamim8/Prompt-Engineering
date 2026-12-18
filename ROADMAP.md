@@ -2,23 +2,24 @@
 
 This file tracks what exists, what is planned, and what comes next. The curriculum itself is specified in [`CURRICULUM.md`](CURRICULUM.md); this page records execution status and maintenance decisions.
 
-## Current status (updated 2026-12-02)
+## Current status (updated 2026-12-18, book-integration pass)
 
 | Area | Contents | Status |
 |---|---|---|
 | Stage 0 — Orientation | README, CURRICULUM.md, this file | Complete |
 | Stage 1 — Foundations | Beginners guide §1–6 (concepts, techniques, worked examples, pitfalls) | Complete |
 | Stage 2 — Responsible use | Beginners guide §7–10 (ethics, tools, exercises, reference) | Complete |
-| Stage 3 — Core techniques | 13 advanced guides, tiers A–E (CURRICULUM §3.1–3.13) | Complete |
+| Stage 3 — Core techniques | 16 advanced guides, tiers A–E (CURRICULUM §3.1–3.16; the book-integration pass added Automatic Prompt Optimization, Reasoning Patterns, and the Prompt Selection Decision Guide) | Complete |
 | Stage 3 — Guide standards | Objectives/prerequisites headers and practice sections per guide | Complete |
 | Stage 4 — Domain collections | 7 collections: Business, Data Science, Researchers, Students, Teachers, HR, Marketing | Complete |
-| Stage 5 — Labs | 6 labs + 2 capstones (baselines, few-shot, evaluation, red-teaming, chains, position effects; extraction + creative capstones) | Complete — more welcome |
-| Stage 6 — Interview prep | 20-file annex: question banks, design cases, mocks, interviewer kit (CURRICULUM §6) | Complete — extend as the field moves |
+| Stage 5 — Labs | 12 labs + 3 capstones (CURRICULUM §5.1–5.15; the book-integration pass added Labs 7–12 — assembly, reliability, DSPy, dataset design, release, coding-agent — and capstone C3) | Complete — more welcome |
+| Stage 6 — Interview prep | 22-file annex: question banks (incl. optimization), design cases, mocks, interviewer kit, mastery assessment /100 (CURRICULUM §6) | Complete — extend as the field moves |
 | Templates | Universal and advanced reusable prompt templates | Complete — more welcome |
-| Glossary | Repository-wide terminology (68 terms) | Complete — extend as terms appear |
-| References | Curated sources with review dates | Complete — review every 6 months |
+| Glossary | Repository-wide terminology (79 terms) | Complete — extend as terms appear |
+| References | Curated sources with review dates; curated book library with reading guides ([books.md](references/books.md)) | Complete — review every 6 months |
 | Validation | `scripts/validate.py` (links, H1, index, coverage, anchors) | Complete |
 | CI | GitHub Actions workflow running `scripts/validate.py` on every push and PR | Complete |
+| Book integration | Four-book audit, reading guides, DSPy/optimization curriculum, production lifecycle (see [the 2026-12-18 audit](docs/audit/2026-12-18-book-integration-audit.md)) | Complete |
 
 ## Deliberate scope decisions
 
@@ -33,8 +34,9 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 
 Ordered by learning value; each is a self-contained contribution (see [`CONTRIBUTING.md`](CONTRIBUTING.md)):
 
-1. **PDF refresh** — regenerate collection PDFs from current Markdown for readers who want offline copies. Both capstones now exist (extraction and creative tracks); the long-context position-effects lab (§3.4) is covered by Lab 6.
-2. **Interview-prep community feedback** — the question banks are model-written and dated; real interviewer feedback is the natural next review cycle. CI integration is complete (see the status table).
+1. **PDF refresh** — regenerate collection PDFs from current Markdown for readers who want offline copies.
+2. **Interview-prep community feedback** — the question banks are model-written and dated; real interviewer feedback is the natural next review cycle. The optimization and mastery content has never faced a live interviewer.
+3. **Live-model validation of the optimization experiment** — Lab 9's experiment ships in fixture mode (deterministic, offline); a live-API replication with recorded model versions is the natural first reader contribution. The DSPy version pin (3.5.0) will drift; re-verify [dspy.ai](https://dspy.ai/) before running.
 
 ## Maintenance policy
 
