@@ -131,3 +131,25 @@ Report as: criterion | score | justification, then TOTAL / [max].
 ```
 
 **Regression use:** score the same fixed test set before and after any prompt change; a change that fixes one case but breaks two others is a regression, not an improvement.
+
+## Prompt Specification (Release Record)
+
+The full production contract from the [Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md) — copy into the prompt's file and fill every line before it drives anything real:
+
+```text
+Prompt ID:        unique, stable (e.g., support-triage-classify)
+Version:          semver (major = contract change; minor = quality; patch = typo)
+Owner:            named person, paged when it misbehaves
+Task:             one sentence, the job it does
+
+Required inputs:  fields, types, source (mark what is untrusted)
+Output contract:  schema/format, validation rules, missing-info behavior
+Model config:     provider/model, version, temperature, + date last verified
+
+Evaluation:       dataset + version, metric, acceptance criteria
+Known limits:    what it cannot do, failure modes, boundaries
+Change history:   version, date, what changed, why, evidence link
+Rollback:         prior version + trigger conditions + who decides
+```
+
+The two lines teams skip and regret are **known limits** (honesty in writing) and **rollback** (the pre-declared tripwire). See [Lab 11](../labs/lab-11-production-prompt-release.md) for the release drill this record feeds.
