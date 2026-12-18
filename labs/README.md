@@ -19,8 +19,15 @@ Guided practice that turns the curriculum's reading into demonstrated skill. Eac
 | 4 | [Injection Red-Teaming Your Own Prompts](./lab-04-injection-red-teaming.md) | Attack taxonomy; layered defense design; attack logs | [§3.11](../CURRICULUM.md#tier-d--trust-and-reliability) | 60–90 min |
 | 5 | [Chain Design and Verification](./lab-05-chain-design-and-verification.md) | Stage schemas; verification gates; error propagation | [§3.3](../CURRICULUM.md#tier-b--scale-to-complex-tasks), Lab 2 | 90–120 min |
 | 6 | [Long-Context Position Effects](./lab-06-long-context-position-effects.md) | Measuring lost-in-the-middle; placement redesign | [§3.4](../CURRICULUM.md#tier-b--scale-to-complex-tasks), Lab 3 | 45–60 min |
+| 7 | [Prompt Assembly](./lab-07-prompt-assembly.md) | Component placement A/B; context budget arithmetic | [§3.4](../CURRICULUM.md#tier-b--scale-to-complex-tasks), Lab 6 | 45–60 min |
+| 8 | [Classification Reliability](./lab-08-classification-reliability.md) | Class boundaries, sensitivity probes, abstention design | [§3.1](../CURRICULUM.md#tier-a--make-outputs-usable), Lab 3 | 60–90 min |
+| 9 | [DSPy Optimization](./lab-09-dspy-optimization.md) | Manual baseline vs. optimized program; sealed test set | [§3.14](../CURRICULUM.md#tier-e--operate-and-maintain), Labs 3, 10 | 2–3 hours |
+| 10 | [Evaluation Dataset Design](./lab-10-evaluation-dataset-design.md) | Splits, leakage audit, drift story, dataset card | [§3.10](../CURRICULUM.md#tier-d--trust-and-reliability), Lab 3 | 90–120 min |
+| 11 | [Production Prompt Release](./lab-11-production-prompt-release.md) | Regression gates, rollback decision, monitoring lines | [§3.13](../CURRICULUM.md#tier-e--operate-and-maintain), Labs 3, 10 | 60–90 min |
+| 12 | [Coding-Agent Instruction Optimization](./lab-12-coding-agent-instruction-optimization.md) | Frozen task sets, first-run pass rates, instruction diffs | [§3.14](../CURRICULUM.md#tier-e--operate-and-maintain), Lab 3 | 90–120 min |
 | C1 | [Capstone: Domain Extraction Chain](./capstone-01-domain-extraction-chain.md) | Multi-week project: build, evaluate, and document a real chain | Labs 1–5 | 2–3 weeks |
 | C2 | [Capstone: Brand-Voice Content Pipeline](./capstone-02-brand-voice-content-pipeline.md) | Multi-week project: voice spec, generation chain, rubric, claims check | Labs 1–5 | 2–3 weeks |
+| C3 | [Capstone: Evaluation-Driven Support System](./capstone-03-evaluation-driven-support-system.md) | Multi-week project: triage pipeline, safety suite, optimization, release decision | Labs 3, 8–11 | 2–3 weeks |
 
 ## Lab format
 
@@ -35,6 +42,6 @@ Every lab follows the same structure:
 
 ## Suggested sequencing
 
-Labs 1 → 2 → 3 follow the curriculum's tiers A and D, and each builds on the previous lab's artifact: Lab 2's extractor becomes Lab 3's test subject. Lab 4 (security) and Lab 5 (chains) stand on their own after Lab 3. The two capstones combine the labs into multi-week projects — C1 for the extraction track, C2 for the creative track; pick the one that matches your work. If you skip ahead, each lab provides starter material so it stands alone.
+Labs 1 → 2 → 3 follow the curriculum's tiers A and D, and each builds on the previous lab's artifact: Lab 2's extractor becomes Lab 3's test subject. Lab 4 (security) and Lab 5 (chains) stand on their own after Lab 3. The measurement track continues with Lab 8 (reliability) and Lab 10 (dataset design), then the optimization track — Lab 9 (DSPy) and Lab 12 (coding-agent instructions) — and the production track, Lab 11 (release decisions). The three capstones combine the labs into multi-week projects — C1 for the extraction track, C2 for the creative track, C3 for the evaluation-driven production track; pick the one that matches your work. If you skip ahead, each lab provides starter material so it stands alone.
 
-Labs 1–6 and the two capstones cover the planned lab scope. New labs are welcome — see [ROADMAP.md](../ROADMAP.md) for current gaps, and follow the format above and the standards in [CONTRIBUTING.md](../CONTRIBUTING.md).
+Labs 1–12 and the three capstones cover the planned lab scope. Lab 9 and Lab 12 use an optional, isolated Python environment (documented in-lab); the repository's dependency-free core is unchanged. New labs are welcome — see [ROADMAP.md](../ROADMAP.md) for current gaps, and follow the format above and the standards in [CONTRIBUTING.md](../CONTRIBUTING.md).
