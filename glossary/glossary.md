@@ -14,6 +14,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Blast radius** — The total damage available if an attack on the model layer succeeds: what the model can read, reach, or trigger. The design question in every agent and tool-use scenario is not "can it be attacked?" (yes) but "what is the worst the attack achieves?" — and shrinking that answer is the defense. See the [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md).
 
+**Bootstrapping (optimization)** — The optimizer technique of running a program on its training data and keeping the traces that pass the metric as in-context demonstrations. The mechanism behind DSPy's BootstrapFewShot family. See the [Automatic Prompt Optimization guide](../Advanced%20Prompt%20Engineering%20Techniques/Automatic%20Prompt%20Optimization%20with%20DSPy.md).
+
 **Chain-of-thought (CoT) prompting** — Instructing a model to produce intermediate reasoning steps before its final answer, typically improving performance on multi-step problems. Established by Wei et al. (2022); the zero-shot variant ("let's think step by step") by Kojima et al. (2022). See [references](../references/references.md).
 
 **Chain spec** — The written design of a prompt chain: stage table, each stage's output schema, and the verification gates between stages. The artifact Lab 5 produces; the planning document a reviewer reads before touching the code.
