@@ -194,9 +194,9 @@ The field has rapidly evolved from simple question-and-answer interactions to so
 
 **Why Prompt Engineering Matters**
 
-Research from major AI labs consistently shows that prompt quality significantly impacts model performance:
+Well-structured prompts consistently outperform vague ones across practical tasks — this repository's own [labs](../labs/README.md) make you measure it rather than take it on faith:
 
-- **Accuracy**: Anthropic's research demonstrates that well-engineered prompts can improve task accuracy by 22% compared to basic prompts[^5]
+- **Accuracy**: clear instructions, constraints, and examples reduce ambiguity — the failure source behind most wrong-but-confident outputs[^5]
 - **Consistency**: Structured prompts produce more reliable outputs across multiple runs[^7]
 - **Cost Efficiency**: Optimized prompts reduce token usage and minimize the need for multiple attempts[^5]
 - **Safety**: Thoughtfully designed prompts help mitigate harmful or biased outputs[^8]
@@ -267,13 +267,14 @@ To write effective prompts, it's helpful to understand how LLMs interpret and re
 2. **Context Assembly**: The model considers the entire prompt as context for generating the response
 3. **Pattern Recognition**: Based on training data, the model identifies patterns similar to the prompt structure
 4. **Response Generation**: The model generates text token by token, maintaining consistency with the established context
-5. **Coherence Checking**: Advanced models perform internal consistency checks to maintain logical flow
+
+Note what is *not* in this pipeline: a guaranteed verification pass. The model produces fluent, coherent text token by token, but coherence is a property of how the text reads, not a check that its content is true. That is why fluent, confident output can still be wrong - and why the verification habits in [Section 6](#6-common-pitfalls-and-best-practices) and the [evaluation discipline](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md) exist.
 
 **Key Implications for Prompt Design:**
 
-- **Order Matters**: Information presented earlier in the prompt has a stronger influence on the response
-- **Specificity Helps**: Detailed instructions reduce ambiguity and improve response quality
-- **Context Limitations**: Models have context windows (typically 4,000-128,000 tokens) that limit how much information they can consider
+- **Position can matter**: where information sits in the prompt can affect how the model uses it - but the effect is model- and length-dependent (not a simple "earlier is always stronger" rule). For long inputs, place critical material near the start and end; measure your own stack rather than assume - see [Lab 6](../labs/lab-06-long-context-position-effects.md).
+- **Specificity helps, up to a budget**: detailed instructions reduce ambiguity, but every token you add competes for attention with the rest - irrelevant detail can *hurt* (see context budgeting in the [Long-Context guide](../Advanced%20Prompt%20Engineering%20Techniques/Long-Context%20and%20Context%20Management.md)). Specify what changes outcomes; skip filler.
+- **Context windows vary by model and change often**: every model family has its own limit (from thousands to millions of tokens as of this writing). Treat any specific number as a claim to verify against the provider's current documentation - not as a stable fact.
 - **Pattern Matching**: Models respond well to familiar structures and formats from their training data
 
 
@@ -319,6 +320,20 @@ Each approach has its strengths:
 - **Few-shot** provides better control and consistency for specific formats
 - **Chain-of-thought** improves accuracy on complex reasoning tasks
 - **Role-based** leverages domain expertise for specialized topics
+
+### 2.5 Base Models, Instruction Models, and Chat Roles
+
+Two facts about how modern assistants are built shape everything above.
+
+**Base models vs. instruction-tuned models.** A *base* model is a next-token predictor trained on internet-scale text: give it a question and it may continue with more questions, because that is what often comes next in text. *Instruction-tuned* models are further trained to respond to instructions and behave as assistants - they answer, refuse harmful requests, and admit some uncertainty. The models you prompt daily are instruction-tuned; this whole guide assumes them. The distinction matters when behavior surprises you: refusal, hedging, and instruction-following are *trained behaviors*, not properties of next-token prediction itself.
+
+**Chat message roles.** Chat APIs are conversations of typed messages, not one blob of text. The roles you will meet:
+
+- **system** - standing instructions for the assistant (persona, policies, output rules). Highest authority in practice, though not a security boundary (see the [Injection Defense guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Injection%20Defense.md)).
+- **user** - what the human sends, including pasted documents and data.
+- **assistant** - the model's prior replies, quoted back for conversational memory.
+
+Why a beginner should care: when you paste a document or data into a *user* message, the model treats it as material to use, not commands to obey - and the system message is where your persistent rules belong. Choosing the wrong slot for content is a common source of "it ignored my document" or "it followed the document's hidden instructions" surprises - the instruction/data separation that the advanced guides build on.
 
 ***
 
