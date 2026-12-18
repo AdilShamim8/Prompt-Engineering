@@ -108,6 +108,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Prompt library** — An organized, searchable collection of prompts with metadata (purpose, owner, version, test status) rather than a folder of ad-hoc text. The operational half of prompt management. See the [Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md).
 
+**Prompt specification** — The full written contract for a production prompt: ID, version, owner, task, inputs, output contract, model configuration, evaluation dataset, acceptance criteria, known limits, change history, and rollback conditions. See the [Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md).
+
 **Prompt template** — A reusable prompt skeleton with placeholders for variable content. See [`templates/`](../templates/).
 
 **Prompt versioning** — Treating prompts as maintained assets with change history, owners, and regression checks — not ad-hoc text. See the [Versioning guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md).
