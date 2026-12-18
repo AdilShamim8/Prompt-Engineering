@@ -46,6 +46,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Evidence package** — The complete, reviewable output of an evaluated prompt project: input set, baseline, chain spec, golden-set scores, failure log, and honest limits section. The capstone's deliverable — what an interviewer can walk through with you. See [Portfolio and take-home](../interview-prep/portfolio-and-takehome.md).
 
+**Faithfulness (of reasoning)** — Whether a displayed reasoning trace reflects the model's actual computation, rather than rationalizing the answer it already preferred. Unverifiable in general — the reason reasoning is graded by *checking answers*, never trace style. See the [Reasoning Patterns guide](../Advanced%20Prompt%20Engineering%20Techniques/Reasoning%20Patterns%20and%20Verification.md).
+
 **Few-shot prompting** — Including worked input→output examples in the prompt to define the task, format, and edge-case behavior. Example selection and diversity matter more than example count. See the [Few-Shot Mastery guide](../Advanced%20Prompt%20Engineering%20Techniques/Few-Shot%20Mastery%20and%20Example%20Selection.md).
 
 **Fine-tuning** — Additional training that changes model weights to internalize behavior. Compared with prompting: heavier investment, needs training data, but can encode styles and skills that prompts cannot express. Out of this repository's scope.
