@@ -124,6 +124,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Retrieval** — Selecting external material to supply in a prompt. The retrieval *system* is context engineering; the retrieved *content's presentation* is prompt engineering.
 
+**Rollback** — Reverting to a prior prompt version when a pre-declared observable condition fires (a metric threshold, a canary failure). Declared at release time, not improvised during an incident. See [Lab 11](../labs/lab-11-production-prompt-release.md).
+
 **Rubric** — A scored list of criteria used to evaluate outputs consistently (accuracy, completeness, format compliance, tone...). Makes model-assisted or human judgment comparable across runs.
 
 **Self-consistency** — Sampling multiple reasoning paths and taking the majority answer. Costs multiple generations; suited to problems with verifiable answers. Wang et al. (2022).
