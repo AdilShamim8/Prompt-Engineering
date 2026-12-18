@@ -4,6 +4,10 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **A/B testing** — Comparing two prompt variants on the same inputs under identical conditions and adopting the winner by a metric decided in advance, not by preference. Distinguished from ad-hoc iteration by controlled comparison and a fixed decision rule. See the [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md) and the Beginners guide §8.
 
+**Abstention** — An output contract option in which the model declines to answer when its evidence is insufficient, instead of guessing. Distinguished from a refusal (policy) and an error (malfunction): abstention is a designed behavior with a defined trigger. See the [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md).
+
+**Abstention** — An output contract option in which the model declines to answer when its evidence is insufficient, instead of guessing. Distinguished from a refusal (policy) and an error (malfunction): abstention is a designed behavior with a defined trigger. See the [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md).
+
 **Agent** — A configuration in which a model operates in a loop: it plans, selects actions (often tool calls), observes results, and continues until a stopping condition. Distinguished from a single prompt-response exchange by autonomy over multiple steps. See the [Agent-Oriented Prompting guide](../Advanced%20Prompt%20Engineering%20Techniques/Agent-Oriented%20Prompting.md).
 
 **Attack log** — The recorded outcome of every red-team attempt against your own prompt or system: payload, type (direct/indirect), outcome, and which layer caught or missed it. The artifact Lab 4 produces; the security half of a regression set.
