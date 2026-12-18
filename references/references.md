@@ -57,6 +57,9 @@ Peer-reviewed or widely-cited preprint research behind the core techniques. Link
 | Repository | Scope |
 |---|---|
 | [Context-Engineering](https://github.com/AdilShamim8/Context-Engineering) | Everything the model sees at inference time: retrieval, memory, state, budgeting, security architecture, evaluation |
+| [AI-Engineering](https://github.com/AdilShamim8/AI-Engineering) | The systems view: evaluation methodology, adaptation levers, production AI architecture |
+| [System-Design-For-AI](https://github.com/AdilShamim8/System-Design-For-AI) | AI system design: architecture cases and interview-scale design thinking |
+| [Harness-Engineering](https://github.com/AdilShamim8/Harness-Engineering) | Coding-agent harnesses and agentic infrastructure |
 | This repository | The instruction layer: prompts, patterns, techniques, domain applications |
 
 ## Citation policy for contributors
