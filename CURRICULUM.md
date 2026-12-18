@@ -105,6 +105,9 @@ All modules are guides in [Advanced Prompt Engineering Techniques](./Advanced%20
 |---|---|---|---|
 | 3.12 | [Meta-Prompting and Prompt Optimization](./Advanced%20Prompt%20Engineering%20Techniques/Meta-Prompting%20and%20Prompt%20Optimization.md) | Using AI to design, critique, and improve prompts | Stage 2 |
 | 3.13 | [Prompt Versioning and Maintenance](./Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md) | Prompts as versioned production assets | 3.10 |
+| 3.14 | [Automatic Prompt Optimization with DSPy](./Advanced%20Prompt%20Engineering%20Techniques/Automatic%20Prompt%20Optimization%20with%20DSPy.md) | Measured, programmatic prompt optimization | 3.10, 3.12 |
+| 3.15 | [Reasoning Patterns and Verification](./Advanced%20Prompt%20Engineering%20Techniques/Reasoning%20Patterns%20and%20Verification.md) | Step-back, least-to-most, self-consistency, PAL — with verification | Stage 1, 3.2 |
+| 3.16 | [Prompt Selection Decision Guide](./Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Selection%20Decision%20Guide.md) | Choosing interventions: prompt → examples → RAG → tools → optimization → fine-tuning | 3.10, 3.14 |
 
 **Outcomes:** you can select the right technique for a task (and articulate why), produce schema-valid outputs a program can consume, decompose a complex task into a chain, ground answers in supplied sources, and explain both the value and the limits of each technique — including which problems belong to architecture, not prompting.
 
@@ -140,6 +143,13 @@ Hands-on labs in [`labs/`](labs/) turn the curriculum into demonstrated skill. E
 | 5.6 | [Capstone: Domain Extraction Chain](./labs/capstone-01-domain-extraction-chain.md) | Two-to-three-week project combining Labs 1–5 | 5.1–5.5 |
 | 5.7 | [Long-Context Position Effects](./labs/lab-06-long-context-position-effects.md) | Measuring lost-in-the-middle; placement redesign | 3.4, 5.3 |
 | 5.8 | [Capstone: Brand-Voice Content Pipeline](./labs/capstone-02-brand-voice-content-pipeline.md) | Two-to-three-week creative-track project combining Labs 1–5 | 5.1–5.5 |
+| 5.9 | [Prompt Assembly](./labs/lab-07-prompt-assembly.md) | Component placement A/B; context budgeting | 3.4, 5.7 |
+| 5.10 | [Classification Reliability](./labs/lab-08-classification-reliability.md) | Class boundaries; sensitivity; abstention design | 3.1, 5.3 |
+| 5.11 | [Evaluation Dataset Design](./labs/lab-10-evaluation-dataset-design.md) | Splits, leakage, drift, dataset cards | 3.10, 5.3 |
+| 5.12 | [DSPy Optimization](./labs/lab-09-dspy-optimization.md) | Manual baseline vs. optimized program; sealed test | 3.14, 5.11 |
+| 5.13 | [Production Prompt Release](./labs/lab-11-production-prompt-release.md) | Regression gates; rollback decisions; monitoring | 3.13, 5.11 |
+| 5.14 | [Coding-Agent Instruction Optimization](./labs/lab-12-coding-agent-instruction-optimization.md) | Frozen task sets; first-run pass rates; instruction diffs | 3.14, 5.3 |
+| 5.15 | [Capstone: Evaluation-Driven Support System](./labs/capstone-03-evaluation-driven-support-system.md) | Two-to-three-week production-track project: pipeline, safety suite, optimization, release | 5.3, 5.10–5.13 |
 
 **Outcomes:** you have artifacts (baseline comparisons, a working few-shot extractor, a scored test set, an attack log, a gated chain spec, and — via either capstone — a documented end-to-end project, extraction or creative track) that demonstrate the skills, not just familiarity with the reading.
 
@@ -157,6 +167,7 @@ An optional annex, not a sequential stage: it converts the rest of the curriculu
 | [System Design Cases](./interview-prep/system-design-cases.md) | Five design cases with follow-ups and a rubric | Stage 3 |
 | [Security Scenarios Q&A](./interview-prep/security-scenarios-qa.md) | Threat models, defense layers, incident response | 3.11 |
 | [Evaluation Q&A](./interview-prep/evaluation-qa.md) | Golden sets, rubrics, metrics, judges, regressions | 3.10 |
+| [Optimization Q&A](./interview-prep/optimization-qa.md) | DSPy optimizers, dataset splits, lifecycle, coding-agent instructions | 3.14, 3.13 |
 | [Trade-offs Q&A](./interview-prep/trade-offs-qa.md) | Decision procedures for the classic trade-offs | Stage 3 |
 | [Paper Literacy Q&A](./interview-prep/paper-literacy-qa.md) | What each foundational paper established | Stage 3 |
 | [Provider Cheatsheet](./interview-prep/provider-cheatsheet.md) | Concept-level provider differences (dated) | Stage 3 |
@@ -168,6 +179,7 @@ An optional annex, not a sequential stage: it converts the rest of the curriculu
 | [Study Plan](./interview-prep/study-plan.md) | Four-week and one-week preparation schedules with self-diagnosis | Annex |
 | [Glossary Quiz](./interview-prep/glossary-quiz.md) | Self-test on the repository's ground-truth terminology | Annex |
 | [Rapid-Fire Drills](./interview-prep/rapid-fire-drills.md) | 30-second answer drills: definitions, scenarios, traps | Annex |
+| [Mastery Assessment](./interview-prep/mastery-assessment.md) | Cumulative scored instrument (/100) with diagnostic routing | The banks above |
 | [Portfolio and Take-Home](./interview-prep/portfolio-and-takehome.md) | Take-home method, lab artifacts as portfolio | Stage 5 |
 
 **Outcomes:** you can deliver the definitional answers in under 30 seconds each, work a scenario with diagnosis-first structure under time pressure, and — on the interviewer's side — run a bias-resistant selection process with a fixed rubric.
