@@ -134,6 +134,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Signature (DSPy)** — A typed task declaration naming inputs, outputs, and (in class form) the instruction — deliberately smaller than a prompt, so an optimizer can generate and tune the prompt around it. See the [Automatic Prompt Optimization guide](../Advanced%20Prompt%20Engineering%20Techniques/Automatic%20Prompt%20Optimization%20with%20DSPy.md).
 
+**Step-back prompting** — Asking the general rule or principle before the specific case, so the specific answer inherits the right framing. Verification must check the *stated rule*, not just the conclusion. See the [Reasoning Patterns guide](../Advanced%20Prompt%20Engineering%20Techniques/Reasoning%20Patterns%20and%20Verification.md).
+
 **Stop sequence** — A string at which decoding halts. Used to trim format artifacts and to end a stage's output cleanly inside a prompt chain.
 
 **Structured output** — Output designed for machine consumption (JSON, XML, fixed tables), defined by a schema and validated after generation. Format validity is not truth validity: a parseable response can still be wrong. See the [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md).
