@@ -66,6 +66,10 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **JSON mode / structured output feature** — Provider API features that constrain decoding so output is valid JSON or conforms to a supplied schema. More reliable than prompt-only format instructions; availability and semantics vary by provider — verify against current docs. See the [Structured Outputs guide](../Advanced%20Prompt%20Engineering%20Techniques/Structured%20Outputs%20and%20Schema%20Prompting.md).
 
+**Instruction tuning** — Post-training that teaches a model to respond to instructions and behave as an assistant, rather than only continuing text. The property that makes prompting work at all; base models without it continue rather than answer.
+
+**Leakage (data)** — Any path by which test-set information influences prompt selection or optimization — duplicates across splits, boundary twins split apart, or re-optimizing after seeing test results. The reason splits are sealed at design time. See [Lab 10](../labs/lab-10-evaluation-dataset-design.md).
+
 **Least-to-most prompting** — Decomposing a problem into subproblems solved in order, each building on the previous answers. Suited to tasks with a natural escalation of difficulty.
 
 **LLM-as-judge** — Using a model to score outputs against a rubric, scaling evaluation far beyond human speed. Known biases (position, verbosity, self-preference) mean it must be calibrated against human-labeled examples and spot-checked. See the [Prompt Evaluation guide](../Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md).
