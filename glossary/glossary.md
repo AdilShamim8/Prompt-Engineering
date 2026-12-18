@@ -52,6 +52,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Fine-tuning** — Additional training that changes model weights to internalize behavior. Compared with prompting: heavier investment, needs training data, but can encode styles and skills that prompts cannot express. Out of this repository's scope.
 
+**First-run pass rate** — The fraction of tasks an agent completes correctly on its first attempt, scored before retries. The metric for instruction quality — an instruction needing five loops is bad in a way average success hides. See [Lab 12](../labs/lab-12-coding-agent-instruction-optimization.md).
+
 **Format specification** — The part of a prompt that defines output structure (sections, tables, JSON schema). Format constraints are among the most reliably obeyed instructions.
 
 **Function calling** — Provider API feature in which the model emits a structured call (name + arguments) for application code to execute. The prompt-level counterpart is tool use; the term is sometimes used interchangeably. See the [Tool Use guide](../Advanced%20Prompt%20Engineering%20Techniques/Tool%20Use%20and%20Function%20Calling.md).
