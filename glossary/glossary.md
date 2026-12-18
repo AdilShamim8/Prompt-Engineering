@@ -154,6 +154,8 @@ Terminology is used consistently with this glossary throughout the repository. W
 
 **Untrusted input** — Any text that enters the model from outside the system's control: user messages, retrieved documents, web content, uploaded files. Treated as a potential injection vector in every security-relevant design.
 
+**Validation split** — The dataset portion used to select among prompt or optimizer candidates. Distinct from the training split (fuels the search) and the test split (sealed, opened once). See [Lab 10](../labs/lab-10-evaluation-dataset-design.md).
+
 **Verification gate** — A check between chain stages (schema validation, rule routing, human review) that a stage's output must pass before feeding the next. Gates make chain failure loud, classified, and bounded — see [Lab 5](../labs/lab-05-chain-design-and-verification.md).
 
 **Verification layer** — The checks (human review, programmatic validation, source cross-checking) that stand between model output and consequence. Non-negotiable for consequential outputs; prompts improve the odds, verification catches the rest.
