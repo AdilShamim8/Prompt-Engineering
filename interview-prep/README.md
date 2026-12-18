@@ -34,6 +34,7 @@ The contents table below lists every file in this directory; each lands complete
 | [System Design Cases](system-design-cases.md) | Designing prompt architectures end to end, with follow-ups and a rubric |
 | [Security Scenarios Q&A](security-scenarios-qa.md) | Threat models, injection defense, blast radius, incident response |
 | [Evaluation Q&A](evaluation-qa.md) | Test sets, rubrics, metrics, LLM-as-judge, regression discipline |
+| [Optimization Q&A](optimization-qa.md) | DSPy optimizers, dataset splits and leakage, lifecycle, coding-agent instructions |
 | [Trade-offs Q&A](trade-offs-qa.md) | Prompt vs. fine-tune, chain vs. single prompt, cost vs. quality decisions |
 | [Paper Literacy Q&A](paper-literacy-qa.md) | What each foundational paper established, in interview-ready sentences |
 | [Provider Cheatsheet](provider-cheatsheet.md) | Concept-level provider differences with verification pointers (dated) |
@@ -45,6 +46,7 @@ The contents table below lists every file in this directory; each lands complete
 | [Portfolio and Take-Home](portfolio-and-takehome.md) | Take-home method, portfolio artifacts, and talking points |
 | [Rapid-Fire Drills](rapid-fire-drills.md) | 30-second answer drills: definitions, scenarios, traps |
 | [Glossary Quiz](glossary-quiz.md) | Self-test on the repository's ground-truth terminology |
+| [Mastery Assessment](mastery-assessment.md) | Cumulative scored instrument (/100) with diagnostic routing — the annex's exit exam |
 | [Study Plan](study-plan.md) | Four-week and one-week preparation schedules with self-diagnosis |
 
 ## What these interviews actually test
