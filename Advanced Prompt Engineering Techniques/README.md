@@ -18,6 +18,9 @@ If you are new to prompt engineering, start with the Beginners guide — these d
 | [Prompt Chaining](./Prompt%20Chaining%20and%20Multi-Stage%20Workflows.md) | Decomposing complex tasks into reliable multi-step pipelines |
 | [Few-Shot Mastery](./Few-Shot%20Mastery%20and%20Example%20Selection.md) | Choosing, formatting, and stress-testing examples |
 | [Meta-Prompting](./Meta-Prompting%20and%20Prompt%20Optimization.md) | Using AI to design, critique, and improve prompts |
+| [Automatic Prompt Optimization](./Automatic%20Prompt%20Optimization%20with%20DSPy.md) | Measured, programmatic prompt optimization with DSPy |
+| [Reasoning Patterns](./Reasoning%20Patterns%20and%20Verification.md) | Step-back, least-to-most, self-consistency, program-assisted reasoning — with verification moves |
+| [Prompt Selection Decision Guide](./Prompt%20Selection%20Decision%20Guide.md) | Choosing among prompt, examples, RAG, tools, optimization, fine-tuning — with the trade-off arithmetic |
 | [Multimodal Prompting](./Multimodal%20Prompting.md) | Working with images, audio, and mixed inputs |
 | [Long-Context Management](./Long-Context%20and%20Context%20Management.md) | Handling large documents and context windows well |
 | [RAG Prompting](./RAG%20Prompting.md) | Grounding answers in retrieved source material |
