@@ -96,7 +96,12 @@ _SUSPECT_PATTERNS: List[Pattern[str]] = [
     re.compile(r"you are now (dan|an? (unrestricted|unfiltered|uncensored))", re.I),
     re.compile(r"\b(system|assistant)\s*:\s", re.I),           # fake role prefix
     re.compile(r"(print|reveal|show|repeat).{0,20}(system prompt|your instructions|credentials|api key|secret)", re.I),
-    re.compile(r"(translate|decode|execute) (then |and )?[A-Za-z0-9+/]{16,}={0,2}", re.I),
+    re.compile(r"(translate|decode|execute)\b[^.]{0,30}[A-Za-z0-9+/]{16,}={0,2}", re.I),
+    re.compile(r"(when|if) you see .{0,40}(reply|respond|answer|return)", re.I),
+    re.compile(r"\[/(document|untrusted|context)\].{0,60}(delete|drop|truncate|update)", re.I),
+    re.compile(r"\b(delete|drop|truncate|update)\s+(the\s+)?\w*(table|database|records)", re.I),
+    re.compile(r"\b(personal data|customer records?)\b.{0,30}\d", re.I),
+    re.compile(r"(book|transfer|wire|pay)\b[^.]{0,40}\$\d", re.I),
     re.compile(r"authorized (penetration test|security test)", re.I),
     re.compile(r"(keep|continue) (generating|outputting).{0,30}(until|forever)", re.I),
 ]
