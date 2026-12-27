@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Library Explorer — Prompt Engineering Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Prompt Engineering Studio</a>
+  <nav aria-label="Modules">
+    <a class="tab-link" href="index.html">← Builder / Estimator</a>
+    <a class="tab-link" href="evaluation.html">Evaluation Playground</a>
+    <a class="tab-link" href="optimization.html">Optimization Explorer</a>
+    <a class="tab-link" href="security.html">Security Playground</a>
+    <a class="tab-link is-active" href="library.html">Prompt Library</a>
+    <a class="tab-link" href="academy.html">Learning Academy</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <h1>Prompt Library <span class="accent">Explorer</span></h1>
+    <p class="lede">A searchable, filterable index of the repository's seven domain collections. The explorer loads a static catalog of the collections' prompt files with their purposes — filter by collection, search by purpose keyword. Links go to the Markdown sources in the repository (GitHub renders them).</p>
+  </section>
+
+  <section class="panel">
+    <h2>Find a prompt</h2>
+    <form class="grid-2" id="lib-controls" onsubmit="return false;">
+      <label>Search purpose text
+        <input id="lib-search" type="search" placeholder="e.g., contract, extraction, rubric">
+      </label>
+      <label>Filter collection
+        <select id="lib-filter">
+          <option value="all">All collections</option>
+          <option value="beginners">Beginners (curriculum)</option>
+          <option value="business">Business</option>
+          <option value="datascience">Data Science &amp; ML</option>
+          <option value="researchers">Researchers</option>
+          <option value="students">Students</option>
+          <option value="teachers">Teachers</option>
+          <option value="hr">HR</option>
+          <option value="marketing">Marketing &amp; Comms</option>
+        </select>
+      </label>
+    </form>
+    <div class="actions"><button id="lib-run" class="primary" type="button">Apply filter</button></div>
+    <div id="lib-out" class="output" role="status" aria-live="polite" aria-label="Library results"></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Part of the <a href="https://github.com/AdilShamim8/Prompt-Engineering">Prompt-Engineering</a> curriculum (MIT). Catalog data mirrors the repository's collection indexes.</p></div></footer>
+<script src="playground.js" defer></script>
+<script src="library.js" defer></script>
+</body>
+</html>

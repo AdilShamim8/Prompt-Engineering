@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation Playground — Prompt Engineering Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Prompt Engineering Studio</a>
+  <nav aria-label="Modules">
+    <a class="tab-link" href="index.html">← Builder / Anatomy / Estimator</a>
+    <a class="tab-link is-active" href="evaluation.html">Evaluation Playground</a>
+    <a class="tab-link" href="optimization.html">Optimization Explorer</a>
+    <a class="tab-link" href="security.html">Security Playground</a>
+    <a class="tab-link" href="library.html">Prompt Library</a>
+    <a class="tab-link" href="academy.html">Learning Academy</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <h1>Evaluation <span class="accent">Playground</span></h1>
+    <p class="lede">Inspect the benchmark datasets the SDK ships: task inputs, expected outputs, the metric that judges them, and what each failure teaches. Runs entirely locally — the "actual outputs" below are the deterministic provider's scripted responses, clearly labeled as such, never presented as live model output.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Run a scripted evaluation</h2>
+    <p>Pick a dataset; the playground loads its cases, runs the deterministic router (same rules as the Python SDK's benchmark), and scores with the metric. Every number is pipeline-verified: N, mean, failure list, token total.</p>
+    <div class="actions">
+      <button id="run-triage" class="primary" type="button">Run ticket-triage (N=12)</button>
+      <button id="run-tools" type="button">Run tool-selection (N=5)</button>
+      <button id="run-bilingual" type="button">Run bilingual-commands (N=8)</button>
+    </div>
+    <div id="eval-out" class="output" role="status" aria-live="polite" aria-label="Evaluation results">
+      <p class="muted">Results appear here. Scores are deterministic-provider pipeline evidence, not model quality.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>What each failure teaches</h2>
+    <p>Click a failing case to see the diagnosis path — the Step 0 table from the Prompt Selection Decision Guide, applied to that specific failure.</p>
+    <div class="table-scroll"><table id="fail-table" aria-label="Failure taxonomy">
+      <thead><tr><th>Failure signature</th><th>Diagnosed cause</th><th>First candidate fix</th></tr></thead>
+      <tbody>
+        <tr><td>Right format, wrong content</td><td>Missing knowledge in context</td><td>Retrieval / better context</td></tr>
+        <tr><td>Right approach, inconsistent details</td><td>No output contract</td><td>Structured outputs</td></tr>
+        <tr><td>Correct on common, wrong on edges</td><td>Coverage gap</td><td>Targeted examples</td></tr>
+        <tr><td>Fluent but fabricated</td><td>Unverifiable generation</td><td>Grounding + citation</td></tr>
+        <tr><td>Boundary pair swapped</td><td>Decision rule missing</td><td>Precedence rule in prompt</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Part of the <a href="https://github.com/AdilShamim8/Prompt-Engineering">Prompt-Engineering</a> curriculum (MIT). Synthetic data; deterministic scripted outputs only.</p></div></footer>
+<script src="playground.js" defer></script>
+</body>
+</html>

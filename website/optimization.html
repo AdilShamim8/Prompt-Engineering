@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimization Explorer — Prompt Engineering Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Prompt Engineering Studio</a>
+  <nav aria-label="Modules">
+    <a class="tab-link" href="index.html">← Builder / Estimator</a>
+    <a class="tab-link" href="evaluation.html">Evaluation Playground</a>
+    <a class="tab-link is-active" href="optimization.html">Optimization Explorer</a>
+    <a class="tab-link" href="security.html">Security Playground</a>
+    <a class="tab-link" href="library.html">Prompt Library</a>
+    <a class="tab-link" href="academy.html">Learning Academy</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <h1>Optimization <span class="accent">Explorer</span></h1>
+    <p class="lede">See a bounded, candidate-scoring search run step by step: candidates proposed, every one evaluated, the winner selected by execution score, the budget accounted. The run below mirrors the SDK's tests exactly — same fixtures, same numbers — and is clearly a deterministic demonstration, not a live model.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Simplified APE-style search, step by step</h2>
+    <p>Method lineage (all cited in the repository's references): <strong>APE</strong> (Zhou et al., ICLR 2023) proposes instruction candidates and selects by execution score; <strong>OPRO</strong> (Yang et al., ICLR 2024) conditions proposals on score history; <strong>ProTeGi</strong> (Pryzant et al., EMNLP 2023) turns failure feedback into edits. This page demonstrates the shared core loop: propose → evaluate all → select by score → record everything.</p>
+    <div class="actions"><button id="opt-run" class="primary" type="button">Run the search demo</button></div>
+    <div id="opt-out" class="output" role="status" aria-live="polite" aria-label="Optimization trace">
+      <p class="muted">The step trace appears here.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>The evaluation-driven loop (read this before optimizing)</h2>
+    <div class="table-scroll"><table aria-label="Optimization loop stages">
+      <thead><tr><th>Stage</th><th>Artifact</th><th>Honesty rule</th></tr></thead>
+      <tbody>
+        <tr><td>Baseline</td><td>current behavior, measured</td><td>no number without N</td></tr>
+        <tr><td>Optimize</td><td>candidate set + scores, ALL recorded</td><td>failures recorded, not hidden</td></tr>
+        <tr><td>Validate</td><td>valset score</td><td>a claim, not a verdict</td></tr>
+        <tr><td>Test (once)</td><td>sealed split, evaluated once</td><td>second look = leakage</td></tr>
+        <tr><td>Report</td><td>gain + cost + limits</td><td>no-gain is a result</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Part of the <a href="https://github.com/AdilShamim8/Prompt-Engineering">Prompt-Engineering</a> curriculum (MIT). Deterministic demo; no model is called.</p></div></footer>
+<script src="playground.js" defer></script>
+</body>
+</html>
