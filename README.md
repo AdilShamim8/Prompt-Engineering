@@ -71,6 +71,19 @@ This repository is organized into the following main sections to serve different
 
 Supporting material sits alongside the content sections: [CURRICULUM.md](./CURRICULUM.md) (the learning map), [ROADMAP.md](./ROADMAP.md) (status and plans), [CONTRIBUTING.md](./CONTRIBUTING.md) (how to contribute), [templates/](./templates/) (reusable prompt skeletons), [labs/](./labs/) (guided practice), [glossary/](./glossary/glossary.md) (terminology), [references/](./references/references.md) (curated, dated sources), and [scripts/validate.py](./scripts/validate.py) (automated consistency checks).
 
+### For developers: the SDK and the Studio
+
+The repository also ships a **dependency-free Python SDK** that makes the discipline executable — prompt templates with validation, an immutable version registry with diff and rollback, a deterministic provider for offline evaluation, benchmark datasets, bounded optimizers, and security screening:
+
+```bash
+PYTHONPATH=src python3 -m prompt_engineering.cli list   # or: validate / render / diff / lineage / estimate
+PYTHONPATH=src python3 -m prompt_engineering.benchmark  # controlled comparisons, deterministic
+```
+
+Start with the [ten-step quickstart](./docs/quickstart.md) (15 minutes, offline, no API keys), then [Lab 13](./labs/lab-13-sdk-prompt-lifecycle.md). Engineering detail lives in the [SDK CHANGELOG](./CHANGELOG.md) and the [gap register](./docs/audit/2026-12-27-research-studio-audit.md).
+
+The **[Prompt Engineering Studio](./website/index.html)** is the browser version of the same discipline: a static, no-build site (builder, anatomy visualizer, token/cost estimator, evaluation playground, optimization explorer, security playground, library explorer) — open `website/index.html` locally or [browse it on GitHub](https://github.com/AdilShamim8/Prompt-Engineering/tree/main/website).
+
 ### [AI Prompt for Beginners](./AI%20Prompt%20for%20Beginners)
 - Fundamental concepts and terminology
 - Step-by-step guides for getting started
