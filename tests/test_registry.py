@@ -94,11 +94,11 @@ class TestRegistry(unittest.TestCase):
 
     def test_invalid_template_rejected_at_register(self):
         # Declared variable absent from body — a metadata bug the registry
-        # must refuse at the door (RegistryError wraps the TemplateError).
-        bad = PromptVersion(prompt_id="broken", version="1.0",
-                            body="no placeholders here", variables=["ghost"])
+        # must refuse at construction (validation happens in
+        # PromptVersion.__post_init__, before register() is even callable).
         with self.assertRaises(RegistryError):
-            Registry().register(bad)
+            PromptVersion(prompt_id="broken", version="1.0",
+                          body="no placeholders here", variables=["ghost"])
 
     def test_render_through_registry(self):
         reg = Registry()
