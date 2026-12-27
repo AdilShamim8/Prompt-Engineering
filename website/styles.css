@@ -1,0 +1,128 @@
+/* Prompt Engineering Studio — accessible, responsive, reduced-motion aware. */
+:root {
+  --bg: #0e1420;
+  --surface: #151d2e;
+  --line: #24304a;
+  --text: #e6ebf2;
+  --muted: #9aa7bd;
+  --accent: #57d9a3;
+  --accent2: #6fb3ff;
+  --warn: #ffb454;
+  --focus: #ffd166;
+  font-size: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Skip link */
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--focus); color: #101010; padding: .5rem 1rem; z-index: 10;
+}
+.skip-link:focus { left: 0; }
+
+/* Header + tabs */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: rgba(14, 20, 32, .95);
+  position: sticky; top: 0; z-index: 5;
+}
+.brand { font-weight: 700; color: var(--accent); text-decoration: none; display: inline-block; padding: .8rem 0 .4rem; }
+nav { display: flex; flex-wrap: wrap; gap: .35rem; padding-bottom: .6rem; }
+.tab, .tab-link {
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  padding: .45rem .8rem; border-radius: 999px; cursor: pointer; font: inherit;
+  text-decoration: none; font-size: .95rem;
+}
+.tab-link { color: var(--accent2); }
+.tab.is-active { border-color: var(--accent); color: var(--accent); }
+
+/* Hero */
+.hero { padding: 2.5rem 0 1.5rem; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .6rem; line-height: 1.2; }
+.accent { color: var(--accent); }
+.lede { color: var(--muted); max-width: 60ch; }
+
+/* Panels */
+.panel {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 1.5rem; margin: 1.25rem 0;
+}
+.panel h2 { margin-top: 0; font-size: 1.3rem; }
+.is-hidden { display: none; }
+
+/* Forms */
+.grid-2 {
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+label { display: block; font-weight: 600; font-size: .9rem; }
+textarea, input[type="number"] {
+  width: 100%; margin-top: .35rem; padding: .55rem .7rem;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; font: inherit; font-weight: 400;
+}
+textarea { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; }
+textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 2px;
+}
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 .4rem; }
+button { font: inherit; }
+.primary {
+  background: var(--accent); color: #0a1310; border: none;
+  padding: .6rem 1.2rem; border-radius: 8px; font-weight: 700; cursor: pointer;
+}
+button:not(.primary) {
+  background: transparent; color: var(--text); border: 1px solid var(--line);
+  padding: .6rem 1.2rem; border-radius: 8px; cursor: pointer;
+}
+button:not(.primary):hover { border-color: var(--accent2); }
+
+/* Output / status */
+.output {
+  margin-top: .8rem; border: 1px dashed var(--line); border-radius: 8px;
+  padding: 1rem; font-family: ui-monospace, Menlo, monospace;
+  font-size: .9rem; white-space: pre-wrap; overflow-x: auto;
+}
+.muted { color: var(--muted); }
+.ok { color: var(--accent); }
+.bad { color: var(--warn); }
+
+/* Anatomy */
+.anatomy { display: grid; gap: .6rem; }
+.a-part {
+  border: 1px solid var(--line); border-radius: 8px; padding: .6rem .9rem;
+  background: var(--bg);
+}
+.a-part summary { cursor: pointer; font-weight: 600; color: var(--accent2); }
+.a-part p { margin: .5rem 0 0; }
+
+/* Tables */
+.table-scroll { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; }
+th { background: var(--bg); color: var(--accent2); }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.4rem 0 2rem; color: var(--muted); font-size: .9rem; }
+.site-footer a { color: var(--accent2); }
+
+@media (max-width: 640px) {
+  .panel { padding: 1rem; }
+  nav { gap: .3rem; }
+  .tab, .tab-link { padding: .35rem .6rem; font-size: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

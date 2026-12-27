@@ -150,6 +150,7 @@ Hands-on labs in [`labs/`](labs/) turn the curriculum into demonstrated skill. E
 | 5.13 | [Production Prompt Release](./labs/lab-11-production-prompt-release.md) | Regression gates; rollback decisions; monitoring | 3.13, 5.11 |
 | 5.14 | [Coding-Agent Instruction Optimization](./labs/lab-12-coding-agent-instruction-optimization.md) | Frozen task sets; first-run pass rates; instruction diffs | 3.14, 5.3 |
 | 5.15 | [Capstone: Evaluation-Driven Support System](./labs/capstone-03-evaluation-driven-support-system.md) | Two-to-three-week production-track project: pipeline, safety suite, optimization, release | 5.3, 5.10–5.13 |
+| 5.16 | [SDK Prompt Lifecycle](./labs/lab-13-sdk-prompt-lifecycle.md) | The full lifecycle executed with the SDK: register → evaluate → optimize → rollback (offline, deterministic) | 5.3, 5.13 |
 
 **Outcomes:** you have artifacts (baseline comparisons, a working few-shot extractor, a scored test set, an attack log, a gated chain spec, and — via either capstone — a documented end-to-end project, extraction or creative track) that demonstrate the skills, not just familiarity with the reading.
 

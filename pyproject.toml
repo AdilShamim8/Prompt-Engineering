@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-engineering"
+version = "0.1.0"
+description = "Prompt engineering SDK: templates, registry, evaluation, optimization, security (offline-first)"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+# Zero runtime dependencies by scope decision (ROADMAP: dependency-free core;
+# optional real-model adapters are isolated and documented, never imported by default).
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

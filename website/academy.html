@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Academy — Prompt Engineering Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Prompt Engineering Studio</a>
+  <nav aria-label="Modules">
+    <a class="tab-link" href="index.html">← Builder / Estimator</a>
+    <a class="tab-link" href="evaluation.html">Evaluation Playground</a>
+    <a class="tab-link" href="optimization.html">Optimization Explorer</a>
+    <a class="tab-link" href="security.html">Security Playground</a>
+    <a class="tab-link" href="library.html">Prompt Library</a>
+    <a class="tab-link is-active" href="academy.html">Learning Academy</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <h1>Learning <span class="accent">Academy</span></h1>
+    <p class="lede">The curriculum's six levels, each linked to its lesson, its lab, and now its <strong>runnable SDK lab</strong> — the bridge from reading to executing. Estimated effort is per the repository's CURRICULUM.md time tables.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Six levels, foundation to research</h2>
+    <div class="table-scroll"><table aria-label="Curriculum levels">
+      <thead><tr><th>Level</th><th>Lessons (repository)</th><th>Lab</th><th>SDK extension</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Foundations</td><td><a href="https://github.com/AdilShamim8/Prompt-Engineering/blob/main/AI%20Prompt%20for%20Beginners/Prompt%20Engineering%20for%20Beginners.md">Beginners guide §1–2</a></td><td>Lab 1</td><td>Template validation: render a five-component prompt</td></tr>
+        <tr><td>2 · Practical prompting</td><td>Beginners §3–5; Few-Shot guide</td><td>Labs 2, 7</td><td>Builder (this studio): components + variables + examples</td></tr>
+        <tr><td>3 · Engineering discipline</td><td><a href="https://github.com/AdilShamim8/Prompt-Engineering/blob/main/Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Evaluation%20and%20Testing.md">Evaluation guide</a>; Versioning guide</td><td>Labs 3, 8, 10</td><td>Evaluation Playground; registry versions, diff, rollback</td></tr>
+        <tr><td>4 · Optimization</td><td><a href="https://github.com/AdilShamim8/Prompt-Engineering/blob/main/Advanced%20Prompt%20Engineering%20Techniques/Automatic%20Prompt%20Optimization%20with%20DSPy.md">Optimization guide</a></td><td>Lab 9</td><td>Optimization Explorer; bounded search in the SDK</td></tr>
+        <tr><td>5 · Production</td><td><a href="https://github.com/AdilShamim8/Prompt-Engineering/blob/main/Advanced%20Prompt%20Engineering%20Techniques/Prompt%20Versioning%20and%20Maintenance.md">Versioning guide</a>; decision guide</td><td>Labs 11, 12</td><td>CLI quickstart: register → compare → release → rollback</td></tr>
+        <tr><td>6 · Research</td><td><a href="https://github.com/AdilShamim8/Prompt-Engineering/blob/main/research/optimization-notes.md">research notes</a></td><td>Capstone C3</td><td>Benchmark suite: controlled comparisons with records</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>Mastery assessment</h2>
+    <p>The cumulative scored instrument (100 points, closed book) lives in the repository's interview annex: <a href="https://github.com/AdilShamim8/Prompt-Engineering/blob/main/interview-prep/mastery-assessment.md">mastery-assessment.md</a>. The diagnostic routing table at its end maps every lost point to a specific lesson and lab.</p>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Part of the <a href="https://github.com/AdilShamim8/Prompt-Engineering">Prompt-Engineering</a> curriculum (MIT).</p></div></footer>
+<script src="playground.js" defer></script>
+</body>
+</html>

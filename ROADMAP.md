@@ -20,6 +20,9 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 | Validation | `scripts/validate.py` (links, H1, index, coverage, anchors) | Complete |
 | CI | GitHub Actions workflow running `scripts/validate.py` on every push and PR | Complete |
 | Book integration | Four-book audit, reading guides, DSPy/optimization curriculum, production lifecycle (see [the 2026-12-18 audit](docs/audit/2026-12-18-book-integration-audit.md)) | Complete |
+| SDK 0.1.0 | Templates, registry, deterministic provider, datasets, benchmark suite, bounded optimizers, security module, CLI, collection ingestion (285 prompts) — [CHANGELOG](CHANGELOG.md), [gap register](docs/audit/2026-12-27-research-studio-audit.md) | Complete (branch feat/prompt-engineering-research-studio) |
+| Studio | 7-page static website (builder/anatomy/estimator/playgrounds/library/academy) — no build, no keys, accessible | Complete |
+| CI | validate.py + SDK unit tests + benchmark suite + security gate + website smoke | Complete |
 
 ## Deliberate scope decisions
 
@@ -37,6 +40,8 @@ Ordered by learning value; each is a self-contained contribution (see [`CONTRIBU
 1. **PDF refresh** — regenerate collection PDFs from current Markdown for readers who want offline copies.
 2. **Interview-prep community feedback** — the question banks are model-written and dated; real interviewer feedback is the natural next review cycle. The optimization and mastery content has never faced a live interviewer.
 3. **Live-model validation of the optimization experiment** — Lab 9's experiment ships in fixture mode (deterministic, offline); a live-API replication with recorded model versions is the natural first reader contribution. The DSPy version pin (3.5.0) will drift; re-verify [dspy.ai](https://dspy.ai/) before running.
+4. **SDK live-model adapter** — the deterministic provider proves pipelines; an authorized, isolated, budget-capped real-model adapter (never imported by default) is the SDK's next horizon. Real-model evaluation remains explicitly opt-in per the scope decision on dependencies.
+5. **Studio deployment** — `website/` is Pages-ready; enabling GitHub Pages (or linking a Pages deployment) is an owner decision, documented as pending.
 
 ## Maintenance policy
 

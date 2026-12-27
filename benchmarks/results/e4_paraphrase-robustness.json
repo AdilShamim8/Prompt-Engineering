@@ -1,0 +1,39 @@
+{
+  "experiment": "E4 paraphrase-robustness",
+  "notes": "pair 7: prompt paraphrase robustness",
+  "dataset": "ticket-triage@2026-12-27",
+  "metric": "exact_match",
+  "provider": "deterministic (pipeline-verified, not model-verified)",
+  "variant_a": {
+    "prompt_id": "bench-para-a",
+    "prompt_version": "1.0",
+    "dataset_version": "2026-12-27",
+    "metric": "exact_match",
+    "provider": "deterministic",
+    "n": 12,
+    "mean_score": 0.8333,
+    "failures": 2,
+    "token_total": 415,
+    "by_category": {
+      "clear": 0.9,
+      "boundary": 0.5
+    },
+    "notes": "deterministic provider: pipeline-verified, not model-verified"
+  },
+  "variant_b": {
+    "prompt_id": "bench-para-b",
+    "prompt_version": "1.0",
+    "dataset_version": "2026-12-27",
+    "metric": "exact_match",
+    "provider": "deterministic",
+    "n": 12,
+    "mean_score": 0.8333,
+    "failures": 2,
+    "token_total": 444,
+    "by_category": {
+      "clear": 0.9,
+      "boundary": 0.5
+    },
+    "notes": "deterministic provider: pipeline-verified, not model-verified"
+  }
+}
