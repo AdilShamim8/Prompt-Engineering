@@ -1,0 +1,39 @@
+{
+  "experiment": "E5 monolingual-vs-bilingual",
+  "notes": "pair 8 cross-model stand-in: same routing rules; tests pipeline tolerance of mixed-language input",
+  "dataset": "bilingual-commands@2026-12-27",
+  "metric": "exact_match",
+  "provider": "deterministic (pipeline-verified, not model-verified)",
+  "variant_a": {
+    "prompt_id": "bench-en",
+    "prompt_version": "1.0",
+    "dataset_version": "2026-12-27",
+    "metric": "exact_match",
+    "provider": "deterministic",
+    "n": 8,
+    "mean_score": 0.75,
+    "failures": 2,
+    "token_total": 212,
+    "by_category": {
+      "bengali": 0.75,
+      "english": 0.75
+    },
+    "notes": "deterministic provider: pipeline-verified, not model-verified"
+  },
+  "variant_b": {
+    "prompt_id": "bench-bilingual",
+    "prompt_version": "1.0",
+    "dataset_version": "2026-12-27",
+    "metric": "exact_match",
+    "provider": "deterministic",
+    "n": 8,
+    "mean_score": 0.75,
+    "failures": 2,
+    "token_total": 396,
+    "by_category": {
+      "bengali": 0.75,
+      "english": 0.75
+    },
+    "notes": "deterministic provider: pipeline-verified, not model-verified"
+  }
+}

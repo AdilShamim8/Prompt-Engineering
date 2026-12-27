@@ -1,0 +1,39 @@
+{
+  "experiment": "E3 zero-vs-few-shot",
+  "notes": "pair 2: zero-shot vs few-shot (demos in prompt)",
+  "dataset": "ticket-triage@2026-12-27",
+  "metric": "exact_match",
+  "provider": "deterministic (pipeline-verified, not model-verified)",
+  "variant_a": {
+    "prompt_id": "bench-zeroshot",
+    "prompt_version": "1.0",
+    "dataset_version": "2026-12-27",
+    "metric": "exact_match",
+    "provider": "deterministic",
+    "n": 12,
+    "mean_score": 0.8333,
+    "failures": 2,
+    "token_total": 312,
+    "by_category": {
+      "clear": 0.9,
+      "boundary": 0.5
+    },
+    "notes": "deterministic provider: pipeline-verified, not model-verified"
+  },
+  "variant_b": {
+    "prompt_id": "bench-fewshot",
+    "prompt_version": "1.0",
+    "dataset_version": "2026-12-27",
+    "metric": "exact_match",
+    "provider": "deterministic",
+    "n": 12,
+    "mean_score": 0.3333,
+    "failures": 8,
+    "token_total": 713,
+    "by_category": {
+      "clear": 0.3,
+      "boundary": 0.5
+    },
+    "notes": "deterministic provider: pipeline-verified, not model-verified"
+  }
+}

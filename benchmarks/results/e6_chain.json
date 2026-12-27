@@ -1,0 +1,7 @@
+{
+  "experiment": "E6 single-vs-chain",
+  "stage1_accuracy": 0.8,
+  "n": 5,
+  "tokens_two_calls": 311,
+  "provider": "deterministic (pipeline-verified)"
+}
