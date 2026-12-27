@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Engineering Studio — Design, evaluate and optimize AI instructions with evidence</title>
+<meta name="description" content="An interactive, offline learning studio for prompt engineering: build prompts, understand anatomy, compare versions, and practice evaluation discipline. Static, no build, no API keys.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Prompt Engineering Studio</a>
+    <nav aria-label="Studio modules">
+      <button class="tab is-active" data-panel="builder" aria-controls="panel-builder" aria-selected="true">Prompt Builder</button>
+      <button class="tab" data-panel="anatomy" aria-controls="panel-anatomy" aria-selected="false">Anatomy Visualizer</button>
+      <button class="tab" data-panel="estimator" aria-controls="panel-estimator" aria-selected="false">Token &amp; Cost Estimator</button>
+      <a class="tab-link" href="evaluation.html">Evaluation Playground&nbsp;→</a>
+      <a class="tab-link" href="optimization.html">Optimization Explorer&nbsp;→</a>
+      <a class="tab-link" href="library.html">Prompt Library&nbsp;→</a>
+      <a class="tab-link" href="security.html">Security Playground&nbsp;→</a>
+      <a class="tab-link" href="academy.html">Learning Academy&nbsp;→</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <h1>Design, evaluate and optimize AI instructions <span class="accent">with evidence</span></h1>
+    <p class="lede">This studio makes the repository's discipline interactive: build prompts with validation, see what each component does, and estimate cost before you spend it. Everything runs locally in your browser — no API keys, no model calls, no data leaving this page. Estimates are labeled as estimates; nothing here pretends to be a live model response.</p>
+  </section>
+
+  <!-- ============ Prompt Builder ============ -->
+  <section id="panel-builder" class="panel" role="tabpanel" aria-label="Prompt Builder">
+    <h2>Prompt Builder</h2>
+    <p>Configure the five components of a structured prompt. The builder validates that every variable you reference is declared, then renders the assembled prompt with a token estimate. The <em>missing-information rule</em> field is deliberately included — the output contract for inputs that lack required data.</p>
+    <form id="builder-form" class="grid-2">
+      <label>Role / persona
+        <textarea id="b-role" rows="2">You are a senior support-routing specialist.</textarea>
+      </label>
+      <label>Task instruction
+        <textarea id="b-task" rows="3">Classify the ticket below into exactly one category.</textarea>
+      </label>
+      <label>Context / background data
+        <textarea id="b-context" rows="2">Categories: billing, outage, hardware, howto.</textarea>
+      </label>
+      <label>Output contract
+        <textarea id="b-contract" rows="2">Reply with the category word only. If the ticket is ambiguous, reply with exactly: escalate</textarea>
+      </label>
+      <label>Variables (one per line, name=value)
+        <textarea id="b-vars" rows="3">ticket_text=I was charged twice after cancelling</textarea>
+      </label>
+      <label>Examples (one per line, optional)
+        <textarea id="b-examples" rows="3">charged twice → billing
+escape key sticks → hardware</textarea>
+      </label>
+    </form>
+    <div class="actions">
+      <button id="b-render" class="primary" type="button">Render prompt</button>
+      <button id="b-validate" type="button">Validate only</button>
+    </div>
+    <div id="b-output" class="output" role="status" aria-live="polite">
+      <p class="muted">Rendered prompt and validation appear here.</p>
+    </div>
+  </section>
+
+  <!-- ============ Anatomy Visualizer ============ -->
+  <section id="panel-anatomy" class="panel is-hidden" role="tabpanel" aria-label="Anatomy Visualizer" hidden>
+    <h2>Prompt Anatomy Visualizer</h2>
+    <p>Hover or focus any component to see what it does, why it earns its tokens, and its documented failure mode. The example is the same router prompt from the builder — every component carries real work.</p>
+    <div id="anatomy-list" class="anatomy">
+      <details class="a-part">
+        <summary>1 · Role — "You are a senior support-routing specialist."</summary>
+        <p><strong>What it does:</strong> sets voice and vocabulary register.</p>
+        <p><strong>Why it earns tokens:</strong> narrows the space of plausible answers toward professional triage language.</p>
+        <p><strong>Failure mode:</strong> persona weight is easy to overestimate — with the deterministic evidence in this repo, role prefixes changed token count but not routing accuracy (E1, delta 0.000).</p>
+      </details>
+      <details class="a-part">
+        <summary>2 · Task instruction — "Classify the ticket… exactly one category."</summary>
+        <p><strong>What it does:</strong> the verb and object of the work; the single highest-leverage sentence.</p>
+        <p><strong>Why it earns tokens:</strong> ambiguity in the task leaks into every downstream output.</p>
+        <p><strong>Failure mode:</strong> task and context blended into one paragraph — the most common beginner prompt error; instruction gets lost in background.</p>
+      </details>
+      <details class="a-part">
+        <summary>3 · Context — "Categories: billing, outage, hardware, howto."</summary>
+        <p><strong>What it does:</strong> supplies the material the task operates on; here, the label space.</p>
+        <p><strong>Why it earns tokens:</strong> without the category list the model invents labels.</p>
+        <p><strong>Failure mode:</strong> irrelevant context dilutes the payload — budget discipline (context efficiency) exists for this reason.</p>
+      </details>
+      <details class="a-part">
+        <summary>4 · Output contract — "Reply with the category word only… escalate"</summary>
+        <p><strong>What it does:</strong> defines the machine-checkable surface: one word, plus the missing-information behavior (escalate).</p>
+        <p><strong>Why it earns tokens:</strong> turns unparseable prose into a testable contract.</p>
+        <p><strong>Failure mode:</strong> schema-valid does not mean accurate — format constraint never guarantees content truth.</p>
+      </details>
+      <details class="a-part">
+        <summary>5 · Examples — "charged twice → billing…"</summary>
+        <p><strong>What it does:</strong> demonstrates the mapping for edge cases, not the happy path.</p>
+        <p><strong>Why it earns tokens:</strong> coverage of boundary cases is what examples are for.</p>
+        <p><strong>Failure mode:</strong> examples that all show the same class bias the model toward that class; every example costs tokens on every call.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ Token & Cost Estimator ============ -->
+  <section id="panel-estimator" class="panel is-hidden" role="tabpanel" aria-label="Token and Cost Estimator" hidden>
+    <h2>Token &amp; Cost Estimator</h2>
+    <p>Estimates are <strong>labeled estimates</strong> (≈4 characters per token for English; real tokenizer counts are model-specific — read them from provider APIs, never trust a heuristic for billing). The cost line uses your configured assumptions: nothing here queries a pricing API.</p>
+    <form class="grid-2" id="est-form">
+      <label>Prompt A (baseline)
+        <textarea id="est-a" rows="5">Classify the ticket into billing/outage/hardware/howto. Ticket: …</textarea>
+      </label>
+      <label>Prompt B (candidate)
+        <textarea id="est-b" rows="5">You are an expert router… (a much longer instruction follows) …</textarea>
+      </label>
+      <label>Assumed price per 1M tokens ($)
+        <input id="est-price" type="number" step="0.5" min="0" value="1.50">
+      </label>
+      <label>Expected completions per month
+        <input id="est-volume" type="number" step="1000" min="0" value="100000">
+      </label>
+    </form>
+    <div class="actions"><button id="est-run" class="primary" type="button">Estimate &amp; compare</button></div>
+    <div id="est-out" class="output" role="status" aria-live="polite" aria-label="Estimation results">
+      <p class="muted">Estimated tokens, cost deltas and the per-resolution view appear here.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Part of the <a href="https://github.com/AdilShamim8/Prompt-Engineering">Prompt-Engineering</a> open-source curriculum (MIT). All studio data is synthetic; no model is called; estimates are labeled as estimates.</p>
+  </div>
+</footer>
+<script src="studio.js" defer></script>
+</body>
+</html>
