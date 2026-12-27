@@ -6,7 +6,7 @@ name: Validate
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/prompt-engineering-research-studio]
   pull_request:
     branches: [main]
 
@@ -23,3 +23,57 @@ jobs:
           python-version: "3.12"
       - name: Run repository validation
         run: python scripts/validate.py
+  sdk-tests:
+    # SDK unit tests + deterministic benchmark suite (offline, no keys).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run SDK unit tests
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -v
+      - name: Run deterministic benchmark suite
+        run: PYTHONPATH=src python3 -m prompt_engineering.benchmark
+      - name: Security regression gate
+        run: PYTHONPATH=src python3 -m unittest tests.test_security_regression -v
+  website-smoke:
+    # Static Studio: files exist, HTML references resolve, JS parses.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Studio file presence check
+        run: |
+          for f in index.html evaluation.html optimization.html security.html library.html academy.html styles.css studio.js playground.js library.js; do
+            test -f "website/$f" || { echo "MISSING website/$f"; exit 1; }
+          done
+          echo "all studio files present"
+      - name: Local resource references resolve
+        run: |
+          python3 - <<'EOF'
+          import re, pathlib
+          site = pathlib.Path("website")
+          missing = []
+          for page in site.glob("*.html"):
+              text = page.read_text()
+              for ref in re.findall(r'(?:href|src)="([^"#]+)"', text):
+                  if ref.startswith(("http", "mailto:")):
+                      continue
+                  if not (site / ref).exists():
+                      missing.append(f"{page.name}: {ref}")
+          assert not missing, f"broken local refs: {missing}"
+          print("all local refs resolve")
+          EOF
+      - name: JavaScript syntax parse
+        run: |
+          python3 - <<'EOF'
+          import pathlib, subprocess, shutil, tempfile
+          node = shutil.which("node")
+          for js in pathlib.Path("website").glob("*.js"):
+              if node:
+                  r = subprocess.run([node, "--check", str(js)], capture_output=True, text=True)
+                  assert r.returncode == 0, f"{js.name}: {r.stderr}"
+              else:
+                  compile(js.read_text(), js.name, "exec")
+          print("all studio scripts parse")
+          EOF
